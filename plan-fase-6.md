@@ -466,7 +466,8 @@ respuesta y sin colores (P6.10–P6.15).
   sin procedencia.
 - Mirada en un fondo claro y en uno oscuro antes de entregarla.
 
-### ➕ F6.12 ⬜ La alerta al admin, dentro de la plataforma · 🔒 depende de B6.7
+### ➕ F6.12 ⚠️ La alerta al admin, dentro de la plataforma · 🔒 depende de B6.7
+**Construida el 2026-11-30 contra MSW**, con `ccef94f` transcripto (`skipped` y `ReportSkippedQuestion` en `synapse-admin-wire.yaml`, con `x-origen`). Un envío saltado se rotula «No se envió» y no cuenta destinatarios; uno con preguntas fuera y sin fallas, «Enviado · N fuera», y con un rebote sigue siendo «Con fallas». El detalle suma «Quedaron fuera del correo» después de lo mandado, con el motivo de cada pregunta y la fuente vencida con su última carga en el huso del cliente; «se le avisó» sólo en un envío programado. Pruebas en `tests/api/reportes.test.ts` y `tests/surfaces/admin/enviosConPreguntasFuera.test.tsx`, nueve mutaciones muertas; mirada en `dev:mock`. **Falta**: probarla en QA, y ajustar en el `.pen` la cuarta respuesta de «A7 · Envíos de un reporte», que sigue declarando la pregunta sin dato dentro de lo mandado. El texto está escrito, pero el CLI de pen.dev no dejó exportar para mirarlo (límite del plan, 2026-11-30), y el `.pen` no se commitea sin mirar el render.
 **Se destrabó el 2026-11-30**: `ccef94f` suma el estado `skipped` y el campo `skipped` en `DDReportRun` (`docs/AUDITORIA-2026-11-30-respuesta-ccef94f.md` §3). Hoy un envío saltado se vería «Falló»: `adaptarCorridaDeReporte` traduce a `error` todo lo que no es `ok` ni `partial`.
 **Descripción.** En el historial de envíos de un reporte (`ReportRuns.tsx`),
 cada envío dice qué preguntas quedaron fuera del correo y por qué, o que el
@@ -479,7 +480,8 @@ envío se saltó porque ninguna tenía respuesta (P6.14).
 - Se transcribe el campo nuevo de `runs` al cable antes de construir, y la
   prueba del adaptador va de entrada.
 
-### ➕ F6.13 ⬜ La consola abre el período de la dirección
+### ➕ F6.13 ✅ La consola abre el período de la dirección
+**Hecha el 2026-11-30.** `ConsoleContainer.tsx` toma `?period=` como elección inicial, sólo si el cliente tiene ese período, y lo saca de la dirección al elegir a mano o al cambiar de cliente. **Al medirla apareció que el enlace no sobrevivía al login**, por los dos caminos: el guardia guardaba sólo `pathname`, y con un token vencido el `401` iba a `/login` sin guardar nada. Lo arreglan `AuthGuard` (con la consulta), `app/auth/volverA.ts` (el destino en `sessionStorage`, sólo rutas propias) y `Login`. Pruebas en `tests/surfaces/console/periodoEnLaDireccion.test.tsx` y `tests/app/volverA.test.tsx`, cada una vista fallar con su mutación (ocho). **Mirada en `dev:mock`**: `?ir=/?period=2026-08` pasó por el login y abrió agosto.
 **Descripción.** «Abrir en Synapse» del correo enlaza `?period=AAAA-MM`, y la
 consola no lo lee: el período vive en el estado de `ConsoleContainer.tsx`.
 Medido el 2026-11-30 (`docs/AUDITORIA-2026-11-30-respuesta-ccef94f.md` §3).

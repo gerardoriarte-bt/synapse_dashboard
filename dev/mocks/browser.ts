@@ -1375,6 +1375,27 @@ export const worker = setupWorker(
       ...reportes.pruebas.filter((p) => p.report_id === params['rid']),
       ...(params['rid'] === 'rep-1'
         ? [
+            // **Desde `ccef94f`** · F6.12: un envío que no salió porque ninguna
+            // pregunta tenía respuesta, y otro que salió sin todas.
+            {
+              id: 'run-4', report_id: 'rep-1', tenant_id: tenants[0]!.id, kind: 'delivery', status: 'skipped',
+              answers: null,
+              skipped: [
+                { question: '¿Cuánto invertimos?', reason: 'stale', source: 'GLD_PAID_MEDIA', freshness: '2026-11-28T11:10:00Z' },
+                { question: '¿Cuántos clics?', reason: 'stale', source: 'GLD_PAID_MEDIA', freshness: '2026-11-28T11:10:00Z' },
+                { question: '¿Qué deberíamos hacer el próximo mes?', reason: 'no_data' },
+              ],
+              sent_to: [], actor_user_id: null, error: 'sin preguntas entregables', created_at: '2026-11-30T13:00:05Z',
+            },
+            {
+              id: 'run-3', report_id: 'rep-1', tenant_id: tenants[0]!.id, kind: 'delivery', status: 'partial',
+              answers: [
+                { question: '¿Cuánto invertimos?', answer: 'Se invirtieron COP 588,1 M en pauta digital en octubre, el 95,0 % del presupuesto.', sources: [fuenteMock('GLD_PAID_MEDIA', '2026-10', '2026-11-03T11:10:00Z')] },
+                { question: '¿Cuántos clics?', answer: 'La pauta trajo 198,7 M de impresiones y 2,91 M de clics: un CTR de 1,5 %.', sources: [fuenteMock('GLD_PAID_MEDIA', '2026-10', '2026-11-03T11:10:00Z')] },
+              ],
+              skipped: [{ question: '¿Qué deberíamos hacer el próximo mes?', reason: 'no_data' }],
+              sent_to: ['laura.mendez@ejemplo.co', 'gerencia.mercadeo@terpel.com'], actor_user_id: null, created_at: '2026-11-29T13:00:05Z',
+            },
             {
               id: 'run-1', report_id: 'rep-1', tenant_id: tenants[0]!.id, kind: 'delivery', status: 'ok',
               answers: [

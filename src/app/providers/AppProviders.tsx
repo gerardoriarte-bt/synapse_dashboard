@@ -5,6 +5,7 @@ import { ApiError } from '../../api/types'
 import { signOut } from '../auth/session'
 import { reintentar } from './retry'
 import { ClienteDeTrabajoProvider } from '../../surfaces/ClienteDeTrabajoProvider'
+import { guardarVolverA } from '../auth/volverA'
 
 /** Cache de servidor con defaults declarados · F0.3.
  *
@@ -34,7 +35,12 @@ const client = new QueryClient({
     onError: (error) => {
       if (error instanceof ApiError && error.httpStatus === 401) {
         signOut()
-        if (window.location.pathname !== '/login') window.location.assign('/login')
+        if (window.location.pathname !== '/login') {
+          // La navegación de página entera no lleva estado del router: a dónde
+          // volver se guarda aparte · F6.13, ver `app/auth/volverA.ts`.
+          guardarVolverA(window.location.pathname + window.location.search)
+          window.location.assign('/login')
+        }
       }
     },
   }),

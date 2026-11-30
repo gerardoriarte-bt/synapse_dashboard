@@ -16,9 +16,17 @@
  *  vencida se marca. Una corrida de antes de `5b917f7` no guardó fuentes y lo
  *  dice: «no cita ninguna fuente» es cierto para las dos.
  *  - **«Ver el correo completo» no va**: no hay una lectura del correo enviado.
+ *
+ *  **Lo que quedó fuera del correo** · F6.12 · desde `ccef94f`. Quien recibe
+ *  ve sólo las preguntas con respuesta (P6.12), y lo demás se le informa al
+ *  admin: por correo y acá (P6.14). Un envío sin ninguna pregunta entregable
+ *  **no salió**, y eso no es una falla: se rotula aparte (P6.13). **El dibujo
+ *  todavía declara la pregunta sin dato dentro de lo mandado**: ajustarlo quedó
+ *  pendiente el 2026-11-30, porque el CLI de pen.dev no dejó exportarlo para
+ *  mirarlo (límite del plan). Ver F6.12 en `plan-fase-6.md`.
  */
 import { useState } from 'react'
-import type { CorridaDeReporte, Reporte } from '../../api/admin'
+import type { CorridaDeReporte, PreguntaFuera, Reporte } from '../../api/admin'
 import type { Formatter } from '../../render/format'
 import { Label } from '../../render/primitives/Label'
 import { Ayuda } from '../../render/primitives/Ayuda'
@@ -34,9 +42,28 @@ const COLUMNAS = ['Fecha', 'Tipo', 'Destinatarios', 'Resultado'] as const
 /** **Una validación no envía nada** · 2026-11-18: con una sola tabla, la fila
  *  de la validación decía «Enviado». Se lee por tipo. */
 const RESULTADO: Record<CorridaDeReporte['tipo'], Record<CorridaDeReporte['estado'], string>> = {
-  envio: { ok: 'Enviado', parcial: 'Con fallas', error: 'Falló' },
-  prueba: { ok: 'Enviada', parcial: 'Con fallas', error: 'Falló' },
-  validacion: { ok: 'Respondidas', parcial: 'Con fallas', error: 'Falló' },
+  envio: { ok: 'Enviado', parcial: 'Con fallas', error: 'Falló', saltado: 'No se envió' },
+  prueba: { ok: 'Enviada', parcial: 'Con fallas', error: 'Falló', saltado: 'No se envió' },
+  validacion: { ok: 'Respondidas', parcial: 'Con fallas', error: 'Falló', saltado: 'Sin respuestas' },
+}
+
+/** **`partial` dice dos cosas distintas desde `ccef94f`**: que un correo
+ *  rebotó, o que se mandó sin todas las preguntas. Con preguntas fuera y sin
+ *  fallas no falló nada, y «Con fallas» lo leería al revés. */
+function resultado(c: CorridaDeReporte): string {
+  const n = c.fuera.length
+  if (c.estado === 'parcial' && n > 0 && c.error === '') {
+    return `${RESULTADO[c.tipo].ok} · ${String(n)} ${n === 1 ? 'pregunta' : 'preguntas'} fuera`
+  }
+  return RESULTADO[c.tipo][c.estado]
+}
+
+function motivo(f: PreguntaFuera, format: Formatter): string {
+  if (f.motivo === 'sin-dato') return 'Sin dato'
+  if (f.motivo === 'error') return 'Error al responder'
+  const carga =
+    f.cargadaEn === null ? 'sin fecha de carga' : `última carga el ${format.calendar(f.cargadaEn)} ${format.clock(f.cargadaEn)}`
+  return ['Fuente vencida', f.fuente, carga].filter((x) => x !== null).join(' · ')
 }
 
 type Props = {
@@ -51,8 +78,9 @@ export function ReportRuns({ reporte, corridas, format, cargando }: Props) {
   const corrida = corridas.find((c) => c.id === elegida) ?? corridas[0] ?? null
   const envios = corridas.filter((c) => c.tipo === 'envio').length
   const pruebas = corridas.filter((c) => c.tipo === 'prueba').length
-  /** Una prueba y un envío salen por correo; una validación, no. */
-  const salio = (c: CorridaDeReporte) => c.tipo !== 'validacion'
+  /** Una prueba y un envío salen por correo; una validación, no, y un envío
+   *  saltado tampoco. */
+  const salio = (c: CorridaDeReporte) => c.tipo !== 'validacion' && c.estado !== 'saltado'
 
   return (
     <div className="flex flex-col gap-6">
@@ -117,8 +145,11 @@ export function ReportRuns({ reporte, corridas, format, cargando }: Props) {
                   </td>
                   <td className="py-3">
                     <div className="flex flex-col gap-1">
-                      <span className={NOTA}>{RESULTADO[c.tipo][c.estado]}</span>
-                      {c.error !== '' && <span className={NOTA}>{c.error}</span>}
+                      <span className={NOTA}>{resultado(c)}</span>
+                      {/* Un envío saltado no falló: su texto es interno del
+                          servicio («sin preguntas entregables») y el detalle ya
+                          lo explica. */}
+                      {c.error !== '' && c.estado !== 'saltado' && <span className={NOTA}>{c.error}</span>}
                     </div>
                   </td>
                 </tr>
@@ -144,25 +175,47 @@ export function ReportRuns({ reporte, corridas, format, cargando }: Props) {
                 {corrida.error !== '' && <Ayuda>{corrida.error}</Ayuda>}
               </section>
             )}
-            <section className={CARTA}>
-              <Label as="div">
-                {salio(corrida) ? 'Qué se mandó · las respuestas de ese día' : 'Qué se leyó al validar'}
-              </Label>
-              {corrida.respuestas.length === 0 && <Ayuda>Esta corrida no guardó respuestas.</Ayuda>}
-              <ol className="m-0 flex list-none flex-col gap-3 p-0">
-                {corrida.respuestas.map((r, i) => (
-                  <li key={i} className="flex gap-3">
-                    <span className={NOTA}>{String(i + 1)}</span>
-                    <div className="flex flex-col gap-2">
-                      <span className="whitespace-pre-line font-body text-cuerpo leading-cuerpo text-ink">
-                        {r.error === null ? r.respuesta : `No hubo respuesta: ${r.error}.`}
-                      </span>
-                      {r.error === null && <FuentesDeRespuesta fuentes={r.fuentes} format={format} />}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            {corrida.estado !== 'saltado' && (
+              <section className={CARTA}>
+                <Label as="div">
+                  {salio(corrida) ? 'Qué se mandó · las respuestas de ese día' : 'Qué se leyó al validar'}
+                </Label>
+                {corrida.respuestas.length === 0 && <Ayuda>Esta corrida no guardó respuestas.</Ayuda>}
+                <ol className="m-0 flex list-none flex-col gap-3 p-0">
+                  {corrida.respuestas.map((r, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className={NOTA}>{String(i + 1)}</span>
+                      <div className="flex flex-col gap-2">
+                        <span className="whitespace-pre-line font-body text-cuerpo leading-cuerpo text-ink">
+                          {r.error === null ? r.respuesta : `No hubo respuesta: ${r.error}.`}
+                        </span>
+                        {r.error === null && <FuentesDeRespuesta fuentes={r.fuentes} format={format} />}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+            {corrida.fuera.length > 0 && (
+              <section className={CARTA}>
+                <Label as="div">
+                  {corrida.estado === 'saltado'
+                    ? 'No salió · ninguna pregunta tenía respuesta'
+                    : 'Quedaron fuera del correo'}
+                </Label>
+                {/* **La alerta sale sólo de un envío programado**: una prueba la
+                    está mirando quien la pidió (`ccef94f`). */}
+                {corrida.tipo === 'envio' && <Ayuda>Se le avisó por correo a quien creó el reporte.</Ayuda>}
+                <ul aria-label="Preguntas fuera del correo" className="m-0 flex list-none flex-col gap-3 p-0">
+                  {corrida.fuera.map((f, i) => (
+                    <li key={i} className="flex flex-col gap-1">
+                      <span className="font-body text-cuerpo leading-cuerpo text-ink">{f.pregunta}</span>
+                      <Label>{motivo(f, format)}</Label>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
         )}
       </div>

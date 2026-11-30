@@ -3833,6 +3833,26 @@ components:
             procedencia» (`reportSourcesFromSQL`). Una por tabla Gold citada en
             el SQL, sin repetir.
 
+    ReportSkippedQuestion:
+      type: object
+      x-origen: ccef94f
+      description: |
+        `ports.DDReportSkippedQuestion` · una pregunta que no entró al correo
+        (P6.12). La arma `FilterReportAnswersForDelivery` en
+        `services/dd_report_mailer.go`.
+      required: [question, reason]
+      properties:
+        question: { type: string }
+        reason:
+          type: string
+          enum: [no_data, error, stale]
+          description: Sin respuesta, error al responder, o una fuente vencida.
+        source:
+          type: string
+          description: La fuente vencida · sólo con `stale`, `omitempty`.
+        freshness:
+          type: string
+          description: Su última carga, como la trae la fuente · sólo con `stale`, `omitempty`.
     ReportAnswerSource:
       type: object
       description: |
@@ -3926,10 +3946,23 @@ components:
           type: string
           enum: [validation, delivery, test]
           description: '`test` desde `5b917f7` · un envío de prueba, con `sent_to` de un solo correo.'
-        status: { type: string, enum: [ok, partial, error] }
+        status:
+          type: string
+          enum: [ok, partial, error, skipped]
+          description: |
+            `skipped` desde `ccef94f`, sin medir en QA: **ninguna pregunta tuvo
+            respuesta entregable y el correo no salió** (P6.13). Un envío con
+            preguntas fuera queda `partial`.
         answers:
           type: [array, 'null']
           items: { $ref: '#/components/schemas/ReportAnswer' }
+          description: Lo que se mandó · desde `ccef94f`, sólo las preguntas que entraron al correo.
+        skipped:
+          type: [array, 'null']
+          items: { $ref: '#/components/schemas/ReportSkippedQuestion' }
+          description: |
+            Las preguntas que quedaron fuera del correo y por qué · `omitempty`,
+            desde `ccef94f`, sin medir en QA (P6.14).
         sent_to:
           type: array
           items: { type: string }

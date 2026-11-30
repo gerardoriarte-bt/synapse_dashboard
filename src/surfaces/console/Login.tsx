@@ -15,6 +15,7 @@ import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { login } from '../../api/auth'
 import { saveToken } from '../../app/auth/session'
+import { leerVolverA, olvidarVolverA } from '../../app/auth/volverA'
 import { ApiError } from '../../api/types'
 import { PasswordReset } from './PasswordReset'
 import { RequestAccess } from './RequestAccess'
@@ -44,8 +45,10 @@ export function Login() {
   const [recuperando, setRecuperando] = useState(false)
   const [solicitando, setSolicitando] = useState(false)
 
-  // A dónde volver: el guardia guarda de dónde te sacó.
-  const destino = (location.state as { from?: string } | null)?.from ?? '/'
+  // A dónde volver: el guardia guarda de dónde te sacó; si se llegó por un
+  // token vencido, lo guardó `AppProviders` · F6.13, ver `app/auth/volverA.ts`.
+  // Se lee una vez y se olvida recién al entrar: si el login falla, sigue ahí.
+  const [destino] = useState(() => (location.state as { from?: string } | null)?.from ?? leerVolverA() ?? '/')
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault()
@@ -54,6 +57,7 @@ export function Login() {
     try {
       const { token } = await login(email, password)
       saveToken(token)
+      olvidarVolverA()
       navigate(destino, { replace: true })
     } catch (err) {
       // El mensaje es el del servicio · §8: no se inventa uno vago encima de

@@ -160,3 +160,36 @@ describe('los envíos · `GET …/runs`', () => {
     expect(validacion?.error).toBe('')
   })
 })
+
+describe('lo que quedó fuera del correo · `ccef94f` · F6.12', () => {
+  it('`skipped` es «saltado», no un error, y cada pregunta fuera trae su motivo', async () => {
+    // **Antes de esto `skipped` caía en el `else` y se leía «Falló»**: el
+    // adaptador traducía a error todo lo que no fuera `ok` ni `partial`.
+    server.use(
+      http.get(`${API}/admin/tenants/:t/reports/:r/runs`, () =>
+        ok([
+          {
+            id: 'c-1', report_id: 'r-1', tenant_id: T, kind: 'delivery', status: 'skipped', answers: null,
+            skipped: [
+              { question: '¿Qué hacemos?', reason: 'no_data' },
+              { question: '¿Cuánto invertimos?', reason: 'stale', source: 'GLD_PAID_MEDIA', freshness: '2026-11-01T06:10:00Z' },
+              { question: '¿Y las visitas?', reason: 'error', source: '' },
+            ],
+            sent_to: [], actor_user_id: null, error: 'sin preguntas entregables', created_at: '2026-12-01T13:00:00Z',
+          },
+          { id: 'c-2', report_id: 'r-1', tenant_id: T, kind: 'delivery', status: 'partial', answers: [], sent_to: ['a@b.co'], actor_user_id: null, created_at: '2026-11-01T13:00:00Z' },
+        ]),
+      ),
+    )
+    const [saltado, viejo] = await adminApi.corridasDeReporte(T, 'r-1')
+    expect(saltado?.estado).toBe('saltado')
+    expect(saltado?.fuera).toEqual([
+      { pregunta: '¿Qué hacemos?', motivo: 'sin-dato', fuente: null, cargadaEn: null },
+      { pregunta: '¿Cuánto invertimos?', motivo: 'vencida', fuente: 'GLD_PAID_MEDIA', cargadaEn: '2026-11-01T06:10:00Z' },
+      // Una fuente vacía es «no hay», no una fuente sin nombre.
+      { pregunta: '¿Y las visitas?', motivo: 'error', fuente: null, cargadaEn: null },
+    ])
+    // Una corrida de antes de `ccef94f` no trae el campo: queda vacío.
+    expect(viejo?.fuera).toEqual([])
+  })
+})

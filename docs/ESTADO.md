@@ -5,10 +5,10 @@
 > es este archivo y se arregla regenerándolo, no editándolo.
 
 
-**226 de 289 tareas cerradas.** 24 parciales · 35 pendientes · 4 diferidas.
+**227 de 289 tareas cerradas.** 25 parciales · 33 pendientes · 4 diferidas.
 
 
-## Front · 165 de 184
+## Front · 166 de 184
 
 | Fase | Avance | Hechas | Parciales | Pendientes |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@
 | 3 · Chat contextual | `█████████████████·····` | 13/17 | 0 | 2 |
 | 4 · Admin y Builder | `██████████████████████` | 24/24 | 0 | 0 |
 | 5 · Pruebas y pulido | `█████████████████████·` | 58/62 | 0 | 3 |
-| 6 · Métricas y reporte | `███████···············` | 4/13 | 6 | 3 |
+| 6 · Métricas y reporte | `████████··············` | 5/13 | 7 | 1 |
 
 ## Backend · 61 de 105
 
@@ -56,13 +56,12 @@
 
 ---
 
-## Se puede tomar hoy · 6 del front
+## Se puede tomar hoy · 5 del front
 
 - **F3.16** · El mes en curso se marca en el trazo, no sólo en un aviso
 - **F3.17** · Un dato que falta se dibuja como hueco
 - **F5.21** · Qué hace un gráfico cuando el dato excede lo legible
 - **F6.11** · La plantilla del correo del reporte
-- **F6.13** · La consola abre el período de la dirección
 - **F6.4** · Transcribir las rutas de reportes al cable de administración
 
 ---
