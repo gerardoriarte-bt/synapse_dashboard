@@ -1957,12 +1957,26 @@ export type ValidacionDeReporte = {
   respuestas: RespuestaDeReporte[]
 }
 
+/** Una pregunta que no entró al correo · `ports.DDReportSkippedQuestion`. */
+export type PreguntaFuera = {
+  pregunta: string
+  motivo: 'sin-dato' | 'error' | 'vencida'
+  /** La fuente vencida y su última carga · sólo con `vencida`. */
+  fuente: string | null
+  cargadaEn: string | null
+}
+
 export type CorridaDeReporte = {
   id: string
   /** `prueba` desde `5b917f7`: un envío a quien lo pidió, marcado aparte. */
   tipo: 'validacion' | 'envio' | 'prueba'
-  estado: 'ok' | 'parcial' | 'error'
+  /** `saltado` desde `ccef94f`: ninguna pregunta tenía respuesta y **el correo
+   *  no salió** (P6.13). No es una falla, y no se rotula como una. */
+  estado: 'ok' | 'parcial' | 'error' | 'saltado'
   respuestas: RespuestaDeReporte[]
+  /** Las preguntas que quedaron fuera del correo y por qué (P6.12, P6.14).
+   *  Vacío en una corrida de antes de `ccef94f`, que no lo guardaba. */
+  fuera: PreguntaFuera[]
   /** Los correos a los que salió · vacío en una validación. **No hay resultado
    *  por destinatario ni rebotes**: el servicio guarda la lista y un error. */
   enviadoA: string[]
@@ -2044,12 +2058,37 @@ const TIPOS_DE_CORRIDA: Record<string, CorridaDeReporte['tipo']> = {
   test: 'prueba',
 }
 
+const ESTADOS_DE_CORRIDA: Record<A['ReportRun']['status'], CorridaDeReporte['estado']> = {
+  ok: 'ok',
+  partial: 'parcial',
+  error: 'error',
+  skipped: 'saltado',
+}
+
+const MOTIVOS: Record<A['ReportSkippedQuestion']['reason'], PreguntaFuera['motivo']> = {
+  no_data: 'sin-dato',
+  error: 'error',
+  stale: 'vencida',
+}
+
+function adaptarPreguntaFuera(w: A['ReportSkippedQuestion']): PreguntaFuera {
+  return {
+    pregunta: w.question,
+    motivo: MOTIVOS[w.reason] ?? 'error',
+    fuente: w.source === undefined || w.source === '' ? null : w.source,
+    cargadaEn: w.freshness === undefined || w.freshness === '' ? null : w.freshness,
+  }
+}
+
 function adaptarCorridaDeReporte(w: A['ReportRun']): CorridaDeReporte {
   return {
     id: w.id,
     tipo: TIPOS_DE_CORRIDA[w.kind] ?? 'envio',
-    estado: w.status === 'ok' ? 'ok' : w.status === 'partial' ? 'parcial' : 'error',
+    // **Un estado que no se conoce es un error, no un éxito** · igual que antes
+    // de `ccef94f`, cuando `skipped` caía acá y se leía «Falló».
+    estado: ESTADOS_DE_CORRIDA[w.status] ?? 'error',
     respuestas: (w.answers ?? []).map((a) => adaptarRespuesta(a as A['ReportAnswer'])),
+    fuera: (w.skipped ?? []).map(adaptarPreguntaFuera),
     enviadoA: w.sent_to,
     actorId: w.actor_user_id ?? null,
     error: w.error ?? '',

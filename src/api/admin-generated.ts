@@ -2722,6 +2722,23 @@ export interface components {
             sources?: components["schemas"]["ReportAnswerSource"][];
         };
         /**
+         * @description `ports.DDReportSkippedQuestion` · una pregunta que no entró al correo
+         *     (P6.12). La arma `FilterReportAnswersForDelivery` en
+         *     `services/dd_report_mailer.go`.
+         */
+        ReportSkippedQuestion: {
+            question: string;
+            /**
+             * @description Sin respuesta, error al responder, o una fuente vencida.
+             * @enum {string}
+             */
+            reason: "no_data" | "error" | "stale";
+            /** @description La fuente vencida · sólo con `stale`, `omitempty`. */
+            source?: string;
+            /** @description Su última carga, como la trae la fuente · sólo con `stale`, `omitempty`. */
+            freshness?: string;
+        };
+        /**
          * @description `ports.DDReportAnswerSource` · de dónde salió una cifra. Armada en
          *     `services/dd_report_sources.go` leyendo el SQL del turno.
          */
@@ -2812,9 +2829,20 @@ export interface components {
              * @enum {string}
              */
             kind: "validation" | "delivery" | "test";
-            /** @enum {string} */
-            status: "ok" | "partial" | "error";
+            /**
+             * @description `skipped` desde `ccef94f`, sin medir en QA: **ninguna pregunta tuvo
+             *     respuesta entregable y el correo no salió** (P6.13). Un envío con
+             *     preguntas fuera queda `partial`.
+             * @enum {string}
+             */
+            status: "ok" | "partial" | "error" | "skipped";
+            /** @description Lo que se mandó · desde `ccef94f`, sólo las preguntas que entraron al correo. */
             answers: components["schemas"]["ReportAnswer"][] | null;
+            /**
+             * @description Las preguntas que quedaron fuera del correo y por qué · `omitempty`,
+             *     desde `ccef94f`, sin medir en QA (P6.14).
+             */
+            skipped?: components["schemas"]["ReportSkippedQuestion"][] | null;
             /** @description Los correos a los que salió. Vacío en una validación. */
             sent_to: string[];
             /**

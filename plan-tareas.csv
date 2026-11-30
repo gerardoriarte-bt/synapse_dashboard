@@ -850,7 +850,7 @@ F6.11,Front · Fase 6 — Métricas por cliente y reporte programado,Front,6,Mé
 F6.12,Front · Fase 6 — Métricas por cliente y reporte programado,Front,6,Métricas por cliente y reporte programado,"La alerta al admin, dentro de la plataforma","En el historial de envíos de un reporte (ReportRuns.tsx), cada envío dice qué preguntas quedaron fuera del correo y por qué, o que el envío se saltó porque ninguna tenía respuesta (P6.14).","• Un envío con preguntas fuera se distingue de uno completo sin abrirlo.
 • Cada pregunta fuera dice su razón: sin dato, error o fuente vencida con su última carga.
 • Un envío saltado se ve como saltado, no como fallido.
-• Se transcribe el campo nuevo de runs al cable antes de construir, y la prueba del adaptador va de entrada.",pendiente,si,B6.7,equipo:front fase:6 estado:pendiente nueva bloqueada
+• Se transcribe el campo nuevo de runs al cable antes de construir, y la prueba del adaptador va de entrada.",parcial,si,B6.7,equipo:front fase:6 estado:parcial nueva bloqueada
 F6.13,Front · Fase 6 — Métricas por cliente y reporte programado,Front,6,Métricas por cliente y reporte programado,La consola abre el período de la dirección,"«Abrir en Synapse» del correo enlaza ?period=AAAA-MM, y la consola no lo lee: el período vive en el estado de ConsoleContainer.tsx. Medido el 2026-11-30 (docs/AUDITORIA-2026-11-30-respuesta-ccef94f.md §3).","• Al abrir /?period=2026-10, la consola arranca en octubre de 2026 si ese período está entre los disponibles del cliente.
 • Un período que no existe se ignora y abre el de siempre, sin error.
 • Cambiar de período en la consola no deja la dirección con un período viejo que, al recargar, vuelva a otro mes.
