@@ -46,7 +46,9 @@ export function AuthGuard({ children }: { children: ReactNode }) {
   })
 
   if (!hasSession()) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />
+    // **Con la consulta** · F6.13: el enlace del correo es `/?period=2026-10`, y
+    // con sólo `pathname` el login volvía a `/` y el período se perdía.
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
   }
 
   // Mientras se sabe si la contraseña sigue siendo la asignada NO se pinta la

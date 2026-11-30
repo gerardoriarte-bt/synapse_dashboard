@@ -21,7 +21,7 @@ import {
   useChatAgents,
   useTenants,
 } from '../../api/hooks'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { conParams, problemaDeGrafico } from '../resolverPanel'
 import { blockTable } from '../../catalog/blocks'
 import { plotTable } from '../../catalog/plots'
@@ -61,7 +61,12 @@ import type { Metric, PanelType, Payload } from '../../api/types'
 
 export function ConsoleContainer() {
   const [tabId, setTabId] = useState<string | null>(null)
-  const [periodId, setPeriodId] = useState<string | null>(null)
+  /** **El período puede llegar en la dirección** · F6.13 · 2026-11-30. El
+   *  correo del reporte enlaza `?period=2026-10`, y la consola lo ignoraba: el
+   *  enlace abría el mes en curso con cualquier período. Cuenta como una
+   *  elección de quien mira, que es lo que es: alguien pidió ese mes. */
+  const [direccion, setDireccion] = useSearchParams()
+  const [periodId, setPeriodId] = useState<string | null>(() => direccion.get('period'))
   /** Desde qué panel se preguntó · F3.3. **Un solo estado**, que es lo que hace
    *  estructuralmente imposible tener dos hojas abiertas — la red del contador
    *  de `ChatOverlay` es para quien monte una desde otro lado. */
@@ -153,6 +158,28 @@ export function ConsoleContainer() {
   // incompleta** · 2026-10-10. Es `open_period` renombrado por el adaptador: si
   // no llegó, ningún período lo es y no se marca nada.
   const mesEnCurso = periods.find((p) => p.enCurso === true)?.id
+  /** **Sólo vale una elección que el cliente tiene.** Un `?period=` viejo o mal
+   *  escrito no puede apagar la caída al mes anterior —que se desactiva cuando
+   *  alguien eligió—: se trata como si no hubiera elección, y la consola abre
+   *  como siempre, sin error. */
+  const periodoElegido = periodId !== null && periods.some((p) => p.id === periodId) ? periodId : null
+  /** Elegir a mano saca el período de la dirección: si no, al recargar volvería
+   *  el mes del enlace y no el que se estaba mirando. */
+  const quitarPeriodoDeLaDireccion = () => {
+    if (!direccion.has('period')) return
+    setDireccion(
+      (antes) => {
+        const despues = new URLSearchParams(antes)
+        despues.delete('period')
+        return despues
+      },
+      { replace: true },
+    )
+  }
+  const elegirPeriodo = (id: string) => {
+    setPeriodId(id)
+    quitarPeriodoDeLaDireccion()
+  }
 
   /** ── EL MES ABIERTO ARRANCA VACÍO, Y ASÍ LA CONSOLA NACÍA MUERTA ───────────
    *
@@ -189,14 +216,14 @@ export function ConsoleContainer() {
    *  se vuelve falso, y volvería a octubre — y otra vez. **El latch se escribe
    *  UNA vez**, mirando el batch del mes abierto, y no se vuelve a evaluar.
    *
-   *  **Elegir un período a mano gana siempre**: `periodId` se consulta antes, así
+   *  **Elegir un período a mano gana siempre**: `periodoElegido` se consulta antes, así
    *  que quien quiera ver octubre vacío lo ve, con sus paneles declarando por qué.
    *  La caída es sólo para el arranque. */
   const [caidoA, setCaidoA] = useState<string | null>(null)
   const abierto = periods[0]
   const siguiente = periods[1]
   const activePeriod =
-    periods.find((p) => p.id === periodId) ??
+    periods.find((p) => p.id === periodoElegido) ??
     periods.find((p) => p.id === caidoA) ??
     abierto
 
@@ -233,7 +260,7 @@ export function ConsoleContainer() {
    *
    *  Las tres guardas que quedan, cada una con un caso que rompería algo:
    *
-   *   · `periodId !== null` — alguien eligió a mano y su elección manda.
+   *   · `periodoElegido !== null` — alguien eligió a mano y su elección manda.
    *   · `caidoA !== null` — ya se decidió; volver a evaluar es el lazo.
    *   · `siguiente === undefined` — con un solo período no hay a dónde caer.
    *
@@ -243,7 +270,7 @@ export function ConsoleContainer() {
    *  ninguna prueba, y al mirar por qué resultó que ninguna de las dos protegía
    *  nada:
    *
-   *   · «sólo se juzga el mes abierto» — cuando `periodId` y `caidoA` son los dos
+   *   · «sólo se juzga el mes abierto» — cuando `periodoElegido` y `caidoA` son los dos
    *     `null`, `activePeriod` **es** el abierto por construcción.
    *   · «una pestaña sin paneles no es un mes sin dato» — `usePanelsBatch` ya
    *     tiene `enabled: … && panelIds.length > 0`, así que sin paneles la
@@ -266,7 +293,7 @@ export function ConsoleContainer() {
    *  React vuelve a renderizar antes de pintar. **No hay lazo** por la misma
    *  guarda de siempre: con `caidoA` puesto no se vuelve a evaluar. Las pruebas
    *  de `mesNuevoSinDato.test.tsx` fijan el comportamiento, y pasan igual. */
-  if (periodId === null && caidoA === null && batch.isSuccess && siguiente !== undefined) {
+  if (periodoElegido === null && caidoA === null && batch.isSuccess && siguiente !== undefined) {
     const lote = Object.values(batch.data ?? {})
     const conValor = lote.some((pl) => pl.estado === 'DISPONIBLE' || pl.estado === 'DEGRADADO')
     // **Un mes que FALLÓ no está vacío** · 2026-10-21, visto en QA con Keralty:
@@ -281,7 +308,7 @@ export function ConsoleContainer() {
   /** Qué contarle a quien mira, cuando se cayó. Ausente si no se cayó: el aviso
    *  existe para explicar una sustitución, y sin sustitución sería ruido. */
   const avisoDePeriodo =
-    caidoA !== null && periodId === null && abierto !== undefined
+    caidoA !== null && periodoElegido === null && abierto !== undefined
       ? `${abierto.etiqueta} todavía no tiene datos calculados · se muestra ${activePeriod?.etiqueta ?? ''}`
       : undefined
 
@@ -360,6 +387,7 @@ export function ConsoleContainer() {
   const { mutate: saltar, ...salto } = useSaltoDeCliente(() => {
     setTabId(null)
     setPeriodId(null)
+    quitarPeriodoDeLaDireccion()
     setCaidoA(null)
     setAskingPanelId(null)
     setAskingTab(false)
@@ -566,7 +594,7 @@ export function ConsoleContainer() {
       rejectedMetrics={rejectedMetrics}
       format={format}
       onSelectTab={setTabId}
-      onSelectPeriod={setPeriodId}
+      onSelectPeriod={elegirPeriodo}
       onChangeTheme={(theme) => saveTheme.mutate(theme)}
       onSelectDashboard={(dashboardId) => {
         // **Reiniciar la pestaña es el segundo bullet del criterio**, y su
