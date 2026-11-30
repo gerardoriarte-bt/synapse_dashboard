@@ -83,11 +83,18 @@ mover nada.
 
 ## Qué falta en el backend
 
-Medido en `d1922808`: **ya calcula** `spend`, `roas_paid`, `mer_total`,
-`brand_spend_total`, `perf_spend_total`, `pacing_annual_30m`,
-`bounce_rate_paid`, `budget_status` y `goal_attainment`. **No calcula**
-`perf_spend_platforms`, `roas_paid_platforms`, `bounce_rate_total` ni
-`category_mix`, que el catálogo tiene.
+**De las 60 claves del catálogo, 43 tienen consulta y 17 no.** Medido el
+2026-11-30 con un programa que resuelve cada clave del catálogo por
+`CanonicalKey` contra `MetricRegistry`, en `d1922808`; ninguna de las 43 tiene
+otra forma que la del catálogo.
+
+| Las 17 sin consulta | Por qué | Qué falta |
+|---|---|---|
+| `aov_paid`, `atc_paid`, `atc_rate_paid`, `rpv_paid`, `visits_share_paid_pct`, `cm3_margin_pct`, `bounce_rate_total`, `roas_paid_platforms`, `perf_spend_platforms` | **El dato está**: columnas de las vistas de rentabilidad y de `GLD_ECOMM_DAILY_PERFORMANCE`, con cifra de septiembre a noviembre | La consulta · pedida al backend |
+| `category_mix` | El nombre de la venta sin división | Producto |
+| `target_pacing_2030` | Duplica a `pacing_annual_30m`, que sí tiene consulta | Datos dice cuál queda |
+| `revenue_forecast`, `revenue_forecast_close`, `inventory_forecast`, `media_roas_recommendation` | Pronósticos sin serie viva en Snowflake | Fuente · datos dice que se muestran «—» |
+| `mmm_channel_contribution`, `mmm_weekly_contribution` | `MMM_RESULTS_CHANNELS` no tiene fecha | Datos · preguntado |
 
 ## Lo que sigue
 
@@ -96,6 +103,6 @@ Medido en `d1922808`: **ya calcula** `spend`, `roas_paid`, `mer_total`,
   y dos detalles del documento.
 - **Al backend** · `docs/MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md`:
   reponer la meta de «Inversión» con `BUDGET_ADS_FY27_USD` y calcular las
-  cuatro claves que faltan.
+  nueve claves que tienen el dato listo.
 - **Producto** decide cómo se llama la venta sin división en `category_mix`.
   Datos propone «Sin clasificar» u «Otros / Tráfico general».

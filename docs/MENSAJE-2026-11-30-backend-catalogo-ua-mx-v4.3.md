@@ -1,11 +1,13 @@
-# Para el equipo de backend · UA MX v4.3: la meta de «Inversión» y tres claves · 2026-11-30
+# Para el equipo de backend · UA MX v4.3: la meta de «Inversión» y nueve claves · 2026-11-30
 
 **Medido contra `d1922808` el 2026-11-30**, leyendo
 `internal/core/dashboard/snowflake/queries.go` de
 `feature/dynamic-dashboard-backend`: qué claves de UA tienen consulta y de
 dónde sale `TargetField`. En Snowflake, en solo lectura con
-`RL_BT_UA_TRANSFORM`: las columnas y los valores de octubre de
-`GLD_ECOMM_PROFITABILITY_UNIT_ECONOMICS`. El detalle está en
+`RL_BT_UA_TRANSFORM`: las columnas y los valores de septiembre a noviembre de
+`GLD_ECOMM_PROFITABILITY_UNIT_ECONOMICS`, y las 60 claves de
+`SYNAPSE_METRIC_CATALOG` contra `MetricRegistry` y `catalogKeyAliases`:
+**43 tienen consulta y 17 no**. El detalle está en
 `docs/AUDITORIA-2026-11-30-catalogo-ua-mx-v4.3.md`.
 
 Hola. Datos entregó la v4.3 del catálogo de UA MX y contestó la base del
@@ -31,16 +33,27 @@ base de plataformas (55 936 sobre 75 974, 73,6 % en octubre) y cierra consigo
 misma. Datos recomienda usar `PACING_ADS_FY27_PCT` para el estado del
 presupuesto; **eso lo decide producto** y se los avisamos.
 
-## 2 · Tres claves del catálogo sin consulta
+## 2 · Nueve claves del catálogo sin consulta, con el dato listo
 
-Están en `SYNAPSE_METRIC_CATALOG` y no en `MetricRegistry`. Las columnas
-existen, medido:
+Están en `SYNAPSE_METRIC_CATALOG` y no en `MetricRegistry`, ni con alias. **Las
+nueve tienen cifra** en septiembre, octubre y noviembre, medido. Las ocho
+primeras son columnas de `GLD_ECOMM_PROFITABILITY_UNIT_ECONOMICS` (por mes) y
+de `GLD_ECOMM_PROFITABILITY_DAILY` (por día):
 
-| Clave | Columna | Octubre |
-|---|---|---|
-| `perf_spend_platforms` | `GROSS_SPEND` de `GLD_ECOMM_DAILY_PERFORMANCE`, sumado | 55 936 |
-| `roas_paid_platforms` | `ROAS_PAID_PLATFORMS` | 6,85 |
-| `bounce_rate_total` | `BOUNCE_RATE_TOTAL_PCT` | 24,92 |
+| Clave | Forma | Columna | Octubre |
+|---|---|---|---|
+| `aov_paid` | scalar | `AOV_PAID` | 101,71 |
+| `atc_paid` | scalar | `ATC_PAID` | 65 286 |
+| `atc_rate_paid` | scalar | `ATC_RATE_PAID_PCT` | 11,75 |
+| `rpv_paid` | scalar | `RPV_PAID` | 0,69 |
+| `visits_share_paid_pct` | scalar | `VISITS_SHARE_PAID_PCT` | 32,05 |
+| `cm3_margin_pct` | scalar | `CM3_MARGIN_PCT` | 12,94 |
+| `bounce_rate_total` | scalar | `BOUNCE_RATE_TOTAL_PCT` | 24,92 |
+| `roas_paid_platforms` | scalar | `ROAS_PAID_PLATFORMS` | 6,85 |
+| `perf_spend_platforms` | scalar | `GROSS_SPEND` de `GLD_ECOMM_DAILY_PERFORMANCE`, sumado | 55 936 |
+
+**Las razones del mes, de la vista mensual**: `AOV_PAID`, las tasas y los ROAS
+salen de sumas del mes; promediar los valores diarios daría otra cifra.
 
 ## 3 · Lo que todavía no
 
@@ -56,6 +69,6 @@ existen, medido:
 ## Cómo lo comprobamos
 
 Con octubre materializado en QA: «Inversión» muestra 224 312 con «% DE LA
-META 100 %». Las tres claves nuevas dan 55 936, 6,85x y 24,92 %.
+META 100 %», y las nueve claves dan las cifras de octubre de la tabla.
 
 Gracias.
