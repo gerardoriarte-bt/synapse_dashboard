@@ -24,7 +24,10 @@
   .Report      string  el nombre del reporte, como lo escribió quien lo creó
   .Tenant      string  el nombre del cliente (tenantDisplayName)
   .Preheader   string  el texto que el cliente de correo muestra en la bandeja
-  .LogoSrc     URL     "cid:synapse-logo" en el envío; data: en la vista previa
+  .LogoSrc     template.URL, NO string · "cid:synapse-wordmark" en el envío,
+                       data: en la vista previa. Como string, html/template
+                       descarta el esquema cid: y escribe src="#ZgotmplZ":
+                       pasó en ccef94f (2026-11-30)
   .IsTest      bool    envío de prueba (B6.6)
   .Answers     []      sólo las que tienen respuesta, en el orden del reporte
     .Question  string
