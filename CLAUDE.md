@@ -624,9 +624,14 @@ se ve**: `LogoSrc` va como `string` y `html/template` escribe
 `docs/MENSAJE-2026-11-30-backend-logo-del-correo.md`, **que manda el
 humano**. **QA sin medir**: la sesión venció; no se sabe si está desplegado.
 
-**Lo nuestro que se destrabó**: F6.12, el historial con `skipped` (hoy un
-envío saltado se vería «Falló»), y **F6.13, que la consola lea `?period=`**,
-porque el enlace del correo no abre el mes que dice.
+**F6.13 y F6.12, hechas el mismo día** (#161 y #162). La consola abre el
+`?period=` del enlace **también después del login**, que era donde se perdía,
+por los dos caminos: sin token y con uno vencido (`app/auth/volverA.ts`). El
+historial rotula «No se envió» y «Enviado · N fuera», y dice qué quedó fuera
+y por qué. **Pendiente**: ajustar en el `.pen` la cuarta respuesta de «A7 ·
+Envíos de un reporte», que todavía declara la pregunta sin dato dentro de lo
+mandado. El CLI de pen.dev no dejó exportar (límite del plan gratuito), y el
+`.pen` no se commitea sin mirar el render.
 
 ### ⇩ ACÁ SE PARÓ · 2026-11-27 (tarde) · esperando el despliegue del backend
 
