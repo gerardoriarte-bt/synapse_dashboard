@@ -479,7 +479,8 @@ envío se saltó porque ninguna tenía respuesta (P6.14).
 - Se transcribe el campo nuevo de `runs` al cable antes de construir, y la
   prueba del adaptador va de entrada.
 
-### ➕ F6.13 ⬜ La consola abre el período de la dirección
+### ➕ F6.13 ✅ La consola abre el período de la dirección
+**Hecha el 2026-11-30.** `ConsoleContainer.tsx` toma `?period=` como elección inicial, sólo si el cliente tiene ese período, y lo saca de la dirección al elegir a mano o al cambiar de cliente. **Al medirla apareció que el enlace no sobrevivía al login**, por los dos caminos: el guardia guardaba sólo `pathname`, y con un token vencido el `401` iba a `/login` sin guardar nada. Lo arreglan `AuthGuard` (con la consulta), `app/auth/volverA.ts` (el destino en `sessionStorage`, sólo rutas propias) y `Login`. Pruebas en `tests/surfaces/console/periodoEnLaDireccion.test.tsx` y `tests/app/volverA.test.tsx`, cada una vista fallar con su mutación (ocho). **Mirada en `dev:mock`**: `?ir=/?period=2026-08` pasó por el login y abrió agosto.
 **Descripción.** «Abrir en Synapse» del correo enlaza `?period=AAAA-MM`, y la
 consola no lo lee: el período vive en el estado de `ConsoleContainer.tsx`.
 Medido el 2026-11-30 (`docs/AUDITORIA-2026-11-30-respuesta-ccef94f.md` §3).
