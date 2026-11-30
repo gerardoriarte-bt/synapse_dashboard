@@ -619,6 +619,12 @@ puerta— comprueba que siga frenando.
 `docs/BITACORA-2026-11-30.md`**, con la receta para levantar la app en local
 contra el backend al día.
 
+**Por dónde retomar** (§4 de la bitácora): los PRs de Dependabot #155–#159,
+con nginx primero y la línea de `libxslt` del `Dockerfile`; después, que el
+editor abra el último mes con dato como la consola. **Los mensajes del día
+—los dos de la v4.3 y el del logo del correo— se enviaron el 2026-11-30, los
+mandó el humano. Lo que sigue es esperar, no volver a pedirlo.**
+
 **Medida en Snowflake** (`docs/AUDITORIA-2026-11-30-catalogo-ua-mx-v4.3.md`):
 contesta las tres preguntas de la v4.2. **La base del presupuesto quedó
 clara**: la consolidada es `BUDGET_ADS_FY27_USD` (225 000 en octubre, 99,7 %
@@ -632,7 +638,7 @@ con `TOTAL_AD_SPEND`), y la de plataformas `BUDGET_TARGET` (73,6 % con
   «Ingresos», da 397 553 en octubre, y `TARGET_REVENUE_FY27_USD` 1 050 000.
 
 **Dos mensajes**: `MENSAJE-2026-11-30-datos-catalogo-ua-mx-v4.3.md` (el
-duplicado, las metas y tres detalles), que manda el humano, y
+duplicado, las metas y tres detalles), **enviado el 2026-11-30**, y
 `MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md` (reponer la meta de
 «Inversión» con `BUDGET_ADS_FY27_USD` y nueve claves sin consulta), **enviado
 el 2026-11-30, lo mandó el humano. Lo que sigue es esperar, no volver a
@@ -650,8 +656,8 @@ plantilla es la nuestra byte a byte, el filtro, la alerta al admin, el texto
 plano, `quoted-printable` y la meta de «Inversión» están bien. **El logo no
 se ve**: `LogoSrc` va como `string` y `html/template` escribe
 `src="#ZgotmplZ"`. Lo pide, con el mes del enlace y el pie del correo,
-`docs/MENSAJE-2026-11-30-backend-logo-del-correo.md`, **que manda el
-humano**. **QA sin medir**: la sesión venció; no se sabe si está desplegado.
+`docs/MENSAJE-2026-11-30-backend-logo-del-correo.md`, **enviado el
+2026-11-30, lo mandó el humano**. **QA sin medir**: la sesión venció; no se sabe si está desplegado.
 
 **F6.13 y F6.12, hechas el mismo día** (#161 y #162). La consola abre el
 `?period=` del enlace **también después del login**, que era donde se perdía,
