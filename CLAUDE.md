@@ -627,10 +627,12 @@ con `TOTAL_AD_SPEND`), y la de plataformas `BUDGET_TARGET` (73,6 % con
 - **Hay dos metas de venta que no coinciden**: `REV_TARGET` diario, que usa
   «Ingresos», da 397 553 en octubre, y `TARGET_REVENUE_FY27_USD` 1 050 000.
 
-**Dos mensajes, que manda el humano**:
-`MENSAJE-2026-11-30-datos-catalogo-ua-mx-v4.3.md` (el duplicado, las metas y
-tres detalles) y `MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md` (reponer
-la meta de «Inversión» con `BUDGET_ADS_FY27_USD` y nueve claves sin consulta).
+**Dos mensajes**: `MENSAJE-2026-11-30-datos-catalogo-ua-mx-v4.3.md` (el
+duplicado, las metas y tres detalles), que manda el humano, y
+`MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md` (reponer la meta de
+«Inversión» con `BUDGET_ADS_FY27_USD` y nueve claves sin consulta), **enviado
+el 2026-11-30, lo mandó el humano. Lo que sigue es esperar, no volver a
+pedirlo.**
 **De las 60 claves del catálogo, el backend calcula 43**; de las 17 restantes,
 nueve tienen el dato listo, dos esperan una decisión y seis no tienen fuente.
 **Producto decide** el nombre de la venta sin división en `category_mix`, y si
