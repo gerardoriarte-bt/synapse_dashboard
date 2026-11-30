@@ -630,7 +630,9 @@ con `TOTAL_AD_SPEND`), y la de plataformas `BUDGET_TARGET` (73,6 % con
 **Dos mensajes, que manda el humano**:
 `MENSAJE-2026-11-30-datos-catalogo-ua-mx-v4.3.md` (el duplicado, las metas y
 tres detalles) y `MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md` (reponer
-la meta de «Inversión» con `BUDGET_ADS_FY27_USD` y tres claves sin consulta).
+la meta de «Inversión» con `BUDGET_ADS_FY27_USD` y nueve claves sin consulta).
+**De las 60 claves del catálogo, el backend calcula 43**; de las 17 restantes,
+nueve tienen el dato listo, dos esperan una decisión y seis no tienen fuente.
 **Producto decide** el nombre de la venta sin división en `category_mix`, y si
 el estado del presupuesto pasa a la base consolidada.
 
