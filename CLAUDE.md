@@ -613,6 +613,21 @@ puerta— comprueba que siga frenando.
 
 ## Dónde retomar
 
+### ⇩ ACÁ SE PARÓ · 2026-11-30 · el backend contestó con ccef94f
+
+**`ccef94f` contesta los dos mensajes del 27**, leído y corrido sobre una
+copia de su código (`docs/AUDITORIA-2026-11-30-respuesta-ccef94f.md`): la
+plantilla es la nuestra byte a byte, el filtro, la alerta al admin, el texto
+plano, `quoted-printable` y la meta de «Inversión» están bien. **El logo no
+se ve**: `LogoSrc` va como `string` y `html/template` escribe
+`src="#ZgotmplZ"`. Lo pide, con el mes del enlace y el pie del correo,
+`docs/MENSAJE-2026-11-30-backend-logo-del-correo.md`, **que manda el
+humano**. **QA sin medir**: la sesión venció; no se sabe si está desplegado.
+
+**Lo nuestro que se destrabó**: F6.12, el historial con `skipped` (hoy un
+envío saltado se vería «Falló»), y **F6.13, que la consola lea `?period=`**,
+porque el enlace del correo no abre el mes que dice.
+
 ### ⇩ ACÁ SE PARÓ · 2026-11-27 (tarde) · esperando el despliegue del backend
 
 **Los dos mensajes del día se enviaron el 2026-11-27, los mandó el humano**:
