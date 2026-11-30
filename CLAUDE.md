@@ -615,6 +615,10 @@ puerta— comprueba que siga frenando.
 
 ### ⇩ ACÁ SE PARÓ · 2026-11-30 (tarde) · datos entregó UA MX v4.3
 
+**Lo que costó descubrir y la lista de pendientes del día están en
+`docs/BITACORA-2026-11-30.md`**, con la receta para levantar la app en local
+contra el backend al día.
+
 **Medida en Snowflake** (`docs/AUDITORIA-2026-11-30-catalogo-ua-mx-v4.3.md`):
 contesta las tres preguntas de la v4.2. **La base del presupuesto quedó
 clara**: la consolidada es `BUDGET_ADS_FY27_USD` (225 000 en octubre, 99,7 %
