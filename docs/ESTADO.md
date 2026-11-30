@@ -5,7 +5,7 @@
 > es este archivo y se arregla regenerándolo, no editándolo.
 
 
-**226 de 289 tareas cerradas.** 24 parciales · 35 pendientes · 4 diferidas.
+**226 de 289 tareas cerradas.** 25 parciales · 34 pendientes · 4 diferidas.
 
 
 ## Front · 165 de 184
@@ -18,7 +18,7 @@
 | 3 · Chat contextual | `█████████████████·····` | 13/17 | 0 | 2 |
 | 4 · Admin y Builder | `██████████████████████` | 24/24 | 0 | 0 |
 | 5 · Pruebas y pulido | `█████████████████████·` | 58/62 | 0 | 3 |
-| 6 · Métricas y reporte | `███████···············` | 4/13 | 6 | 3 |
+| 6 · Métricas y reporte | `███████···············` | 4/13 | 7 | 2 |
 
 ## Backend · 61 de 105
 
