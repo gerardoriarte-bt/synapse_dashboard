@@ -270,7 +270,7 @@ de SES que ya existe.
   para ese reporte.
 
 ### ➕ B6.7 ⬜ El correo con la plantilla, y la alerta al admin
-**Pedido el 2026-11-27** en `docs/MENSAJE-2026-11-27-backend-plantilla-del-correo.md`, con la plantilla de F6.11. **Enviado el 2026-11-27**, por el humano. **Lo que sigue es esperar, no volver a pedirlo.**
+**Pedido el 2026-11-27** en `docs/MENSAJE-2026-11-27-backend-plantilla-del-correo.md`, con la plantilla de F6.11. **Enviado el 2026-11-27**, por el humano. **Lo que sigue es esperar, no volver a pedirlo.** **Contestado en `ccef94f`** y corrido el 2026-11-30 (`docs/AUDITORIA-2026-11-30-respuesta-ccef94f.md`): todo está salvo el logo, que sale `#ZgotmplZ`, el mes del enlace y el pie. Lo pide `docs/MENSAJE-2026-11-30-backend-logo-del-correo.md`.
 **Descripción.** Hoy el reporte sale como texto plano en un solo bloque
 (`textToHTML` en `dd_report_mailer.go`). Se cambia por la plantilla
 `correo/reporte.html`, y las preguntas sin respuesta pasan del correo a una
@@ -467,6 +467,7 @@ respuesta y sin colores (P6.10–P6.15).
 - Mirada en un fondo claro y en uno oscuro antes de entregarla.
 
 ### ➕ F6.12 ⬜ La alerta al admin, dentro de la plataforma · 🔒 depende de B6.7
+**Se destrabó el 2026-11-30**: `ccef94f` suma el estado `skipped` y el campo `skipped` en `DDReportRun` (`docs/AUDITORIA-2026-11-30-respuesta-ccef94f.md` §3). Hoy un envío saltado se vería «Falló»: `adaptarCorridaDeReporte` traduce a `error` todo lo que no es `ok` ni `partial`.
 **Descripción.** En el historial de envíos de un reporte (`ReportRuns.tsx`),
 cada envío dice qué preguntas quedaron fuera del correo y por qué, o que el
 envío se saltó porque ninguna tenía respuesta (P6.14).
@@ -477,3 +478,16 @@ envío se saltó porque ninguna tenía respuesta (P6.14).
 - Un envío saltado se ve como saltado, no como fallido.
 - Se transcribe el campo nuevo de `runs` al cable antes de construir, y la
   prueba del adaptador va de entrada.
+
+### ➕ F6.13 ⬜ La consola abre el período de la dirección
+**Descripción.** «Abrir en Synapse» del correo enlaza `?period=AAAA-MM`, y la
+consola no lo lee: el período vive en el estado de `ConsoleContainer.tsx`.
+Medido el 2026-11-30 (`docs/AUDITORIA-2026-11-30-respuesta-ccef94f.md` §3).
+**Criterio de aceptación.**
+- Al abrir `/?period=2026-10`, la consola arranca en octubre de 2026 si ese
+  período está entre los disponibles del cliente.
+- Un período que no existe se ignora y abre el de siempre, sin error.
+- Cambiar de período en la consola no deja la dirección con un período viejo
+  que, al recargar, vuelva a otro mes.
+- La prueba abre la ruta con el parámetro y verifica el período pintado, no
+  que el parámetro se lea.
