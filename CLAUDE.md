@@ -613,6 +613,31 @@ puerta— comprueba que siga frenando.
 
 ## Dónde retomar
 
+### ⇩ ACÁ SE PARÓ · 2026-11-30 (tarde) · datos entregó UA MX v4.3
+
+**Medida en Snowflake** (`docs/AUDITORIA-2026-11-30-catalogo-ua-mx-v4.3.md`):
+contesta las tres preguntas de la v4.2. **La base del presupuesto quedó
+clara**: la consolidada es `BUDGET_ADS_FY27_USD` (225 000 en octubre, 99,7 %
+con `TOTAL_AD_SPEND`), y la de plataformas `BUDGET_TARGET` (73,6 % con
+`GROSS_SPEND`).
+
+**Dos cosas de fondo**:
+- `GLD_PAID_MEDIA` **cuenta dos veces 52 946,58** en octubre: la inversión por
+  plataforma sale 24 % alta, con nombres de campaña como plataformas.
+- **Hay dos metas de venta que no coinciden**: `REV_TARGET` diario, que usa
+  «Ingresos», da 397 553 en octubre, y `TARGET_REVENUE_FY27_USD` 1 050 000.
+
+**Dos mensajes**: `MENSAJE-2026-11-30-datos-catalogo-ua-mx-v4.3.md` (el
+duplicado, las metas y tres detalles), que manda el humano, y
+`MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md` (reponer la meta de
+«Inversión» con `BUDGET_ADS_FY27_USD` y nueve claves sin consulta), **enviado
+el 2026-11-30, lo mandó el humano. Lo que sigue es esperar, no volver a
+pedirlo.**
+**De las 60 claves del catálogo, el backend calcula 43**; de las 17 restantes,
+nueve tienen el dato listo, dos esperan una decisión y seis no tienen fuente.
+**Producto decide** el nombre de la venta sin división en `category_mix`, y si
+el estado del presupuesto pasa a la base consolidada.
+
 ### ⇩ ACÁ SE PARÓ · 2026-11-30 · el backend contestó con ccef94f
 
 **`ccef94f` contesta los dos mensajes del 27**, leído y corrido sobre una
