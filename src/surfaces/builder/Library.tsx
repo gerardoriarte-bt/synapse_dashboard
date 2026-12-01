@@ -73,11 +73,6 @@ type Props = {
   /** El mes de ese dato, legible —«octubre de 2026»—. Ausente: no se tiene el
    *  dato de todo el catálogo, y la lista no promete un estado que no sabe. */
   periodo?: string
-  /** **El lienzo cayó al mes anterior** · 2026-12-01: el mes en curso todavía
-   *  no tiene cifra. Llega redactado, con la frase de la consola. Ausente si no
-   *  hubo caída. Va acá porque es donde el editor ya dice de qué mes es el
-   *  dato. */
-  avisoDePeriodo?: string
   /** Qué tipo se está arrastrando · el lienzo lo usa para medir. */
   arrastrando: string | null
   onArrastrar: (tipo: string | null) => void
@@ -92,7 +87,6 @@ export function Library({
   repertorio,
   datoDe,
   periodo,
-  avisoDePeriodo,
   arrastrando,
   onArrastrar,
   onAgregar,
@@ -130,11 +124,6 @@ export function Library({
           Elige qué quieres mostrar, y después cómo. Arrástralo al lienzo, o toca + para agregarlo al
           final.
         </Ayuda>
-        {avisoDePeriodo !== undefined && (
-          <div role="status">
-            <Label as="div">{avisoDePeriodo}</Label>
-          </div>
-        )}
         {ningunaConCifra ? (
           <Ayuda>
             {`${periodo === undefined ? 'En este período' : `En ${periodo}`} ningún dato tiene cifra todavía. Se pueden poner igual: cada panel lo dice hasta que la tenga.`}

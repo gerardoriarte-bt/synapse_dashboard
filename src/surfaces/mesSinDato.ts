@@ -39,3 +39,16 @@ export function mesAnterior(periodo: string): string | null {
 export function avisoDeCaida(abierto: string, mostrado: string): string {
   return `${abierto} todavía no tiene datos calculados · se muestra ${mostrado}`
 }
+
+/** Los `cantidad` meses que terminan en `desde`, del más nuevo al más viejo.
+ *  Es la lista que ofrece el selector de período del editor: los meses del
+ *  cliente hasta el en curso, **nunca uno futuro**, igual que «Cargar meses». */
+export function mesesHaciaAtras(desde: string, cantidad: number): string[] {
+  const meses: string[] = []
+  let m: string | null = desde
+  while (m !== null && meses.length < cantidad) {
+    meses.push(m)
+    m = mesAnterior(m)
+  }
+  return meses
+}
