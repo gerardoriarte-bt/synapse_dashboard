@@ -637,6 +637,13 @@ dependencia lo exige.
 
 **Los documentos de octubre (#53–#58) entraron a `main`** con el #171.
 
+**El selector de mes del editor está en `main`** (#172, `a4f00fd`), aprobado
+por el humano con una condición: «debe estar bien visible». Va primero, arriba
+del lienzo, y en la vista previa junto al rol. **QA no lo tiene**: sirve el
+front del 2026-11-26. El despliegue lo pide
+`docs/MENSAJE-2026-12-01-backend-desplegar-el-front.md`, **lo manda el
+humano**.
+
 ### ⇩ ACÁ SE PARÓ · 2026-12-01 · UA MX v4.4, y tres columnas que cambiaron
 
 **Datos entregó la v4.4** (`RESPUESTA-2026-12-01-datos-catalogo-ua-mx-v4.4.md`),
