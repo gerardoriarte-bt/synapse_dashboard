@@ -42,6 +42,7 @@ import { DrillSheet } from './DrillSheet'
 import { useSaltoDeCliente } from './useSaltoDeCliente'
 import { SurfaceMessage } from './SurfaceMessage'
 import { BarraDeCliente } from '../BarraDeCliente'
+import { avisoDeCaida, sinDatoCalculado } from '../mesSinDato'
 import type { Metric, PanelType, Payload } from '../../api/types'
 
 /** **El locale del tenant, y ya no un supuesto** · F1.13b, cerrado el 2026-09-26.
@@ -294,22 +295,16 @@ export function ConsoleContainer() {
    *  guarda de siempre: con `caidoA` puesto no se vuelve a evaluar. Las pruebas
    *  de `mesNuevoSinDato.test.tsx` fijan el comportamiento, y pasan igual. */
   if (periodoElegido === null && caidoA === null && batch.isSuccess && siguiente !== undefined) {
-    const lote = Object.values(batch.data ?? {})
-    const conValor = lote.some((pl) => pl.estado === 'DISPONIBLE' || pl.estado === 'DEGRADADO')
-    // **Un mes que FALLÓ no está vacío** · 2026-10-21, visto en QA con Keralty:
-    // los doce paneles en `ERROR`, la consola caía a septiembre —que fallaba
-    // igual— y decía «2026-10 todavía no tiene datos calculados», que es falso.
-    // La caída es para el mes que todavía no se calculó; si algo falló, se
-    // muestra el mes abierto con su falla.
-    const conFalla = lote.some((pl) => pl.estado === 'ERROR')
-    if (!conValor && !conFalla) setCaidoA(siguiente.id)
+    // La regla —estricta, y un mes que falló no está vacío— es la misma del
+    // editor, y vive en `mesSinDato.ts`.
+    if (sinDatoCalculado(Object.values(batch.data ?? {}))) setCaidoA(siguiente.id)
   }
 
   /** Qué contarle a quien mira, cuando se cayó. Ausente si no se cayó: el aviso
    *  existe para explicar una sustitución, y sin sustitución sería ruido. */
   const avisoDePeriodo =
     caidoA !== null && periodoElegido === null && abierto !== undefined
-      ? `${abierto.etiqueta} todavía no tiene datos calculados · se muestra ${activePeriod?.etiqueta ?? ''}`
+      ? avisoDeCaida(abierto.etiqueta, activePeriod?.etiqueta ?? '')
       : undefined
 
   /** De qué paneles se puede abrir el detalle · F3.9.

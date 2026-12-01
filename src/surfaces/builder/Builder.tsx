@@ -117,6 +117,11 @@ import { plotTable } from '../../catalog/plots'
 import { CANVAS_WIDTH } from '../../render/grid'
 import { PANTALLAS } from './pantallas'
 import type { PantallaId } from './pantallas'
+import { avisoDeCaida, mesAnterior, sinDatoCalculado } from '../mesSinDato'
+
+/** Hasta dónde retrocede el lienzo buscando un mes con cifra · un año. Más
+ *  atrás ya no es «el último mes con dato», es un cliente sin dato. */
+const MESES_HACIA_ATRAS = 12
 
 /** Qué espera cada pantalla. Acá y no en un comentario: la pantalla lo pinta, así
  *  que quien la abre se entera sin leer el código. */
@@ -375,7 +380,27 @@ export function Builder() {
    *  se ve donde se compone—; con «Todos los roles», `admin`, que ve todo. */
   const rolDeDatos =
     rolActivo ?? roles.data?.find((r) => r.nombre.toLowerCase() === 'admin')?.id ?? roles.data?.[0]?.id ?? null
-  const datosDelLienzo = usePreview(pantalla === 'canvas' ? version : null, rolDeDatos, true)
+  /** ── EL MES QUE DIBUJA EL LIENZO · 2026-12-01 ──────────────────────────────
+   *
+   *  Sin período el servicio usa el mes en curso, y el día 1 ese mes no tiene
+   *  filas: el lienzo entero decía «No hay datos calculados». **Se cae al mes
+   *  anterior con la regla de la consola** —`mesSinDato.ts`— y se dice en la
+   *  biblioteca. Sin `useEffect`, ajustado en el render, igual que `caidoA` de
+   *  `ConsoleContainer`.
+   *
+   *  **Retrocede hasta el primer mes con cifra, y no sólo uno** · a diferencia
+   *  de la consola, que cae al segundo período de su lista. Visto en local el
+   *  mismo día: diciembre y noviembre vacíos, octubre con cifra; cayendo uno,
+   *  el lienzo quedaba en noviembre diciendo lo mismo que en diciembre. **No
+   *  puede oscilar**: sólo va hacia atrás, y se detiene en el primer mes con
+   *  cifra o con falla, o a los `MESES_HACIA_ATRAS`. */
+  const [lienzoCaidoA, setLienzoCaidoA] = useState<{ abierto: string; mostrado: string; pasos: number } | null>(null)
+  const datosDelLienzo = usePreview(
+    pantalla === 'canvas' ? version : null,
+    rolDeDatos,
+    true,
+    lienzoCaidoA?.mostrado,
+  )
   /** **El dato es por métrica y período**, no por panel —`dd_panel_data`—: un
    *  panel nuevo con una métrica que ya está en el lienzo se dibuja sin esperar
    *  al guardado. */
@@ -394,6 +419,19 @@ export function Builder() {
    *  lo que ya está en el lienzo. */
   const periodoDelLienzo = datosDelLienzo.data?.datos?.periodo ?? null
   const datoDelCatalogo = useDatoDelCatalogo(tenantActivo, periodoDelLienzo === '' ? null : periodoDelLienzo)
+
+  /** **Qué se juzga**: los paneles del lienzo; y con el lienzo vacío, el dato
+   *  de todo el catálogo, que es lo que la biblioteca muestra. Un borrador
+   *  nuevo también abre en el mes con cifra. */
+  const pasos = lienzoCaidoA?.pasos ?? 0
+  if (datosDelLienzo.isSuccess && periodoDelLienzo !== null && periodoDelLienzo !== '' && pasos < MESES_HACIA_ATRAS) {
+    const delLienzo = [...(datosDelLienzo.data?.datos?.porPanel.values() ?? [])]
+    const lote = delLienzo.length > 0 ? delLienzo : datoDelCatalogo.isSuccess ? [...datoDelCatalogo.data.values()] : []
+    const anterior = mesAnterior(periodoDelLienzo)
+    if (anterior !== null && sinDatoCalculado(lote)) {
+      setLienzoCaidoA({ abierto: lienzoCaidoA?.abierto ?? periodoDelLienzo, mostrado: anterior, pasos: pasos + 1 })
+    }
+  }
 
   const guardar = useSaveLayout(version)
   const validar = useValidateLayout(version)
@@ -739,6 +777,12 @@ export function Builder() {
    *  fechas de las tablas del builder, no para el dibujo de un panel ajeno. */
   const clienteDeTrabajo = lista.find((t) => t.id === tenantActivo)
   const formatDelCliente = createFormat(clienteDeTrabajo?.locale || LOCALE_POR_DEFECTO)
+  /** La caída del lienzo dicha con la frase de la consola, y el mes en la
+   *  forma del cliente. */
+  const avisoDelLienzo =
+    lienzoCaidoA === null
+      ? undefined
+      : avisoDeCaida(formatDelCliente.periodName(lienzoCaidoA.abierto), formatDelCliente.periodName(lienzoCaidoA.mostrado))
   const rolDelLente = roles.data?.find((r) => r.id === rolDeDatos)
   const nombreDeGrafico = (id: string) => plots.data?.find((x) => x.id === id)?.nombre ?? id
   const ocultaParaElLente = (p: PanelDeBorrador) =>
@@ -1201,6 +1245,7 @@ export function Builder() {
                       {...(datoDelCatalogo.data === undefined || periodoDelLienzo === null
                         ? {}
                         : { periodo: formatDelCliente.periodName(periodoDelLienzo) })}
+                      {...(avisoDelLienzo === undefined ? {} : { avisoDePeriodo: avisoDelLienzo })}
                       arrastrando={arrastrando}
                       onArrastrar={setArrastrando}
                       onAgregar={({ tipo, metricId, grafico }) => {

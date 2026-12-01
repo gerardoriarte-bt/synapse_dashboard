@@ -1322,8 +1322,13 @@ export const adminApi = {
     )
   },
 
-  /** `conDatos` pide `include=payloads` · ver `PreviewDeRol.datos`. */
-  previewPorRol: async (layoutId: string, rolId: string, conDatos = false): Promise<PreviewDeRol> =>
+  /** `conDatos` pide `include=payloads` · ver `PreviewDeRol.datos`.
+   *
+   *  **`periodo`, `YYYY-MM`, sólo con datos** · 2026-12-01. Sin él el servicio
+   *  usa el mes en curso (`dd_config_service.go`, `PreviewLayout`, en
+   *  `d1922808`), que el día 1 no tiene filas: el editor lo pasa para caer al
+   *  mes anterior, como la consola. */
+  previewPorRol: async (layoutId: string, rolId: string, conDatos = false, periodo?: string): Promise<PreviewDeRol> =>
     adaptarPreview(
       await pedir<WirePreview>(
         // **`role_id`, snake_case** · corregido el 2026-09-26. Mandaba `roleId`
@@ -1335,7 +1340,7 @@ export const adminApi = {
         // en camelCase, en el mismo binario. Y **MSW no podía verlo** — su
         // handler leía la misma grafía que mandábamos, así que respondía igual.
         // Ahora el mock exige `role_id` y devuelve 400 sin él.
-        `/admin/layouts/${encodeURIComponent(layoutId)}/preview?role_id=${encodeURIComponent(rolId)}${conDatos ? '&include=payloads' : ''}`,
+        `/admin/layouts/${encodeURIComponent(layoutId)}/preview?role_id=${encodeURIComponent(rolId)}${conDatos ? '&include=payloads' : ''}${conDatos && periodo !== undefined ? `&period=${encodeURIComponent(periodo)}` : ''}`,
       ),
     ),
 

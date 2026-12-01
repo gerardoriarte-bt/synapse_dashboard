@@ -731,10 +731,12 @@ export function useDeleteRole(tenantId: string | null) {
  *  B4.9 existe para no cometer. */
 /** `conDatos` trae el dato de cada panel · `include=payloads`. Va en la clave:
  *  la respuesta con y sin datos son dos cosas distintas en el cache. */
-export function usePreview(layoutId: string | null, rolId: string | null, conDatos = false) {
+export function usePreview(layoutId: string | null, rolId: string | null, conDatos = false, periodo?: string) {
   return useQuery({
-    queryKey: [...keys.preview(layoutId ?? '', rolId ?? ''), conDatos ? 'con-datos' : 'sin-datos'],
-    queryFn: () => adminApi.previewPorRol(layoutId as string, rolId as string, conDatos),
+    // **El período va en la clave**: el mes en curso y el anterior son dos
+    // respuestas, y sin esto la caída devolvería la del mes vacío.
+    queryKey: [...keys.preview(layoutId ?? '', rolId ?? ''), conDatos ? 'con-datos' : 'sin-datos', periodo ?? 'por-defecto'],
+    queryFn: () => adminApi.previewPorRol(layoutId as string, rolId as string, conDatos, periodo),
     // **El lienzo y la vista previa piden lo mismo** con el mismo lente: sin
     // vigencia, pasar de uno a otro lo volvía a pedir. Lo que lo hace viejo
     // es guardar, y `useSaveLayout` lo invalida.
