@@ -65,10 +65,25 @@ const CON_CIFRA = {
 /** El batch responde SEGÚN EL PERÍODO que le pidan, que es lo único que hace
  *  distinguibles los cuatro casos. Devuelve también cuántas veces se pidió cada
  *  uno: sin eso, «cayó» y «nunca pidió el abierto» se leen igual. */
-function servir(porPeriodo: Record<string, unknown>) {
+/** Tres meses y una semana en el medio · para la caída de varios pasos del
+ *  2026-12-01. La semana está entre los meses a propósito: de un mes vacío se
+ *  cae al mes anterior, no al período que esté al lado en la lista. */
+const VARIOS = {
+  ...context,
+  periods: ['2026-12', '2026-W48', '2026-11', '2026-10'],
+  open_period: '2026-12',
+  periods_detail: [
+    { key: '2026-12', grain: 'month' as const, start: '2026-12-01', end: '2027-01-01' },
+    { key: '2026-W48', grain: 'week' as const, start: '2026-11-23', end: '2026-11-30' },
+    { key: '2026-11', grain: 'month' as const, start: '2026-11-01', end: '2026-12-01' },
+    { key: '2026-10', grain: 'month' as const, start: '2026-10-01', end: '2026-11-01' },
+  ],
+}
+
+function servir(porPeriodo: Record<string, unknown>, contexto: typeof DOS_MESES | typeof VARIOS = DOS_MESES) {
   const pedidos: string[] = []
   server.use(
-    http.get(`${API}/config/me`, () => ok(DOS_MESES)),
+    http.get(`${API}/config/me`, () => ok(contexto)),
     http.get(`${API}/config/catalog`, () => ok([kpiMetric])),
     http.get(`${API}/config/tabs/:tabId`, () => ok({ tab, panels: [kpiPanel] })),
     http.post(`${API}/config/panels:batch`, async ({ request }) => {
@@ -111,9 +126,9 @@ describe('el mes abierto SIN dato cae al anterior', () => {
     montar()
 
     expect(
-      await screen.findByText(/2026-10 todavía no tiene datos calculados/i),
+      await screen.findByText(/octubre 2026 todavía no tiene datos calculados/i),
     ).toBeInTheDocument()
-    expect(screen.getByText(/se muestra 2026-09/i)).toBeInTheDocument()
+    expect(screen.getByText(/se muestra septiembre 2026/i)).toBeInTheDocument()
   })
 
   it('PIDIÓ el mes abierto antes de caer · no lo saltea a ciegas', async () => {
@@ -140,9 +155,44 @@ describe('el mes abierto SIN dato cae al anterior', () => {
     montar()
 
     expect(
-      await screen.findByText(/2026-10 todavía no tiene datos calculados/i),
+      await screen.findByText(/octubre 2026 todavía no tiene datos calculados/i),
     ).toBeInTheDocument()
     expect(pedidos).toEqual(['2026-10', '2026-09'])
+  })
+})
+
+describe('retrocede hasta el primer mes con cifra · 2026-12-01', () => {
+  it('dos meses vacíos · sigue hasta el tercero, y lo dice', async () => {
+    // Decisión humana del 2026-12-01: «puede retroceder la cantidad de meses
+    // disponibles». Antes caía uno y se quedaba en noviembre, igual de vacío.
+    const pedidos = servir({ '2026-12': BLOQUEADO, '2026-11': BLOQUEADO, '2026-10': CON_CIFRA }, VARIOS)
+    montar()
+
+    expect(await screen.findByText(/4\.280\.000|4,280,000|4\.28M/)).toBeInTheDocument()
+    expect(screen.getByText(/diciembre 2026 todavía no tiene datos calculados · se muestra octubre 2026/i)).toBeInTheDocument()
+    // **Sin pasar por la semana**: de un mes se cae al mes anterior.
+    expect(pedidos).toEqual(['2026-12', '2026-11', '2026-10'])
+  })
+
+  it('se detiene en el primer mes con cifra · no sigue de largo', async () => {
+    const pedidos = servir({ '2026-12': BLOQUEADO, '2026-11': CON_CIFRA, '2026-10': CON_CIFRA }, VARIOS)
+    montar()
+
+    expect(await screen.findByText(/4\.280\.000|4,280,000|4\.28M/)).toBeInTheDocument()
+    await new Promise((r) => setTimeout(r, 200))
+    expect(pedidos).not.toContain('2026-10')
+  })
+
+  it('un mes con falla en el camino la frena · se muestra ese mes con su falla', async () => {
+    const pedidos = servir(
+      { '2026-12': BLOQUEADO, '2026-11': { status: 'ERROR', message: 'El almacén no respondió.' }, '2026-10': CON_CIFRA },
+      VARIOS,
+    )
+    montar()
+
+    expect(await screen.findByText('El almacén no respondió.')).toBeInTheDocument()
+    await new Promise((r) => setTimeout(r, 200))
+    expect(pedidos).not.toContain('2026-10')
   })
 })
 

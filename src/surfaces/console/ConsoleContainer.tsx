@@ -222,7 +222,6 @@ export function ConsoleContainer() {
    *  La caída es sólo para el arranque. */
   const [caidoA, setCaidoA] = useState<string | null>(null)
   const abierto = periods[0]
-  const siguiente = periods[1]
   const activePeriod =
     periods.find((p) => p.id === periodoElegido) ??
     periods.find((p) => p.id === caidoA) ??
@@ -262,8 +261,9 @@ export function ConsoleContainer() {
    *  Las tres guardas que quedan, cada una con un caso que rompería algo:
    *
    *   · `periodoElegido !== null` — alguien eligió a mano y su elección manda.
-   *   · `caidoA !== null` — ya se decidió; volver a evaluar es el lazo.
-   *   · `siguiente === undefined` — con un solo período no hay a dónde caer.
+   *   · ~~`caidoA !== null`~~ — desde el 2026-12-01 se sigue evaluando, pero
+   *     sólo hacia atrás: ver abajo.
+   *   · `siguiente === undefined` — en el último período no hay a dónde caer.
    *
    *  ── DOS GUARDAS MÁS SE ESCRIBIERON Y NO PODÍAN DISPARARSE · 2026-10-01 ────
    *
@@ -294,7 +294,26 @@ export function ConsoleContainer() {
    *  React vuelve a renderizar antes de pintar. **No hay lazo** por la misma
    *  guarda de siempre: con `caidoA` puesto no se vuelve a evaluar. Las pruebas
    *  de `mesNuevoSinDato.test.tsx` fijan el comportamiento, y pasan igual. */
-  if (periodoElegido === null && caidoA === null && batch.isSuccess && siguiente !== undefined) {
+  /*  ── Y RETROCEDE HASTA EL PRIMER MES CON CIFRA · 2026-12-01 ───────────────
+   *
+   *  Caía UNA vez, al segundo período, y con dos meses vacíos seguidos se
+   *  quedaba en uno igual de vacío. **Decisión humana del 2026-12-01: puede
+   *  retroceder todos los meses disponibles**, como el editor desde el #170.
+   *  Recorre la lista que ofrece el servicio, en su orden.
+   *
+   *  **El latch sigue, con otra forma**: ya no es «se decide una vez» sino
+   *  «sólo avanza hacia atrás». Cada paso mira el lote del mes que se está
+   *  mostrando —el mes va en la clave del lote, así que `isSuccess` es de ése—
+   *  y se detiene en el primero con cifra, en uno con falla o al final de la
+   *  lista. No puede oscilar ni repetir: el siguiente siempre es otro mes. */
+  //
+  //  **Sólo entre períodos del mismo grano que el abierto**: la lista puede
+  //  mezclar meses con semanas, y de un mes vacío se cae al mes anterior, no a
+  //  la semana que esté al lado en la lista.
+  const indiceActivo = activePeriod === undefined ? -1 : periods.indexOf(activePeriod)
+  const siguiente =
+    indiceActivo < 0 ? undefined : periods.slice(indiceActivo + 1).find((p) => p.grano === abierto?.grano)
+  if (periodoElegido === null && batch.isSuccess && siguiente !== undefined) {
     // La regla —estricta, y un mes que falló no está vacío— es la misma del
     // editor, y vive en `mesSinDato.ts`.
     if (sinDatoCalculado(Object.values(batch.data ?? {}))) setCaidoA(siguiente.id)
@@ -304,7 +323,11 @@ export function ConsoleContainer() {
    *  existe para explicar una sustitución, y sin sustitución sería ruido. */
   const avisoDePeriodo =
     caidoA !== null && periodoElegido === null && abierto !== undefined
-      ? avisoDeCaida(abierto.etiqueta, activePeriod?.etiqueta ?? '')
+      ? // **Con el nombre del mes, no con el id** · 2026-12-01. Decía «2026-12 …
+        // se muestra 2026-10» con el selector diciendo «Octubre 2026» encima, y
+        // el editor ya lo dice con el mes. `periodName` deja intacto lo que no
+        // es un mes.
+        avisoDeCaida(format.periodName(abierto.id), format.periodName(activePeriod?.id ?? ''))
       : undefined
 
   /** De qué paneles se puede abrir el detalle · F3.9.
