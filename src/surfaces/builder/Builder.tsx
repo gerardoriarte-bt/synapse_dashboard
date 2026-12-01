@@ -811,13 +811,16 @@ export function Builder() {
   /** **Los meses que se ofrecen**: dos años del cliente hacia atrás desde su
    *  mes en curso, en SU huso —el corte del mes es del negocio—. */
   const mesDelCliente = mesEnCurso(ahora, clienteDeTrabajo?.zonaHoraria ?? null)
-  const selectorDePeriodo = (
+  /** **Uno por pantalla, con el mes que esa pantalla muestra**: el lienzo y la
+   *  vista previa piden el mismo mes, pero cada uno dice el de su respuesta. */
+  const selectorDePeriodo = (mostrado: string | null | undefined) => (
     <PeriodoDelLienzo
       meses={mesesHaciaAtras(mesDelCliente, MESES_OFRECIDOS)}
-      activo={periodoDelLienzo !== null && periodoDelLienzo !== '' ? periodoDelLienzo : (periodoPedido ?? mesDelCliente)}
+      activo={mostrado !== null && mostrado !== undefined && mostrado !== '' ? mostrado : (periodoPedido ?? mesDelCliente)}
       enCurso={mesDelCliente}
       format={formatDelCliente}
       onElegir={setPeriodoElegido}
+      aviso={avisoDelLienzo}
     />
   )
   const rolDelLente = roles.data?.find((r) => r.id === rolDeDatos)
@@ -1282,7 +1285,6 @@ export function Builder() {
                       {...(datoDelCatalogo.data === undefined || periodoDelLienzo === null
                         ? {}
                         : { periodo: formatDelCliente.periodName(periodoDelLienzo) })}
-                      {...(avisoDelLienzo === undefined ? {} : { avisoDePeriodo: avisoDelLienzo })}
                       arrastrando={arrastrando}
                       onArrastrar={setArrastrando}
                       onAgregar={({ tipo, metricId, grafico }) => {
@@ -1332,7 +1334,7 @@ export function Builder() {
                       cambiar(reubicarPanel(tabs, tabEnLienzo, i, colStart, destino))
                     }
                     onAjustar={(i, medida) => cambiar(ajustarPanel(tabs, tabEnLienzo, i, medida))}
-                    periodo={selectorDePeriodo}
+                    periodo={selectorDePeriodo(periodoDelLienzo)}
                     deshacer={{
                       onDeshacer: pasado.length === 0 || publicada ? null : deshacer,
                       onRehacer: futuro.length === 0 || publicada ? null : rehacer,
@@ -1377,6 +1379,7 @@ export function Builder() {
           // Se vuelve al EDITOR, que es de donde se vino · 2026-10-07.
           onVolver={() => setPantalla('canvas')}
           hayVersion={version !== null}
+          periodo={selectorDePeriodo(preview.data?.datos?.periodo)}
           {...(detalle.data === undefined ? {} : { completo: detalle.data })}
           dibujar={(x) => (
             <PanelConDato
@@ -1559,6 +1562,7 @@ function Preview({
   hayVersion,
   completo,
   dibujar,
+  periodo,
 }: {
   roles: readonly { id: string; nombre: string }[]
   rolActivo: string | null
@@ -1572,6 +1576,9 @@ function Preview({
   completo?: LayoutDetalle | undefined
   /** Dibujar un panel con su dato · ver `RolePreview`. */
   dibujar: (panel: PanelConfig) => ReactNode
+  /** **El mes del dato, junto al rol** · 2026-12-01. B5 lo dibuja en su
+   *  navbar; acá decía el mes sólo en la nota del pie, como `2026-09`. */
+  periodo?: ReactNode
 }) {
   // ── LOS DOS VACÍOS DE B5 LLEVAN SALIDA · 2026-09-25 ────────────────────────
   //
@@ -1619,6 +1626,7 @@ function Preview({
             </option>
           ))}
         </select>
+        {periodo !== undefined && <div className="ml-4">{periodo}</div>}
       </div>
 
       {query.isError ? (

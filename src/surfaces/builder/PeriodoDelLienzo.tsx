@@ -29,30 +29,51 @@ type Props = {
   enCurso: string
   format: Formatter
   onElegir: (mes: string) => void
+  /** **La caída, dicha al lado del mes** · redactada por el contenedor con la
+   *  frase de la consola. Ausente si no hubo caída. */
+  aviso?: string | undefined
 }
 
-export function PeriodoDelLienzo({ meses, activo, enCurso, format, onElegir }: Props) {
+/** ── BIEN VISIBLE · decisión humana del 2026-12-01 ────────────────────────
+ *
+ *  Aprobado dónde va —arriba del lienzo, y en la vista previa junto al rol—
+ *  con una condición: «debe estar bien visible». La primera versión era un
+ *  `select` de rótulo —mono de 10, a la derecha, entre la ayuda de los gestos y
+ *  «Deshacer»— y en pantalla se leía como un dato más de la barra. **Todas las
+ *  cifras del lienzo dependen de este mes**, así que va primero, a la
+ *  izquierda, con el mes en el tamaño de un título, y con lo que hay que saber
+ *  de él al lado: si está en curso o si el editor cayó a otro. */
+export function PeriodoDelLienzo({ meses, activo, enCurso, format, onElegir, aviso }: Props) {
   // **El mes que se muestra siempre está en la lista**: la caída puede llegar
   // más atrás que lo ofrecido, y un `select` sin su valor dice otro mes.
   const opciones = meses.includes(activo) ? meses : [...meses, activo]
   return (
-    <label className="flex items-center gap-2">
-      <Label>Período</Label>
-      <select
-        value={activo}
-        onChange={(e) => onElegir(e.target.value)}
-        aria-label="Período del dato"
-        className={
-          'h-8 font-mono text-label leading-rotulo tracking-rotulo uppercase text-ink ' +
-          'bg-transparent border border-w3 rounded-lg px-3 cursor-pointer hover:border-w4'
-        }
-      >
-        {opciones.map((m) => (
-          <option key={m} value={m}>
-            {m === enCurso ? `${format.periodName(m)} · en curso` : format.periodName(m)}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <label className="flex items-center gap-3">
+        <Label>Dato de</Label>
+        <select
+          value={activo}
+          onChange={(e) => onElegir(e.target.value)}
+          aria-label="Período del dato"
+          className={
+            'h-10 font-body text-titulo font-medium text-ink ' +
+            'bg-panel border border-w4 rounded-lg pl-4 pr-3 cursor-pointer hover:border-w5'
+          }
+        >
+          {opciones.map((m) => (
+            <option key={m} value={m}>
+              {m === enCurso ? `${format.periodName(m)} · en curso` : format.periodName(m)}
+            </option>
+          ))}
+        </select>
+      </label>
+      {aviso !== undefined ? (
+        <div role="status">
+          <Label as="div">{aviso}</Label>
+        </div>
+      ) : (
+        activo === enCurso && <Label as="div">Mes en curso · sus cifras todavía cambian</Label>
+      )}
+    </div>
   )
 }

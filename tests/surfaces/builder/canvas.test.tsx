@@ -1534,6 +1534,40 @@ describe('el editor deja elegir el mes del dato', () => {
     expect(selector()).toHaveValue('2026-11')
   })
 
+  it('el mes en curso lo dice al lado · sus cifras todavía cambian', async () => {
+    // «Debe estar bien visible» · 2026-12-01: el mes y lo que hay que saber de él.
+    base([conRoles, sinDatoDelCatalogo, porPeriodo({ '2026-12': { 'p-1': disponible(1), 'p-2': disponible(1) } })])
+    montar()
+    await abrirCanvas()
+
+    await waitFor(() => expect(selector()).toHaveValue('2026-12'))
+    expect(screen.getByText('Mes en curso · sus cifras todavía cambian')).toBeInTheDocument()
+  })
+
+  it('la vista previa tiene el mismo selector, con el mes elegido · no sólo en la nota del pie', async () => {
+    // Visto en local el 2026-12-01: la vista previa usaba el mes elegido y lo
+    // decía sólo al pie, como `2026-09`.
+    pedidos.length = 0
+    base([
+      conRoles,
+      sinDatoDelCatalogo,
+      porPeriodo({
+        '2026-12': { 'p-1': disponible(48362), 'p-2': disponible(1234) },
+        '2026-10': { 'p-1': disponible(777), 'p-2': disponible(1234) },
+      }),
+    ])
+    montar()
+    await abrirCanvas()
+    await waitFor(() => expect(selector()).toHaveValue('2026-12'))
+    await userEvent.selectOptions(selector(), '2026-10')
+    await waitFor(() => expect(panelDe('Ventas')).toHaveTextContent('777'))
+
+    await userEvent.click(screen.getByRole('button', { name: 'Vista previa' }))
+
+    await waitFor(() => expect(selector()).toHaveValue('2026-10'))
+    expect(screen.getByRole('combobox', { name: /rol/i })).toBeInTheDocument()
+  })
+
   it('ofrece los meses del cliente hasta el en curso, marcado, y ninguno futuro', async () => {
     pedidos.length = 0
     base([conRoles, sinDatoDelCatalogo, porPeriodo({ '2026-12': { 'p-1': disponible(1), 'p-2': disponible(1) } })])

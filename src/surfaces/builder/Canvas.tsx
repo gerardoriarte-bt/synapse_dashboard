@@ -437,7 +437,10 @@ export function Canvas({
 
           El gesto de mover tiene historia: reportado el 2026-09-17, «no veo la
           capacidad de mover un bloque». Estaba, y nada lo anunciaba. */}
-      {(!soloLectura || periodo !== undefined) && (
+      {/* **El mes primero, en su fila** · «debe estar bien visible», 2026-12-01:
+          todas las cifras de abajo son de ese mes. */}
+      {periodo !== undefined && <div>{periodo}</div>}
+      {!soloLectura && (
         <div className="flex items-start gap-4">
           {!soloLectura && (
             <Ayuda>
@@ -446,11 +449,10 @@ export function Canvas({
               bordes; con Shift y las flechas cambias su tamaño de a una celda.
             </Ayuda>
           )}
-          {periodo !== undefined && <div className="ml-auto shrink-0">{periodo}</div>}
           {/* **Deshacer, porque el borrador se guarda solo** · 2026-11-10. Un
               cambio que desacomodó el lienzo quedaba guardado sin vuelta. */}
-          {!soloLectura && deshacer !== undefined && (
-            <div className={periodo === undefined ? 'ml-auto flex shrink-0 gap-2' : 'flex shrink-0 gap-2'}>
+          {deshacer !== undefined && (
+            <div className="ml-auto flex shrink-0 gap-2">
               <Accion
                 tamano="compacta"
                 deshabilitada={deshacer.onDeshacer === null}
