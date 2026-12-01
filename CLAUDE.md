@@ -627,9 +627,10 @@ el 1 cambiaron tres columnas** y el documento describe las de antes:
 - `BOUNCE_RATE_PAID_PCT` quedó en `NULL` en la vista mensual, que es la que
   lee el backend.
 
-**Dos mensajes, los manda el humano**:
+**Dos mensajes, enviados el 2026-12-01, los mandó el humano**:
 `MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md` y
-`MENSAJE-2026-12-01-datos-catalogo-ua-mx-v4.4.md`. **Los umbrales que se
+`MENSAJE-2026-12-01-datos-catalogo-ua-mx-v4.4.md`. **Lo que sigue es
+esperar, no volver a pedirlo.** **Los umbrales que se
 cargan en QA son los de la v4.4** (§4 de la auditoría): cambian `cvr_total` y
 `bounce_rate_paid`, y se suma `aur_total`.
 
