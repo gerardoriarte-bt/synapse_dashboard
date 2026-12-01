@@ -1323,3 +1323,131 @@ describe('el lente no ve la pestaña · 2026-11-17', () => {
     expect(screen.queryByText(/48[.,]4K/)).toBeNull()
   })
 })
+
+/** ── EL LIENZO ABRE EN EL ÚLTIMO MES CON DATO · 2026-12-01 ─────────────────
+ *
+ *  Sin `period` el servicio contesta el mes en curso (`PreviewLayout` en
+ *  `d1922808`), y el día 1 no tiene filas: todo el lienzo decía «No hay datos
+ *  calculados». Cae al mes anterior con la regla de la consola, y lo dice. */
+describe('el lienzo abre en el último mes con dato · como la consola', () => {
+  /** Responde SEGÚN el `period` pedido; sin él, el mes en curso. Registra
+   *  qué se pidió: sin eso, «cayó» y «nunca pidió el abierto» se leen igual. */
+  const pedidos: (string | null)[] = []
+  const porPeriodo = (
+    abierto: string,
+    payloads: Record<string, Record<string, unknown>>,
+    otroMes: Record<string, unknown> = {},
+  ) =>
+    http.get(`${API}/admin/layouts/:id/preview`, ({ request }) => {
+      const pedido = new URL(request.url).searchParams.get('period')
+      pedidos.push(pedido)
+      const periodo = pedido ?? abierto
+      return ok({
+        layout_id: 'l-2', dashboard_id: 'd-1', status: 'draft',
+        role: { id: 'r-admin', name: 'admin' },
+        tabs: [{
+          id: 'tab-a', name: 'Resumen', key: 'resumen', operational_question: '¿?', sort_order: 1, icon: '', chat_suggestions: [],
+          panels: detalle.tabs[0]?.panels.map((x) => ({ ...x, options: {}, note: '', chart: '' })) ?? [],
+        }],
+        period: periodo,
+        payloads: payloads[periodo] ?? otroMes,
+      })
+    })
+  const conRoles = http.get(`${API}/admin/tenants/:id/roles/composition`, () => ok(rolesConAdmin))
+  const sinDatoDelCatalogo = http.get(`${API}/admin/tenants/:id/catalog/data`, () => new Response(null, { status: 404 }))
+
+  it('el mes en curso sin cifra · pide el anterior, lo dibuja y lo dice', async () => {
+    pedidos.length = 0
+    base([
+      conRoles,
+      sinDatoDelCatalogo,
+      porPeriodo('2026-12', {
+        '2026-12': { 'p-1': sinCifra, 'p-2': sinCifra },
+        '2026-11': { 'p-1': disponible(48362), 'p-2': disponible(1234) },
+      }),
+    ])
+    montar()
+    await abrirCanvas()
+
+    expect(
+      await screen.findByText('diciembre 2026 todavía no tiene datos calculados · se muestra noviembre 2026'),
+    ).toBeInTheDocument()
+    await waitFor(() => expect(pedidos).toContain('2026-11'))
+    // **Se pidió primero el abierto**: la caída sale de mirarlo, no de suponer.
+    expect(pedidos[0]).toBeNull()
+    await waitFor(() => expect(panelDe('Ventas')).toHaveTextContent(/48/))
+  })
+
+  it('dos meses vacíos · retrocede hasta el primero con cifra, no sólo uno', async () => {
+    // Visto en local el 2026-12-01: diciembre y noviembre vacíos, octubre con
+    // cifra. Cayendo uno, el lienzo quedaba en noviembre diciendo lo mismo.
+    pedidos.length = 0
+    base([
+      conRoles,
+      sinDatoDelCatalogo,
+      porPeriodo('2026-12', {
+        '2026-12': { 'p-1': sinCifra, 'p-2': sinCifra },
+        '2026-11': { 'p-1': sinCifra, 'p-2': sinCifra },
+        '2026-10': { 'p-1': disponible(48362), 'p-2': disponible(1234) },
+      }),
+    ])
+    montar()
+    await abrirCanvas()
+
+    expect(
+      await screen.findByText('diciembre 2026 todavía no tiene datos calculados · se muestra octubre 2026'),
+    ).toBeInTheDocument()
+    await waitFor(() => expect(panelDe('Ventas')).toHaveTextContent(/48/))
+    expect(pedidos).not.toContain('2026-09')
+  })
+
+  it('un cliente sin ningún mes con cifra · se detiene a los doce meses', async () => {
+    pedidos.length = 0
+    base([conRoles, sinDatoDelCatalogo, porPeriodo('2026-12', {}, { 'p-1': sinCifra, 'p-2': sinCifra })])
+    montar()
+    await abrirCanvas()
+
+    expect(
+      await screen.findByText('diciembre 2026 todavía no tiene datos calculados · se muestra diciembre 2025'),
+    ).toBeInTheDocument()
+    // **Y se queda ahí.** Sin esperar, la prueba encontraba «diciembre 2025»
+    // de paso mientras seguía retrocediendo: la mutación que saca el tope
+    // sobrevivía. Se le da tiempo a seguir, y no sigue.
+    await new Promise((r) => setTimeout(r, 400))
+    expect(pedidos).not.toContain('2025-11')
+    expect(screen.getByText(/se muestra diciembre 2025$/)).toBeInTheDocument()
+  })
+
+  it('con UN panel con cifra no cae · el mes nuevo se muestra apenas tiene algo', async () => {
+    pedidos.length = 0
+    base([
+      conRoles,
+      sinDatoDelCatalogo,
+      porPeriodo('2026-12', { '2026-12': { 'p-1': disponible(48362), 'p-2': sinCifra } }),
+    ])
+    montar()
+    await abrirCanvas()
+
+    await waitFor(() => expect(panelDe('Ventas')).toHaveTextContent(/48/))
+    expect(pedidos.every((p) => p === null)).toBe(true)
+    expect(screen.queryByText(/todavía no tiene datos calculados/)).toBeNull()
+  })
+
+  it('un mes que FALLÓ no está vacío · se muestra con su falla, sin caer', async () => {
+    pedidos.length = 0
+    base([
+      conRoles,
+      sinDatoDelCatalogo,
+      porPeriodo('2026-12', {
+        '2026-12': { 'p-1': { status: 'ERROR', message: 'El almacén no respondió.' }, 'p-2': sinCifra },
+        '2026-11': { 'p-1': disponible(48362), 'p-2': disponible(1234) },
+      }),
+    ])
+    montar()
+    await abrirCanvas()
+
+    expect(await screen.findByText('El almacén no respondió.')).toBeInTheDocument()
+    expect(pedidos.every((p) => p === null)).toBe(true)
+    expect(screen.queryByText(/todavía no tiene datos calculados/)).toBeNull()
+  })
+})
