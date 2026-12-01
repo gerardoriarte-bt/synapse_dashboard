@@ -33,6 +33,12 @@ updates:
       # con 6 `gen:api` no corre. Ver «Trampas verificadas» en `CLAUDE.md`.
       - dependency-name: typescript
         update-types: [version-update:semver-major]
+      # Los tipos de Node siguen a la Node que corre, que es la 22 · ver el
+      # `Dockerfile` y `verify.yml`. Con los de una mayor más nueva el código
+      # compila contra funciones que en ejecución no existen. Decidido el
+      # 2026-12-01 al cerrar el #159, que proponía la 26.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /

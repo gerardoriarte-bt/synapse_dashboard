@@ -613,6 +613,30 @@ puerta— comprueba que siga frenando.
 
 ## Dónde retomar
 
+### ⇩ ACÁ SE PARÓ · 2026-12-01 (tarde) · el último mes con dato, y las dependencias
+
+**El editor y la consola abren en el último mes con dato** (#170 y #173): si
+el mes en curso no tiene cifra, retroceden por los meses disponibles hasta el
+primero que tenga, y lo dicen («diciembre 2026 todavía no tiene datos
+calculados · se muestra octubre 2026»). La regla es una sola,
+`src/surfaces/mesSinDato.ts`. **Un selector de mes en el editor lo trabaja
+otra sesión**; elegir a mano tiene que ganarle a la caída, como en la consola.
+
+**La imagen**: nginx 1.30.8, y OpenSSL y `libxml2` subidos a mano (#168).
+**Las dependencias**: react-router 7.18.7 y `@testing-library/dom` 10.4.2
+(#169); los tipos de Node alineados con la 22 que corre, y Dependabot ya no
+propone saltos mayores de ese paquete (cerrado el #159).
+
+**El #158 (jsdom 29 → 31) queda abierto, decisión humana del 2026-12-01: se
+toma cuando sea necesario.** Rompe cinco pruebas porque cambia cómo jsdom
+calcula los estilos —`66.6667%` donde daba `66.66666666666666%`— y las grillas
+de la consola y el editor salen vacías en `filaDelEditor`, `KpiBody`,
+`huecos`, `preview` y `tab`. La app no se rompe: es el navegador simulado de
+las pruebas. Se toma si una versión de seguridad lo pide o si otra
+dependencia lo exige.
+
+**Los documentos de octubre (#53–#58) entraron a `main`** con el #171.
+
 ### ⇩ ACÁ SE PARÓ · 2026-12-01 · UA MX v4.4, y tres columnas que cambiaron
 
 **Datos entregó la v4.4** (`RESPUESTA-2026-12-01-datos-catalogo-ua-mx-v4.4.md`),
