@@ -80,7 +80,7 @@ import { nombreDeTipo } from './rotulos'
 import { PublishBar } from './PublishBar'
 import { RolePreview } from './RolePreview'
 import { VersionHistory } from './VersionHistory'
-import { createFormat, LOCALE_POR_DEFECTO } from '../../render/format'
+import { createFormat, LOCALE_POR_DEFECTO, mesEnCurso } from '../../render/format'
 import type { LayoutDetalle } from '../../api/admin'
 import { SaveBar } from './SaveBar'
 import { ValidationSummary } from './ValidationSummary'
@@ -117,11 +117,16 @@ import { plotTable } from '../../catalog/plots'
 import { CANVAS_WIDTH } from '../../render/grid'
 import { PANTALLAS } from './pantallas'
 import type { PantallaId } from './pantallas'
-import { avisoDeCaida, mesAnterior, sinDatoCalculado } from '../mesSinDato'
+import { avisoDeCaida, mesAnterior, mesesHaciaAtras, sinDatoCalculado } from '../mesSinDato'
+import { PeriodoDelLienzo } from './PeriodoDelLienzo'
 
 /** Hasta dónde retrocede el lienzo buscando un mes con cifra · un año. Más
  *  atrás ya no es «el último mes con dato», es un cliente sin dato. */
 const MESES_HACIA_ATRAS = 12
+
+/** Cuántos meses ofrece el selector del lienzo · dos años, contando el en
+ *  curso. Es un límite de la pantalla, no del dato. */
+const MESES_OFRECIDOS = 24
 
 /** Qué espera cada pantalla. Acá y no en un comentario: la pantalla lo pinta, así
  *  que quien la abre se entera sin leer el código. */
@@ -367,7 +372,33 @@ export function Builder() {
   /** **B5 sí necesita UN rol**: previsualizar «todos» no es una vista de nadie. */
   const rolDePreview = rolActivo ?? roles.data?.[0]?.id ?? null
   // **Con datos** · 2026-10-07: B5 dibuja los paneles con su cifra.
-  const preview = usePreview(pantalla === 'preview' ? version : null, rolDePreview, true)
+  /** **El mes que eligió quien compone** · 2026-12-01, reportado por el humano:
+   *  el 1 de diciembre no había dato y no se podía trabajar con noviembre.
+   *  `null` es «no eligió»: manda la caída de abajo. Elegir gana siempre, como
+   *  en la consola, y apaga la caída: quien elige un mes vacío lo ve vacío,
+   *  con cada panel diciendo por qué. */
+  const [periodoElegido, setPeriodoElegido] = useState<string | null>(null)
+  /** La caída al último mes con cifra · ver el bloque «EL MES QUE DIBUJA EL
+   *  LIENZO» más abajo. Se declara acá porque B5 pide el mismo mes. */
+  const [lienzoCaidoA, setLienzoCaidoA] = useState<{ abierto: string; mostrado: string; pasos: number } | null>(null)
+  /** **El mes que se le pide al servicio**, el mismo en el lienzo y en B5:
+   *  componer mirando noviembre y previsualizar diciembre serían dos dashboards.
+   *
+   *  **Lo elegido gana por este orden, y es la única protección**: la caída
+   *  puede seguir anotándose meses, pero ya no se piden, y su aviso se apaga.
+   *  Una guarda más en la caída se escribió y la mutación mostró que no
+   *  protegía nada, así que no está. */
+  /** **Otro cliente, otro mes**: lo elegido y la caída eran del anterior, y
+   *  el aviso hablaría de un mes que este cliente nunca pidió. Ajustado en el
+   *  render, sin efecto, como la caída. */
+  const [periodoDelCliente, setPeriodoDelCliente] = useState(tenantActivo)
+  if (periodoDelCliente !== tenantActivo) {
+    setPeriodoDelCliente(tenantActivo)
+    setPeriodoElegido(null)
+    setLienzoCaidoA(null)
+  }
+  const periodoPedido = periodoElegido ?? lienzoCaidoA?.mostrado
+  const preview = usePreview(pantalla === 'preview' ? version : null, rolDePreview, true, periodoPedido)
 
   /** ── EL DATO DEL LIENZO · 2026-10-07 ──────────────────────────────────────
    *
@@ -394,13 +425,7 @@ export function Builder() {
    *  el lienzo quedaba en noviembre diciendo lo mismo que en diciembre. **No
    *  puede oscilar**: sólo va hacia atrás, y se detiene en el primer mes con
    *  cifra o con falla, o a los `MESES_HACIA_ATRAS`. */
-  const [lienzoCaidoA, setLienzoCaidoA] = useState<{ abierto: string; mostrado: string; pasos: number } | null>(null)
-  const datosDelLienzo = usePreview(
-    pantalla === 'canvas' ? version : null,
-    rolDeDatos,
-    true,
-    lienzoCaidoA?.mostrado,
-  )
+  const datosDelLienzo = usePreview(pantalla === 'canvas' ? version : null, rolDeDatos, true, periodoPedido)
   /** **El dato es por métrica y período**, no por panel —`dd_panel_data`—: un
    *  panel nuevo con una métrica que ya está en el lienzo se dibuja sin esperar
    *  al guardado. */
@@ -780,9 +805,21 @@ export function Builder() {
   /** La caída del lienzo dicha con la frase de la consola, y el mes en la
    *  forma del cliente. */
   const avisoDelLienzo =
-    lienzoCaidoA === null
+    lienzoCaidoA === null || periodoElegido !== null
       ? undefined
       : avisoDeCaida(formatDelCliente.periodName(lienzoCaidoA.abierto), formatDelCliente.periodName(lienzoCaidoA.mostrado))
+  /** **Los meses que se ofrecen**: dos años del cliente hacia atrás desde su
+   *  mes en curso, en SU huso —el corte del mes es del negocio—. */
+  const mesDelCliente = mesEnCurso(ahora, clienteDeTrabajo?.zonaHoraria ?? null)
+  const selectorDePeriodo = (
+    <PeriodoDelLienzo
+      meses={mesesHaciaAtras(mesDelCliente, MESES_OFRECIDOS)}
+      activo={periodoDelLienzo !== null && periodoDelLienzo !== '' ? periodoDelLienzo : (periodoPedido ?? mesDelCliente)}
+      enCurso={mesDelCliente}
+      format={formatDelCliente}
+      onElegir={setPeriodoElegido}
+    />
+  )
   const rolDelLente = roles.data?.find((r) => r.id === rolDeDatos)
   const nombreDeGrafico = (id: string) => plots.data?.find((x) => x.id === id)?.nombre ?? id
   const ocultaParaElLente = (p: PanelDeBorrador) =>
@@ -1295,6 +1332,7 @@ export function Builder() {
                       cambiar(reubicarPanel(tabs, tabEnLienzo, i, colStart, destino))
                     }
                     onAjustar={(i, medida) => cambiar(ajustarPanel(tabs, tabEnLienzo, i, medida))}
+                    periodo={selectorDePeriodo}
                     deshacer={{
                       onDeshacer: pasado.length === 0 || publicada ? null : deshacer,
                       onRehacer: futuro.length === 0 || publicada ? null : rehacer,

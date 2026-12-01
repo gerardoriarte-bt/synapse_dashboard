@@ -17,7 +17,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createEvent, fireEvent } from '@testing-library/dom'
 import { http } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Builder } from '@/surfaces/builder/Builder'
 import { nombreDeTipo } from '@/surfaces/builder/rotulos'
 import { FORMATO_ELECCION } from '@/surfaces/builder/eleccion'
@@ -1449,5 +1449,101 @@ describe('el lienzo abre en el último mes con dato · como la consola', () => {
     expect(await screen.findByText('El almacén no respondió.')).toBeInTheDocument()
     expect(pedidos.every((p) => p === null)).toBe(true)
     expect(screen.queryByText(/todavía no tiene datos calculados/)).toBeNull()
+  })
+})
+
+/** ── ELEGIR EL MES DEL DATO EN EL EDITOR · 2026-12-01 ──────────────────────
+ *
+ *  Reportado por el humano ese día: sin dato en diciembre no se podía componer
+ *  mirando noviembre. El selector manda sobre la caída, y el mes elegido es el
+ *  que se le pide al servicio. */
+describe('el editor deja elegir el mes del dato', () => {
+  // **Sólo `Date`**: los meses ofrecidos salen del reloj, y con timers falsos
+  // enteros `waitFor` y `userEvent` dejarían de avanzar.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-01T15:00:00Z'))
+  })
+  afterEach(() => vi.useRealTimers())
+
+  const pedidos: (string | null)[] = []
+  const porPeriodo = (payloads: Record<string, Record<string, unknown>>) =>
+    http.get(`${API}/admin/layouts/:id/preview`, ({ request }) => {
+      const pedido = new URL(request.url).searchParams.get('period')
+      pedidos.push(pedido)
+      const periodo = pedido ?? '2026-12'
+      return ok({
+        layout_id: 'l-2', dashboard_id: 'd-1', status: 'draft',
+        role: { id: 'r-admin', name: 'admin' },
+        tabs: [{
+          id: 'tab-a', name: 'Resumen', key: 'resumen', operational_question: '¿?', sort_order: 1, icon: '', chat_suggestions: [],
+          panels: detalle.tabs[0]?.panels.map((x) => ({ ...x, options: {}, note: '', chart: '' })) ?? [],
+        }],
+        period: periodo,
+        payloads: payloads[periodo] ?? { 'p-1': sinCifra, 'p-2': sinCifra },
+      })
+    })
+  const conRoles = http.get(`${API}/admin/tenants/:id/roles/composition`, () => ok(rolesConAdmin))
+  const sinDatoDelCatalogo = http.get(`${API}/admin/tenants/:id/catalog/data`, () => new Response(null, { status: 404 }))
+  const selector = () => screen.getByRole('combobox', { name: 'Período del dato' })
+
+  it('elegir un mes lo pide, lo dibuja y saca el aviso de la caída', async () => {
+    pedidos.length = 0
+    base([
+      conRoles,
+      sinDatoDelCatalogo,
+      porPeriodo({
+        '2026-11': { 'p-1': disponible(48362), 'p-2': disponible(1234) },
+        '2026-10': { 'p-1': disponible(777), 'p-2': disponible(1234) },
+      }),
+    ])
+    montar()
+    await abrirCanvas()
+    // Abre en noviembre por la caída, y el selector lo dice.
+    await screen.findByText(/todavía no tiene datos calculados · se muestra noviembre 2026/)
+    await waitFor(() => expect(selector()).toHaveValue('2026-11'))
+
+    await userEvent.selectOptions(selector(), '2026-10')
+
+    await waitFor(() => expect(panelDe('Ventas')).toHaveTextContent('777'))
+    expect(pedidos).toContain('2026-10')
+    expect(selector()).toHaveValue('2026-10')
+    // **El aviso explicaba una sustitución**: elegido a mano, no hay ninguna.
+    expect(screen.queryByText(/todavía no tiene datos calculados/)).toBeNull()
+  })
+
+  it('un mes elegido vacío se muestra vacío · la caída no lo pisa', async () => {
+    pedidos.length = 0
+    base([
+      conRoles,
+      sinDatoDelCatalogo,
+      porPeriodo({
+        '2026-12': { 'p-1': disponible(48362), 'p-2': disponible(1234) },
+        '2026-10': { 'p-1': disponible(777), 'p-2': disponible(1234) },
+      }),
+    ])
+    montar()
+    await abrirCanvas()
+    await waitFor(() => expect(panelDe('Ventas')).toHaveTextContent(/48/))
+
+    await userEvent.selectOptions(selector(), '2026-11')
+
+    await waitFor(() => expect(pedidos).toContain('2026-11'))
+    await new Promise((r) => setTimeout(r, 300))
+    expect(pedidos).not.toContain('2026-10')
+    expect(selector()).toHaveValue('2026-11')
+  })
+
+  it('ofrece los meses del cliente hasta el en curso, marcado, y ninguno futuro', async () => {
+    pedidos.length = 0
+    base([conRoles, sinDatoDelCatalogo, porPeriodo({ '2026-12': { 'p-1': disponible(1), 'p-2': disponible(1) } })])
+    montar()
+    await abrirCanvas()
+
+    const opciones = within(selector()).getAllByRole('option')
+    expect(opciones[0]).toHaveTextContent('diciembre 2026 · en curso')
+    expect(opciones[1]).toHaveTextContent(/^noviembre 2026$/)
+    expect(opciones).toHaveLength(24)
+    expect(opciones.map((o) => o.getAttribute('value'))).not.toContain('2027-01')
   })
 })

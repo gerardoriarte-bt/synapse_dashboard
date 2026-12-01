@@ -121,6 +121,10 @@ type Props = {
   /** **Deshacer y rehacer** · 2026-11-10. `null` es «no hay nada»: el botón se
    *  ve apagado, que dice que existe. */
   deshacer?: { onDeshacer: (() => void) | null; onRehacer: (() => void) | null }
+  /** **El mes del dato** · 2026-12-01. Lo arma el contenedor, que sabe los
+   *  meses del cliente. Se ve también en una versión publicada: mirarla en
+   *  otro mes no la edita. */
+  periodo?: ReactNode
 }
 
 /** Desde qué borde se estira · las cinco asas. */
@@ -164,6 +168,7 @@ export function Canvas({
   encuadre,
   onAjustar,
   deshacer,
+  periodo,
 }: Props) {
   /** **El panel elegido, a la vista** · D6 del 2026-10-07. Las columnas de la
    *  configuración corren el lienzo hacia la derecha, y el panel que se está
@@ -432,17 +437,20 @@ export function Canvas({
 
           El gesto de mover tiene historia: reportado el 2026-09-17, «no veo la
           capacidad de mover un bloque». Estaba, y nada lo anunciaba. */}
-      {!soloLectura && (
+      {(!soloLectura || periodo !== undefined) && (
         <div className="flex items-start gap-4">
-          <Ayuda>
-            Arrastra un dato de la biblioteca a un espacio libre. Elige un panel para configurarlo:
-            arrástralo para moverlo, o usa las flechas. Para cambiar su tamaño, estíralo desde sus
-            bordes; con Shift y las flechas cambias su tamaño de a una celda.
-          </Ayuda>
+          {!soloLectura && (
+            <Ayuda>
+              Arrastra un dato de la biblioteca a un espacio libre. Elige un panel para configurarlo:
+              arrástralo para moverlo, o usa las flechas. Para cambiar su tamaño, estíralo desde sus
+              bordes; con Shift y las flechas cambias su tamaño de a una celda.
+            </Ayuda>
+          )}
+          {periodo !== undefined && <div className="ml-auto shrink-0">{periodo}</div>}
           {/* **Deshacer, porque el borrador se guarda solo** · 2026-11-10. Un
               cambio que desacomodó el lienzo quedaba guardado sin vuelta. */}
-          {deshacer !== undefined && (
-            <div className="ml-auto flex gap-2">
+          {!soloLectura && deshacer !== undefined && (
+            <div className={periodo === undefined ? 'ml-auto flex shrink-0 gap-2' : 'flex shrink-0 gap-2'}>
               <Accion
                 tamano="compacta"
                 deshabilitada={deshacer.onDeshacer === null}
