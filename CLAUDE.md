@@ -613,6 +613,16 @@ puerta— comprueba que siga frenando.
 
 ## Dónde retomar
 
+### ⇩ ACÁ SE PARÓ · 2026-12-01 (cierre) · llegó la v4.5, sin medir
+
+**El día entero está en `docs/BITACORA-2026-12-01.md`**, con por dónde
+retomar en su §1. **Lo primero es medir la v4.5 de datos**
+(`RESPUESTA-2026-12-01-datos-catalogo-ua-mx-v4.5.md`): contesta el mensaje
+de la v4.4, y varias respuestas contradicen lo medido esa mañana —el rebote
+de pauta «populado», `TOTAL_AD_SPEND` en 213 404,98, el filtro del
+duplicado—. **No se le cree ninguna sin la consulta.** Lo segundo, recorrer
+QA cuando el humano avise que el front está desplegado.
+
 ### ⇩ ACÁ SE PARÓ · 2026-12-01 (tarde) · el último mes con dato, y las dependencias
 
 **El editor y la consola abren en el último mes con dato** (#170 y #173): si
