@@ -954,7 +954,47 @@ medido el 2026-11-24. Esta línea sobrevivió un día a su arreglo y se volvió 
 proponer como pendiente: **antes de tomar un pendiente escrito, se busca su
 arreglo en `git log`.**
 
-### ⇩ ACÁ SE PARÓ · 2026-11-17 · el editor de QA no dibujaba, y el despliegue está pedido
+### ⇩ el 2026-11-18 · las métricas de UA, mes por mes, y las cards en escalera
+
+**El front de QA se desplegó el 2026-11-17 a las 22:56 GMT**, con el #89 y el
+#92. Acá se dijo «pendiente» durante un día porque el bundle se miró antes de
+esa hora y no se volvió a mirar. **Antes de decir que algo no se desplegó, se
+vuelve a bajar el bundle y se busca el cambio.**
+
+**Las métricas de UA MX están en
+`docs/AUDITORIA-2026-11-18-metricas-disponibles-de-ua.md`** (#96): 41 en el
+catálogo de QA, 31 con cifra en octubre y noviembre, ocho repetidas en inglés
+por la semilla, y lo que falta por equipo.
+
+**«Cargar meses» de enero a septiembre en UA MX lo corrió el agente** el
+2026-11-18, autorizado por el humano. Se vio terminar de enero a junio: enero,
+febrero y marzo con 33 métricas al día, abril con 31, mayo con 29 y junio con 30.
+**Julio, agosto y septiembre no se llegaron a ver**: la extensión de Chrome se
+desconectó a mitad de la carga. Se comprueba en Salud de feeds → Historial de
+cargas antes de volver a lanzarlos.
+
+**Las cards en escalera de la consola eran nuestras**, y el #95 las arregla: la
+consola dejaba la fila a CSS, y CSS coloca distinto que el editor. **Está en
+`main` y no en QA.**
+
+**`docs/MENSAJE-2026-11-18-backend-desplegar-y-meses-cerrados.md` pide
+desplegar `main` (`043cddc`) y pregunta si un mes cerrado tiene que pasar a
+«dato viejo»**, y **se envió el 2026-11-18, lo mandó el humano**. **Lo que
+sigue es esperar, no volver a pedirlo.** Revisado después de enviado: dice que
+los meses cerrados «ya no cambian», y el LTV y el nCAC por cohorte sí cambian.
+Se le propuso al humano una aclaración; si no sale, se dice al leer la
+respuesta.
+
+**Los reportes por correo llegaron en `49ebb26`**, medidos en
+`docs/AUDITORIA-2026-11-18-respuesta-reportes-por-correo.md`. **Decisión
+humana del 2026-11-18: donde difieren del plan, se acepta lo construido**
+(P6.1, P6.2 y P6.5 revisadas; P6.8 y P6.9 nuevas en `plan-fase-6.md`). Los
+cinco ajustes que faltan van en
+`docs/MENSAJE-2026-11-18-backend-ajustes-de-reportes.md`, y **se envió el
+2026-11-18, lo mandó el humano**. **Lo que sigue es esperar, no volver a
+pedirlo.** Del front ya se puede tomar F6.4.
+
+### ⇩ el 2026-11-17 · el editor de QA no dibujaba, y el despliegue está pedido
 
 **En el editor de UA MX ningún panel mostraba su gráfico**, y no se podía
 cuadrar posición ni tamaño. Eran dos causas, medidas en QA:
@@ -1052,6 +1092,30 @@ antes del dibujo; y F6.8, los colores del correo.
 
 **Pendiente con datos, sin pedir todavía**: el alcance de Terpel se suma entre
 campañas, y eso cuenta dos veces a quien vio dos.
+### ⇩ ACÁ SE PARÓ · 2026-10-29 · las métricas de UA y Terpel, medidas y pedidas a datos
+
+**Lo que costó descubrir está en `docs/BITACORA-2026-10-29.md`.** Snowflake
+se mide desde acá con Cortex Code, en sólo lectura, y cada punto de un pedido
+lleva la consulta que lo comprueba.
+
+**Los dos pedidos a datos se enviaron el 2026-10-29**, y los mandó el humano:
+`docs/MENSAJE-2026-10-29-datos-metricas-de-ua.md` (PR #54) y
+`docs/MENSAJE-2026-10-29-datos-metricas-de-terpel.md` (PR #55). **Lo que
+sigue es esperar, no volver a pedirlo.** Los dos piden entregables con su
+comprobación, en dos tandas, y la A no depende de ninguna corrección.
+
+- **UA:** el nCAC devuelve el gasto del mes, el estado del presupuesto dice
+  «ON TRACK» en todas las filas, y hay dos inversiones: el MER da 5,18 y el
+  `roas` del catálogo 11,11. Las mediciones están en
+  `docs/AUDITORIA-2026-10-29-metricas-de-ua-tabla-resumen.md`.
+- **Terpel:** las vistas de ATL fallan para cualquier rol, `MES` no sirve como
+  período, y promediar más que duplica el CTR. Está en §0 de
+  `docs/AUDITORIA-2026-10-29-metricas-de-terpel-notebook.md`.
+
+**Pendiente, por decisión del humano:** presentarle al backend
+`docs/PROPUESTA-2026-10-29-metricas-como-vistas.md` (PR #56). Es la opción B de
+B1.26 hecha concreta: el backend ya transforma por forma, así que leer una
+vista por métrica cambia una sola rama del materializador.
 
 ### ⇩ ACÁ SE PARÓ · 2026-10-23 · los usuarios de servicio, y la llave desde la ficha
 
