@@ -613,6 +613,32 @@ puerta— comprueba que siga frenando.
 
 ## Dónde retomar
 
+### ⇩ ACÁ SE PARÓ · 2026-12-01 · UA MX v4.4, y tres columnas que cambiaron
+
+**Datos entregó la v4.4** (`RESPUESTA-2026-12-01-datos-catalogo-ua-mx-v4.4.md`),
+medida en `docs/AUDITORIA-2026-12-01-catalogo-ua-mx-v4.4.md`. **Entre el 30 y
+el 1 cambiaron tres columnas** y el documento describe las de antes:
+
+- `BUDGET_ADS_FY27_USD` pasó a la base de plataformas: octubre 75 974 y
+  295 %. **Rompe nuestro pedido del 30 al backend** (reponer la meta de
+  «Inversión» con esa columna).
+- `TARGET_REVENUE_FY27_USD` ahora es `REV_TARGET`: las dos metas de venta
+  coinciden, y «Ingresos» no cambia.
+- `BOUNCE_RATE_PAID_PCT` quedó en `NULL` en la vista mensual, que es la que
+  lee el backend.
+
+**Dos mensajes, los manda el humano**:
+`MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md` y
+`MENSAJE-2026-12-01-datos-catalogo-ua-mx-v4.4.md`. **Los umbrales que se
+cargan en QA son los de la v4.4** (§4 de la auditoría): cambian `cvr_total` y
+`bounce_rate_paid`, y se suma `aur_total`.
+
+**Lo que llega de otro equipo se registra como `RESPUESTA-<fecha>-<equipo>-<tema>.md`**,
+con una cabecera que dice el nombre original y qué contesta, y el texto sin
+tocar debajo. Los originales con nombre de descarga (`CATALOGO_… (7).md`,
+`backend-respuesta-…`) no se commitean: el 2026-12-01 los doce que había en
+`docs/` ya estaban registrados así y se sacaron de la carpeta.
+
 ### ⇩ ACÁ SE PARÓ · 2026-11-30 (tarde) · datos entregó UA MX v4.3
 
 **Lo que costó descubrir y la lista de pendientes del día están en
