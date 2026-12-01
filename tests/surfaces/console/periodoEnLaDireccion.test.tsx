@@ -103,7 +103,7 @@ describe('el período de la dirección', () => {
     montar('/?period=2031-01')
 
     expect(await screen.findByText(SEPTIEMBRE)).toBeInTheDocument()
-    expect(screen.getByText(/2026-10 todavía no tiene datos calculados/i)).toBeInTheDocument()
+    expect(screen.getByText(/octubre 2026 todavía no tiene datos calculados/i)).toBeInTheDocument()
   })
 
   it('elegir otro mes a mano saca el período de la dirección', async () => {
