@@ -613,7 +613,44 @@ puerta— comprueba que siga frenando.
 
 ## Dónde retomar
 
+### ⇩ ACÁ SE PARÓ · 2026-12-01 · UA MX v4.4, y tres columnas que cambiaron
+
+**Datos entregó la v4.4** (`RESPUESTA-2026-12-01-datos-catalogo-ua-mx-v4.4.md`),
+medida en `docs/AUDITORIA-2026-12-01-catalogo-ua-mx-v4.4.md`. **Entre el 30 y
+el 1 cambiaron tres columnas** y el documento describe las de antes:
+
+- `BUDGET_ADS_FY27_USD` pasó a la base de plataformas: octubre 75 974 y
+  295 %. **Rompe nuestro pedido del 30 al backend** (reponer la meta de
+  «Inversión» con esa columna).
+- `TARGET_REVENUE_FY27_USD` ahora es `REV_TARGET`: las dos metas de venta
+  coinciden, y «Ingresos» no cambia.
+- `BOUNCE_RATE_PAID_PCT` quedó en `NULL` en la vista mensual, que es la que
+  lee el backend.
+
+**Dos mensajes, enviados el 2026-12-01, los mandó el humano**:
+`MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md` y
+`MENSAJE-2026-12-01-datos-catalogo-ua-mx-v4.4.md`. **Lo que sigue es
+esperar, no volver a pedirlo.** **Los umbrales que se
+cargan en QA son los de la v4.4** (§4 de la auditoría): cambian `cvr_total` y
+`bounce_rate_paid`, y se suma `aur_total`.
+
+**Lo que llega de otro equipo se registra como `RESPUESTA-<fecha>-<equipo>-<tema>.md`**,
+con una cabecera que dice el nombre original y qué contesta, y el texto sin
+tocar debajo. Los originales con nombre de descarga (`CATALOGO_… (7).md`,
+`backend-respuesta-…`) no se commitean: el 2026-12-01 los doce que había en
+`docs/` ya estaban registrados así y se sacaron de la carpeta.
+
 ### ⇩ ACÁ SE PARÓ · 2026-11-30 (tarde) · datos entregó UA MX v4.3
+
+**Lo que costó descubrir y la lista de pendientes del día están en
+`docs/BITACORA-2026-11-30.md`**, con la receta para levantar la app en local
+contra el backend al día.
+
+**Por dónde retomar** (§4 de la bitácora): los PRs de Dependabot #155–#159,
+con nginx primero y la línea de `libxslt` del `Dockerfile`; después, que el
+editor abra el último mes con dato como la consola. **Los mensajes del día
+—los dos de la v4.3 y el del logo del correo— se enviaron el 2026-11-30, los
+mandó el humano. Lo que sigue es esperar, no volver a pedirlo.**
 
 **Medida en Snowflake** (`docs/AUDITORIA-2026-11-30-catalogo-ua-mx-v4.3.md`):
 contesta las tres preguntas de la v4.2. **La base del presupuesto quedó
@@ -628,7 +665,7 @@ con `TOTAL_AD_SPEND`), y la de plataformas `BUDGET_TARGET` (73,6 % con
   «Ingresos», da 397 553 en octubre, y `TARGET_REVENUE_FY27_USD` 1 050 000.
 
 **Dos mensajes**: `MENSAJE-2026-11-30-datos-catalogo-ua-mx-v4.3.md` (el
-duplicado, las metas y tres detalles), que manda el humano, y
+duplicado, las metas y tres detalles), **enviado el 2026-11-30**, y
 `MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md` (reponer la meta de
 «Inversión» con `BUDGET_ADS_FY27_USD` y nueve claves sin consulta), **enviado
 el 2026-11-30, lo mandó el humano. Lo que sigue es esperar, no volver a
@@ -646,8 +683,8 @@ plantilla es la nuestra byte a byte, el filtro, la alerta al admin, el texto
 plano, `quoted-printable` y la meta de «Inversión» están bien. **El logo no
 se ve**: `LogoSrc` va como `string` y `html/template` escribe
 `src="#ZgotmplZ"`. Lo pide, con el mes del enlace y el pie del correo,
-`docs/MENSAJE-2026-11-30-backend-logo-del-correo.md`, **que manda el
-humano**. **QA sin medir**: la sesión venció; no se sabe si está desplegado.
+`docs/MENSAJE-2026-11-30-backend-logo-del-correo.md`, **enviado el
+2026-11-30, lo mandó el humano**. **QA sin medir**: la sesión venció; no se sabe si está desplegado.
 
 **F6.13 y F6.12, hechas el mismo día** (#161 y #162). La consola abre el
 `?period=` del enlace **también después del login**, que era donde se perdía,
