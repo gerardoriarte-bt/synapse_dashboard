@@ -139,6 +139,9 @@ un día para otro, conviene que datos confirme antes.
 
 ## Lo que sigue
 
+**Los dos mensajes se enviaron el 2026-12-01, los mandó el humano. Lo que
+sigue es esperar, no volver a pedirlo.**
+
 - **Al backend**, `docs/MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md`:
   no reponer todavía la meta de «Inversión», y el aviso del rebote de pauta.
 - **A datos**, `docs/MENSAJE-2026-12-01-datos-catalogo-ua-mx-v4.4.md`: las
