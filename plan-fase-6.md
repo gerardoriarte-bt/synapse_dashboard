@@ -160,6 +160,35 @@ P6.15. El resto espera algo con nombre.
 | **Diseño** | Dibujar las pantallas a partir del mapa de UX |
 | **Producto** | P6.3: las tres preguntas que se proponen |
 
+## 7 · Los pedidos al backend desde el 2026-11-24
+
+**Medido el 2026-12-03** contra la cabeza de `feature/dynamic-dashboard-backend`,
+que sigue en `d1922808` (**sin commits desde el 2026-11-27**), y contra cada
+`RESPUESTA-*`. **QA no se mide desde el 2026-11-27**: lo que está en código y
+no se vio en QA dice «sin medir en QA». Todos los mensajes los mandó el
+humano.
+
+| Mensaje | Qué pide | Estado |
+|---|---|---|
+| `MENSAJE-2026-11-24-backend-1d3013d-no-esta-en-qa.md` | Publicar el commit citado | ✅ Publicado como `db48310` (`RESPUESTA-2026-11-24-backend-1d3013d-publicado.md`) |
+| `MENSAJE-2026-11-24-backend-qa-desplegado.md` | Correr las migraciones en QA | ✅ QA migrado, medido el 2026-11-25 |
+| `MENSAJE-2026-11-24-backend-umbrales-en-kpi-y-gauge.md` | `thresholds` en `kpi` y `gauge` | ✅ En `/config/blocks` de QA, 2026-11-25 |
+| `MENSAJE-2026-11-24-backend-consultas-de-rentabilidad-ua.md` | 16 consultas de rentabilidad y el hueco de los avisos por externos | ✅ Las 16 con cifra en QA, 2026-11-25 |
+| `MENSAJE-2026-11-25-backend-qa-con-db48310.md` | §1 `DD_REPORTS_ENABLED`, §2 el mes de las fuentes, §3 desplegar el front | ✅ §2 en `79d2e68`; §3 el bundle del 2026-11-26; §1 encendida según `RESPUESTA-2026-11-27-backend-plantilla-del-correo.md`. **Nuestro**: reactivar el reporte de prueba, pausado desde el 2026-11-25 (escritura en QA, la autoriza el humano) |
+| `MENSAJE-2026-11-25-backend-pauta-atribuida-ua.md` | Las 8 de pauta atribuida | ✅ `79d2e68`, en QA con `6543547` |
+| `MENSAJE-2026-11-25-backend-79d2e68-y-gasto.md` | Publicar `79d2e68`; `spend` y `roas_paid` desde las columnas de datos | ✅ `6543547`, en QA y cuadrado con Snowflake el 2026-11-27 |
+| `MENSAJE-2026-11-27-backend-meta-de-inversion.md` | Sacar la meta de `spend` en otra base | ⚠️ En código (`ccef94f`), **sin medir en QA** |
+| `MENSAJE-2026-11-27-backend-plantilla-del-correo.md` | El correo con la plantilla y la alerta al admin (B6.7) | ⚠️ En código (`ccef94f`) salvo el logo; **sin medir en QA** |
+| `MENSAJE-2026-11-30-backend-logo-del-correo.md` | El logo (`#ZgotmplZ`), una prueba vieja, el mes del enlace y el pie (B6.7) | ⬜ **Sin respuesta ni commit** |
+| `MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md` | §1 reponer la meta de «Inversión»; §2 nueve claves con el dato listo (B6.2) | §1 **retirado** el 2026-12-01; §2 ⬜ **sin respuesta ni commit** |
+| `MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md` | No reponer la meta todavía; aviso del rebote de pauta | Aviso: no pide nada que hacer |
+| `MENSAJE-2026-12-01-backend-desplegar-el-front.md` | Desplegar `a4f00fd` en QA | ⬜ **El humano no confirmó todavía que se envió** |
+
+**Lo abierto con el backend son tres cosas**: el mensaje del logo, las nueve
+claves y el despliegue del front. Y que `ccef94f` esté en QA, que se mide en el
+próximo recorrido. **Lo que sigue es esperar, no volver a pedirlo**; si pasan
+más días, lo decide el humano.
+
 ---
 
 # Backend
