@@ -5,10 +5,10 @@
 > es este archivo y se arregla regenerándolo, no editándolo.
 
 
-**227 de 289 tareas cerradas.** 25 parciales · 33 pendientes · 4 diferidas.
+**230 de 292 tareas cerradas.** 26 parciales · 32 pendientes · 4 diferidas.
 
 
-## Front · 166 de 184
+## Front · 169 de 187
 
 | Fase | Avance | Hechas | Parciales | Pendientes |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@
 | 2 · Estados | `██████████████████████` | 6/6 | 0 | 0 |
 | 3 · Chat contextual | `█████████████████·····` | 13/17 | 0 | 2 |
 | 4 · Admin y Builder | `██████████████████████` | 24/24 | 0 | 0 |
-| 5 · Pruebas y pulido | `█████████████████████·` | 58/62 | 0 | 3 |
+| 5 · Pruebas y pulido | `█████████████████████·` | 61/65 | 0 | 3 |
 | 6 · Métricas y reporte | `████████··············` | 5/13 | 7 | 1 |
 
 ## Backend · 61 de 105
@@ -52,7 +52,7 @@
 | 3 · Chat contextual | `████████··············` | 4/11 | 2 | 5 |
 | 4 · Admin y Builder | `████████████████████··` | 18/20 | 1 | 1 |
 | 5 · Multi-dashboard y pulido | `██████················` | 2/7 | 1 | 3 |
-| 6 · Métricas y reporte | `······················` | 0/7 | 3 | 4 |
+| 6 · Métricas y reporte | `······················` | 0/7 | 4 | 3 |
 
 ---
 
