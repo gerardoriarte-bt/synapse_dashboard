@@ -8507,6 +8507,73 @@ OpenSSL. Con la base nueva, cero. **`npm audit fix` no corre con npm 10.9.3**
 —falla al armar el árbol de peers— y se hizo con npm 11.21.1 y `--before`; el
 lockfile que sale lo instala igual `npm ci` con npm 10.
 
+**Nota del 2026-12-01.** La CI «imagen» se puso roja sin tocar el código, por
+una CVE nueva de OpenSSL en la base. nginx pasó a la 1.30.8 y el `Dockerfile`
+sube OpenSSL y `libxml2` a mano, con la fecha en el comentario (#168); Trivy con
+los parámetros de la CI da cero. react-router 7.18.7 y
+`@testing-library/dom` 10.4.2 (#169); `@types/node` alineado con la 22 que
+corre, y Dependabot ya no propone saltos mayores de ese paquete (#174, cierra
+el #159). **El #158 (jsdom 31) queda abierto por decisión humana**: rompe cinco
+pruebas de grilla porque cambia cómo jsdom redondea los porcentajes; se toma
+cuando una versión de seguridad o otra dependencia lo pida.
+
+### ➕ F5.63 ✅ El editor abre en el último mes con dato
+
+**Descripción.** El 2026-12-01 el editor abría en diciembre, que todavía no
+tenía filas: todos los paneles decían «No hay datos calculados» y no se podía
+componer el dashboard mirando cifras. La consola ya caía al mes anterior desde
+el 2026-10-01; el editor no tenía manejo de fechas. La regla pasó a
+`src/surfaces/mesSinDato.ts` para que las dos pantallas usen la misma.
+
+**Criterio de aceptación.** Si el mes en curso no tiene ningún panel con cifra
+y ninguno en `ERROR`, el lienzo y la vista previa retroceden mes a mes hasta
+el primero con dato, con un tope de doce, y lo dicen: «diciembre 2026 todavía
+no tiene datos calculados · se muestra octubre 2026». Un mes con `ERROR` se
+muestra con su falla (F5.54). La vista previa pide el mes con `?period=`.
+
+**Hecha el 2026-12-01** (#170). Pruebas en
+`tests/surfaces/mesSinDato.test.ts` y `tests/surfaces/builder/canvas.test.tsx`,
+con el reloj fijo el 1 de diciembre. **La primera versión retrocedía un solo
+mes**, y en local diciembre y noviembre estaban vacíos: se encontró al mirarla.
+La mutación del tope sobrevivió al principio porque la prueba miraba el aviso
+mientras la cadena todavía retrocedía.
+
+### ➕ F5.64 ✅ La consola retrocede hasta el primer mes con dato
+
+**Descripción.** F5.54 caía un solo mes. Con dos meses vacíos seguidos la
+consola abría en uno sin cifras. Pedido por el humano el 2026-12-01: «puede
+retroceder la cantidad de meses disponibles».
+
+**Criterio de aceptación.** Recorre la lista de períodos de `/config/me`,
+**sólo por los del mismo grano** que el abierto, y para en el primero con
+cifra, en uno con `ERROR` o al final de la lista. Elegir a mano y `?period=`
+(F6.13) le siguen ganando. El aviso nombra los meses como el selector
+(«octubre 2026»).
+
+**Hecha el 2026-12-01** (#173). Pruebas en
+`tests/surfaces/console/mesNuevoSinDato.test.tsx`, con una semana en la lista
+para probar que no se cruza de grano.
+
+### ➕ F5.65 ✅ El editor deja elegir el mes del dato
+
+**Descripción.** Con F5.63 el editor abre en el último mes con dato, pero no
+dejaba mirar otro. La propuesta está en
+`docs/PROPUESTA-2026-12-01-periodo-en-el-editor.md`, **aprobada por el humano
+el 2026-12-01 con una condición: «debe estar bien visible»**.
+
+**Criterio de aceptación.** Un selector «Dato de» en su propia fila, arriba
+del lienzo, y el mismo junto al rol en la vista previa. Ofrece 24 meses hacia
+atrás desde el mes en curso del cliente, nunca uno futuro, y marca el en
+curso. **Elegir a mano le gana a la caída**: un mes vacío elegido se muestra
+vacío, con la explicación de cada panel. Al lado, el aviso de la caída o «Mes
+en curso · sus cifras todavía cambian». Cambiar de cliente vuelve al mes por
+defecto.
+
+**Hecha el 2026-12-01** (#172, `a4f00fd`). Pruebas en
+`tests/surfaces/builder/canvas.test.tsx`; cuatro mutaciones mueren. **QA no la
+tiene**: sirve el front del 2026-11-26. El despliegue lo pide
+`docs/MENSAJE-2026-12-01-backend-desplegar-el-front.md`.
+
 ### ➕ F5.21 ⬜ Qué hace un gráfico cuando el dato excede lo legible
 
 **Descripción.** Hoy nada frena un payload que no se puede leer. El repertorio

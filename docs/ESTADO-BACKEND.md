@@ -15,10 +15,10 @@ falta para re-verificar. Para su avance real está
 | | |
 |---|---|
 | Tareas `B*` en el plan | **105** |
-| Verificadas por nosotros · ✅ o ⚠️ | **77** |
+| Verificadas por nosotros · ✅ o ⚠️ | **78** |
 | De ésas, **contra el último commit** | **0** |
 | ⬜ Esperando algo de ellos | **2** |
-| ⬜ **Que NUNCA verificamos** | **25** |
+| ⬜ **Que NUNCA verificamos** | **24** |
 | El último commit que leímos | **no se sabe** · el cable no coincide consigo mismo |
 
 
@@ -86,7 +86,7 @@ entero, ninguna se puede dar por al día.
 | **B5.5** · Auditoría de publicaciones de layout | ✅ | `de881e1` | 2026-09-29 |
 
 
-## ⬜ 25 que nunca verificamos · y NO quiere decir que falten
+## ⬜ 24 que nunca verificamos · y NO quiere decir que falten
 
 **Un `⬜` de backend dice «no lo miramos», no «no está hecho».** Nuestro
 plan sólo mueve una `B*` cuando el front la verifica contra el servicio
@@ -244,7 +244,7 @@ esperan algo de ellos: **2**, y salen en `PARA-BACKEND.md`.
 | | Tarea | Verificada contra | Cuándo |
 |---|---|---|---|
 | ⚠️ | **B6.1** ➕ · Calcular la tanda A de Terpel | — | — |
-| ⬜ | **B6.2** ➕ · Calcular las métricas de UA que faltan | — | — |
+| ⚠️ | **B6.2** ➕ · Calcular las métricas de UA que faltan | — | — |
 | ⚠️ | **B6.3** ➕ · El reporte programado como objeto | — | — |
 | ⚠️ | **B6.4** ➕ · Rutas para administrar reportes | — | — |
 | ⬜ | **B6.5** ➕ · Contestar las preguntas | — | — |
