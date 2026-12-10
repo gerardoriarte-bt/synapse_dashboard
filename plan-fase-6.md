@@ -163,8 +163,10 @@ P6.15. El resto espera algo con nombre.
 ## 7 · Los pedidos al backend desde el 2026-11-24
 
 **Medido el 2026-12-03** contra la cabeza de `feature/dynamic-dashboard-backend`,
-que sigue en `d1922808` (**sin commits desde el 2026-11-27**), y contra cada
-`RESPUESTA-*`. **QA no se mide desde el 2026-11-27**: lo que está en código y
+que seguía en `d1922808`, y contra cada `RESPUESTA-*`. **Remedido el
+2026-12-10**: la cabeza es `d19eb06`, con `955c5f3`, que contesta los tres
+mensajes del 30 y el 1 (`docs/AUDITORIA-2026-12-10-respuesta-955c5f3.md`), y QA
+sigue sirviendo el front del 2026-11-26. **QA no se mide desde el 2026-11-27**: lo que está en código y
 no se vio en QA dice «sin medir en QA». Todos los mensajes los mandó el
 humano.
 
@@ -179,14 +181,16 @@ humano.
 | `MENSAJE-2026-11-25-backend-79d2e68-y-gasto.md` | Publicar `79d2e68`; `spend` y `roas_paid` desde las columnas de datos | ✅ `6543547`, en QA y cuadrado con Snowflake el 2026-11-27 |
 | `MENSAJE-2026-11-27-backend-meta-de-inversion.md` | Sacar la meta de `spend` en otra base | ⚠️ En código (`ccef94f`), **sin medir en QA** |
 | `MENSAJE-2026-11-27-backend-plantilla-del-correo.md` | El correo con la plantilla y la alerta al admin (B6.7) | ⚠️ En código (`ccef94f`) salvo el logo; **sin medir en QA** |
-| `MENSAJE-2026-11-30-backend-logo-del-correo.md` | El logo (`#ZgotmplZ`), una prueba vieja, el mes del enlace y el pie (B6.7) | ⬜ **Sin respuesta ni commit** |
-| `MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md` | §1 reponer la meta de «Inversión»; §2 nueve claves con el dato listo (B6.2) | §1 **retirado** el 2026-12-01; §2 ⬜ **sin respuesta ni commit** |
-| `MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md` | No reponer la meta todavía; aviso del rebote de pauta | Aviso: no pide nada que hacer |
-| `MENSAJE-2026-12-01-backend-desplegar-el-front.md` | Desplegar `a4f00fd` en QA | ⬜ **El humano no confirmó todavía que se envió** |
+| `MENSAJE-2026-11-30-backend-logo-del-correo.md` | El logo (`#ZgotmplZ`), una prueba vieja, el mes del enlace y el pie (B6.7) | ⚠️ En código (`955c5f3`), corrido con su código el 2026-12-10; **sin medir en QA**. El mes del enlace falla si el agente filtra con límite exclusivo: se mira en QA antes de pedirlo (`RESPUESTA-2026-11-30-backend-logo-del-correo.md`) |
+| `MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md` | §1 reponer la meta de «Inversión»; §2 nueve claves con el dato listo (B6.2) | §1 **retirado** el 2026-12-01; §2 ⚠️ en código (`955c5f3`), **sin medir en QA** (`RESPUESTA-2026-11-30-backend-catalogo-ua-mx-v4.3.md`) |
+| `MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md` | No reponer la meta todavía; aviso del rebote de pauta | ✅ Confirmado en `955c5f3`: `spend` sigue sin meta (`RESPUESTA-2026-12-01-backend-esperar-la-meta-de-inversion.md`) |
+| `MENSAJE-2026-12-01-backend-desplegar-el-front.md` | Desplegar `a4f00fd` en QA | ⬜ Al 2026-12-10 QA sigue con el front del 2026-11-26. Lo absorbe el pedido del 10 |
+| `MENSAJE-2026-12-10-backend-desplegar-955c5f3-y-el-front.md` | Desplegar `955c5f3` y el front de `main` en QA | ⬜ Escrito el 2026-12-10, **lo manda el humano** |
 
-**Lo abierto con el backend son tres cosas**: el mensaje del logo, las nueve
-claves y el despliegue del front. Y que `ccef94f` esté en QA, que se mide en el
-próximo recorrido. **Lo que sigue es esperar, no volver a pedirlo**; si pasan
+**Lo abierto con el backend es una sola cosa: el despliegue en QA** de
+`955c5f3` y del front de `main`, pedido el 2026-12-10. Con eso se mide en QA lo
+que hoy está sólo en código: `ccef94f`, el logo, el pie, el mes del enlace y
+las nueve claves (§5 de la auditoría del 10). **Lo que sigue es esperar, no volver a pedirlo**; si pasan
 más días, lo decide el humano.
 
 ---
@@ -209,7 +213,7 @@ en `MetricRegistry` por clave (D6.2).
   sobre la vista. La consulta va en el cierre de la tarea.
 
 ### ➕ B6.2 ⚠️ Calcular las métricas de UA que faltan
-**Al 2026-12-01: las nueve primeras, en QA** —verificadas contra Snowflake el 2026-11-18, ver F6.3—. **El catálogo creció** con las versiones v4.1–v4.5 de datos: con la v4.4 son 65 claves y el backend calcula 43 (`docs/AUDITORIA-2026-12-01-catalogo-ua-mx-v4.4.md` §5). Nueve con el dato listo se pidieron en `docs/MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md`, **enviado el 2026-11-30**; la meta de «Inversión» quedó en espera por `docs/MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md`, **enviado el 2026-12-01**. Los dos los mandó el humano: **lo que sigue es esperar, no volver a pedirlo.** Las cinco claves nuevas de la v4.4 no se pidieron. **La v4.5 llegó el 2026-12-01 y está sin medir** (`docs/RESPUESTA-2026-12-01-datos-catalogo-ua-mx-v4.5.md`, §1 de `docs/BITACORA-2026-12-01.md`).
+**Al 2026-12-01: las nueve primeras, en QA** —verificadas contra Snowflake el 2026-11-18, ver F6.3—. **El catálogo creció** con las versiones v4.1–v4.5 de datos: con la v4.4 son 65 claves y el backend calcula 43 (`docs/AUDITORIA-2026-12-01-catalogo-ua-mx-v4.4.md` §5). Nueve con el dato listo se pidieron en `docs/MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md`, **enviado el 2026-11-30**; la meta de «Inversión» quedó en espera por `docs/MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md`, **enviado el 2026-12-01**. Los dos los mandó el humano. **Contestados en `955c5f3`** (`docs/AUDITORIA-2026-12-10-respuesta-955c5f3.md` §2): las nueve están en código, sin medir en QA; ahí `bounce_rate_total` de octubre tiene que dar 30,37, la cifra de la v4.4, y no la del mensaje. Las cinco claves nuevas de la v4.4 no se pidieron. **La v4.5 llegó el 2026-12-01 y está sin medir** (`docs/RESPUESTA-2026-12-01-datos-catalogo-ua-mx-v4.5.md`, §1 de `docs/BITACORA-2026-12-01.md`).
 **Descripción.** Las once filas nuevas del catálogo de UA, con las claves que
 propuso datos, en `MetricRegistry` igual que B6.1.
 **Datos contestó el 2026-11-09** · `docs/RESPUESTA-2026-11-09-datos-metricas-de-ua.md`,
@@ -300,7 +304,7 @@ de SES que ya existe.
   para ese reporte.
 
 ### ➕ B6.7 ⬜ El correo con la plantilla, y la alerta al admin
-**Pedido el 2026-11-27** en `docs/MENSAJE-2026-11-27-backend-plantilla-del-correo.md`, con la plantilla de F6.11. **Enviado el 2026-11-27**, por el humano. **Lo que sigue es esperar, no volver a pedirlo.** **Contestado en `ccef94f`** y corrido el 2026-11-30 (`docs/AUDITORIA-2026-11-30-respuesta-ccef94f.md`): todo está salvo el logo, que sale `#ZgotmplZ`, el mes del enlace y el pie. Lo pide `docs/MENSAJE-2026-11-30-backend-logo-del-correo.md`, **enviado el 2026-11-30**, por el humano. **Lo que sigue es esperar, no volver a pedirlo.** Al 2026-12-01 el backend sigue en `d1922808`, sin commits desde el 2026-11-27.
+**Pedido el 2026-11-27** en `docs/MENSAJE-2026-11-27-backend-plantilla-del-correo.md`, con la plantilla de F6.11. **Enviado el 2026-11-27**, por el humano. **Lo que sigue es esperar, no volver a pedirlo.** **Contestado en `ccef94f`** y corrido el 2026-11-30 (`docs/AUDITORIA-2026-11-30-respuesta-ccef94f.md`): todo está salvo el logo, que sale `#ZgotmplZ`, el mes del enlace y el pie. Lo pide `docs/MENSAJE-2026-11-30-backend-logo-del-correo.md`, **enviado el 2026-11-30**, por el humano. **Lo que sigue es esperar, no volver a pedirlo.** **Contestado en `955c5f3`** y corrido con su código el 2026-12-10 (`docs/AUDITORIA-2026-12-10-respuesta-955c5f3.md` §1): el logo, la prueba, el mes del enlace y el pie están. Falta verlo en QA, y ahí mirar el `period` de las fuentes de un envío real: con un filtro `< '2026-12-01'` el enlace abre diciembre. El despliegue lo pide `docs/MENSAJE-2026-12-10-backend-desplegar-955c5f3-y-el-front.md`.
 **Descripción.** Hoy el reporte sale como texto plano en un solo bloque
 (`textToHTML` en `dd_report_mailer.go`). Se cambia por la plantilla
 `correo/reporte.html`, y las preguntas sin respuesta pasan del correo a una
