@@ -184,14 +184,21 @@ humano.
 | `MENSAJE-2026-11-30-backend-logo-del-correo.md` | El logo (`#ZgotmplZ`), una prueba vieja, el mes del enlace y el pie (B6.7) | ⚠️ En código (`955c5f3`), corrido con su código el 2026-12-10; **sin medir en QA**. El mes del enlace falla si el agente filtra con límite exclusivo: se mira en QA antes de pedirlo (`RESPUESTA-2026-11-30-backend-logo-del-correo.md`) |
 | `MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md` | §1 reponer la meta de «Inversión»; §2 nueve claves con el dato listo (B6.2) | §1 **retirado** el 2026-12-01; §2 ⚠️ en código (`955c5f3`), **sin medir en QA** (`RESPUESTA-2026-11-30-backend-catalogo-ua-mx-v4.3.md`) |
 | `MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md` | No reponer la meta todavía; aviso del rebote de pauta | ✅ Confirmado en `955c5f3`: `spend` sigue sin meta (`RESPUESTA-2026-12-01-backend-esperar-la-meta-de-inversion.md`) |
-| `MENSAJE-2026-12-01-backend-desplegar-el-front.md` | Desplegar `a4f00fd` en QA | ⬜ Al 2026-12-10 QA sigue con el front del 2026-11-26. Lo absorbe el pedido del 10 |
-| `MENSAJE-2026-12-10-backend-desplegar-955c5f3-y-el-front.md` | Desplegar `955c5f3` y el front de `main` en QA | ⬜ **Enviado el 2026-12-10, lo mandó el humano.** Lo que sigue es esperar, no volver a pedirlo |
+| `MENSAJE-2026-12-01-backend-desplegar-el-front.md` | Desplegar `a4f00fd` en QA | ✅ Lo absorbió el pedido del 10 |
+| `MENSAJE-2026-12-10-backend-desplegar-955c5f3-y-el-front.md` | Desplegar `955c5f3` y el front de `main` en QA | ✅ Desplegado: el humano lo confirmó el 2026-12-14, y QA sirve el front del 2026-12-10 a las 19:39 GMT |
+| `MENSAJE-2026-12-14-backend-desplegar-el-front.md` | Desplegar el front de `main` (`8777e16`): el arreglo de `freshness` ausente (#183) y BusyBox (#185) | ⬜ **Enviado el 2026-12-14, lo mandó el humano.** Lo que sigue es esperar, no volver a pedirlo |
 
-**Lo abierto con el backend es una sola cosa: el despliegue en QA** de
-`955c5f3` y del front de `main`, pedido el 2026-12-10 y **enviado ese día por el humano**: lo que sigue es esperar, no volver a pedirlo. Con eso se mide en QA lo
-que hoy está sólo en código: `ccef94f`, el logo, el pie, el mes del enlace y
-las nueve claves (§5 de la auditoría del 10). **Lo que sigue es esperar, no volver a pedirlo**; si pasan
-más días, lo decide el humano.
+**Lo abierto con el backend es una sola cosa: el despliegue del front de
+`main` (`8777e16`)**, pedido el 2026-12-14 y **enviado ese día por el humano**.
+Lo que sigue es esperar, no volver a pedirlo; si pasan más días, lo decide el
+humano.
+
+**El despliegue del 10 se recorrió el 2026-12-14 y encontró un defecto
+nuestro**: «Ver envíos», «Generar las respuestas» y «Enviarme una prueba»
+caían porque desde `79d2e68` una fuente sin feed llega sin `freshness`. Estaba
+avisado el 2026-11-25 y no se transcribió; lo arregla el #183. **Con el front
+nuevo se termina de medir en QA** lo que sigue sin verse: el logo, el pie, el
+mes del enlace y las nueve claves (§5 de `docs/AUDITORIA-2026-12-10-respuesta-955c5f3.md`).
 
 ---
 
