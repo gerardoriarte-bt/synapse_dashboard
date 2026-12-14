@@ -200,6 +200,27 @@ describe('el historial con una fuente sin `freshness` · QA, 2026-12-14', () => 
   })
 })
 
+describe('validar con una fuente sin `freshness` · QA, 2026-12-14', () => {
+  it('las respuestas se dibujan, y la fuente dice «sin fecha de carga»', async () => {
+    // **Mismo defecto, otra pantalla**: en QA se agregó una cuarta pregunta y
+    // «Generar las respuestas» cayó en «Algo falló en esta pantalla», con la
+    // validación `ok` del lado del servicio. Validar y la prueba pasan por el
+    // mismo adaptador que los envíos.
+    servir()
+    server.use(
+      http.post(`${API}/admin/tenants/:t/reports/:r/validate`, () =>
+        ok({
+          report: borrador, validated: true,
+          answers: [{ question: preguntas[0], answer: 'COP 1.228 M en pauta.', sources: [{ period: '2026-10', source: 'GLD_PRODUCTO_ANALYTICS' }] }],
+        }),
+      ),
+    )
+    await validar()
+    const p1 = screen.getByRole('region', { name: 'Pregunta 1' })
+    expect(within(p1).getByText(/^GLD_PRODUCTO_ANALYTICS · octubre 2026 · sin fecha de carga$/)).toBeInTheDocument()
+  })
+})
+
 describe('las fuentes de cada respuesta · B6.5', () => {
   it('cada respuesta dice su fuente, el mes y cuándo se cargó', async () => {
     servir()
