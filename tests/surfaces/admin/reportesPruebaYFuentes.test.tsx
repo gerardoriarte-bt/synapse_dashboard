@@ -8,9 +8,10 @@
  *  resultado se diga, no que el botón exista.
  *
  *  **Las formas salen del contrato** —`ReportTestResult`, `ReportAnswerSource`,
- *  `ReportExternalNotice`—, transcripto de `f1ccbbe`: `freshness` siempre llega
- *  —vacía si no se sabe— y `stale` sólo cuando es `true`, que es lo que hacen
- *  sus etiquetas `json:`. Los valores son sintéticos.
+ *  `ReportExternalNotice`—, transcripto de `f1ccbbe`: `stale` sólo llega cuando
+ *  es `true`, y `freshness` **falta desde `79d2e68`** cuando no se sabe —las
+ *  corridas de antes la traen vacía—, que es lo que hacen sus etiquetas `json:`.
+ *  Los valores son sintéticos.
  */
 import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -173,6 +174,50 @@ describe('«Enviarme una prueba» · `5b917f7`', () => {
     // Sin fuentes, un envío no afirma que el agente no consultó datos: las
     // corridas de antes de `5b917f7` no las guardaban. Visto en `dev:mock`.
     expect(screen.getByText('No cita ninguna fuente')).toBeInTheDocument()
+  })
+})
+
+describe('el historial con una fuente sin `freshness` · QA, 2026-12-14', () => {
+  it('se dibuja, y la fuente dice «sin fecha de carga»', async () => {
+    // **En QA la pantalla entera caía en «Algo falló en esta pantalla»**: desde
+    // `79d2e68` una tabla sin feed llega sin el campo, y la fecha ausente
+    // llegaba al formateo. Es la forma de los envíos del 26-nov al 14-dic.
+    servir()
+    server.use(
+      http.get(`${API}/admin/tenants/:t/reports/:r/runs`, () =>
+        ok([
+          {
+            id: 'c-1', report_id: 'r-2', tenant_id: 't-1', kind: 'delivery', status: 'ok',
+            answers: [{ question: preguntas[1], answer: 'COP 2.310 M en el sitio.', sources: [{ period: '2026-10', source: 'GLD_PRODUCTO_ANALYTICS' }] }],
+            sent_to: ['maria@terpel.co'], actor_user_id: null, created_at: '2026-11-26T13:07:00Z',
+          },
+        ]),
+      ),
+    )
+    montar('/admin/reportes/r-2/envios')
+    expect(await screen.findByText(/^GLD_PRODUCTO_ANALYTICS · octubre 2026 · sin fecha de carga$/)).toBeInTheDocument()
+    expect(screen.queryByText('Algo falló en esta pantalla')).not.toBeInTheDocument()
+  })
+})
+
+describe('validar con una fuente sin `freshness` · QA, 2026-12-14', () => {
+  it('las respuestas se dibujan, y la fuente dice «sin fecha de carga»', async () => {
+    // **Mismo defecto, otra pantalla**: en QA se agregó una cuarta pregunta y
+    // «Generar las respuestas» cayó en «Algo falló en esta pantalla», con la
+    // validación `ok` del lado del servicio. Validar y la prueba pasan por el
+    // mismo adaptador que los envíos.
+    servir()
+    server.use(
+      http.post(`${API}/admin/tenants/:t/reports/:r/validate`, () =>
+        ok({
+          report: borrador, validated: true,
+          answers: [{ question: preguntas[0], answer: 'COP 1.228 M en pauta.', sources: [{ period: '2026-10', source: 'GLD_PRODUCTO_ANALYTICS' }] }],
+        }),
+      ),
+    )
+    await validar()
+    const p1 = screen.getByRole('region', { name: 'Pregunta 1' })
+    expect(within(p1).getByText(/^GLD_PRODUCTO_ANALYTICS · octubre 2026 · sin fecha de carga$/)).toBeInTheDocument()
   })
 })
 
