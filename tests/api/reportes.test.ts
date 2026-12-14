@@ -193,3 +193,39 @@ describe('lo que quedó fuera del correo · `ccef94f` · F6.12', () => {
     expect(viejo?.fuera).toEqual([])
   })
 })
+
+describe('`freshness` ausente · `79d2e68` · QA, 2026-12-14', () => {
+  it('ausente y vacía son «sin fecha»; con valor, se conserva', async () => {
+    // **La forma es la de QA**, leída el 2026-12-14 en el historial que se
+    // caía: desde `79d2e68` una tabla sin feed llega SIN `freshness`, y las
+    // corridas guardadas antes traen `''`. Sólo mirar `''` dejaba pasar
+    // `undefined` hasta el formateo de fechas, que lanzaba y tiraba la pantalla.
+    server.use(
+      http.get(`${API}/admin/tenants/:t/reports/:r/runs`, () =>
+        ok([
+          {
+            id: 'c-1', report_id: 'r-1', tenant_id: T, kind: 'delivery', status: 'ok',
+            answers: [
+              {
+                question: '¿Cuánto vendimos?', answer: 'USD 1,8 M.',
+                sources: [
+                  { period: '2026-11', source: 'GLD_PRODUCTO_ANALYTICS' },
+                  { period: '2026-11', source: 'GLD_PAID_MEDIA', freshness: '2026-12-13T00:00:00Z' },
+                ],
+              },
+            ],
+            sent_to: ['a@b.co'], actor_user_id: null, created_at: '2026-12-14T14:23:14Z',
+          },
+          {
+            id: 'c-2', report_id: 'r-1', tenant_id: T, kind: 'validation', status: 'ok',
+            answers: [{ question: '¿Cuánto vendimos?', answer: 'USD 648 K.', sources: [{ period: '2026-10', source: 'GLD_PRODUCTO_ANALYTICS', freshness: '' }] }],
+            sent_to: [], actor_user_id: 'u-9', created_at: '2026-11-25T14:58:15Z',
+          },
+        ]),
+      ),
+    )
+    const [envio, validacion] = await adminApi.corridasDeReporte(T, 'r-1')
+    expect(envio?.respuestas[0]?.fuentes.map((f) => f.cargadaEn)).toEqual([null, '2026-12-13T00:00:00Z'])
+    expect(validacion?.respuestas[0]?.fuentes[0]?.cargadaEn).toBeNull()
+  })
+})

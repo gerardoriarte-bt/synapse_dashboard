@@ -2028,7 +2028,11 @@ function adaptarFuenteDeRespuesta(w: A['ReportAnswerSource']): FuenteDeRespuesta
   return {
     fuente: w.source,
     periodo: w.period,
-    cargadaEn: w.freshness === '' ? null : w.freshness,
+    // **Ausente y vacía son lo mismo: «sin fecha».** Desde `79d2e68` el campo
+    // falta cuando la tabla no tiene feed; las corridas guardadas antes traen
+    // `''`. Sólo mirar `''` dejaba pasar `undefined`, y formatearlo tiraba la
+    // pantalla de envíos entera (QA, 2026-12-14).
+    cargadaEn: w.freshness === undefined || w.freshness === '' ? null : w.freshness,
     vencida: w.stale === true,
   }
 }
