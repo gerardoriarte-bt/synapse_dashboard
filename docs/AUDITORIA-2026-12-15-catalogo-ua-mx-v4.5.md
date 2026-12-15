@@ -70,4 +70,5 @@ las claves buscadas en `queries.go` y `schema.go`.
 
 **A datos** quedan cuatro preguntas: la fila de `pacing_fy_annual` (y las de
 12 meses móviles, si van al catálogo), la `SOURCE` de `ltv_360d`, el período
-del MMM y si el pronóstico de inventario se vuelve a correr.
+del MMM y si el pronóstico de inventario se vuelve a correr. Es
+`docs/MENSAJE-2026-12-15-datos-catalogo-ua-mx-v4.5.md`, que manda el humano.
