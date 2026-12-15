@@ -187,9 +187,11 @@ humano.
 | `MENSAJE-2026-12-01-backend-desplegar-el-front.md` | Desplegar `a4f00fd` en QA | ✅ Lo absorbió el pedido del 10 |
 | `MENSAJE-2026-12-10-backend-desplegar-955c5f3-y-el-front.md` | Desplegar `955c5f3` y el front de `main` en QA | ✅ Desplegado: el humano lo confirmó el 2026-12-14, y QA sirve el front del 2026-12-10 a las 19:39 GMT |
 | `MENSAJE-2026-12-14-backend-desplegar-el-front.md` | Desplegar el front de `main` (`8777e16`): el arreglo de `freshness` ausente (#183) y BusyBox (#185) | ⬜ **Enviado el 2026-12-14, lo mandó el humano.** Lo que sigue es esperar, no volver a pedirlo |
+| `MENSAJE-2026-12-15-backend-dos-claves-de-ua-v4.5.md` | Registrar `aur_total` y `ltv_360d`, de la vista mensual (B6.2) | ⬜ **Enviado el 2026-12-15, lo mandó el humano.** Lo que sigue es esperar, no volver a pedirlo |
 
-**Lo abierto con el backend es una sola cosa: el despliegue del front de
-`main` (`8777e16`)**, pedido el 2026-12-14 y **enviado ese día por el humano**.
+**Lo abierto con el backend son dos cosas: el despliegue del front de
+`main` (`8777e16`)**, pedido el 2026-12-14, **y las dos claves de la v4.5**,
+pedidas el 2026-12-15. Los dos los mandó el humano.
 Lo que sigue es esperar, no volver a pedirlo; si pasan más días, lo decide el
 humano.
 
@@ -220,7 +222,7 @@ en `MetricRegistry` por clave (D6.2).
   sobre la vista. La consulta va en el cierre de la tarea.
 
 ### ➕ B6.2 ⚠️ Calcular las métricas de UA que faltan
-**Al 2026-12-01: las nueve primeras, en QA** —verificadas contra Snowflake el 2026-11-18, ver F6.3—. **El catálogo creció** con las versiones v4.1–v4.5 de datos: con la v4.4 son 65 claves y el backend calcula 43 (`docs/AUDITORIA-2026-12-01-catalogo-ua-mx-v4.4.md` §5). Nueve con el dato listo se pidieron en `docs/MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md`, **enviado el 2026-11-30**; la meta de «Inversión» quedó en espera por `docs/MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md`, **enviado el 2026-12-01**. Los dos los mandó el humano. **Contestados en `955c5f3`** (`docs/AUDITORIA-2026-12-10-respuesta-955c5f3.md` §2): las nueve están en código, sin medir en QA; ahí `bounce_rate_total` de octubre tiene que dar 30,37, la cifra de la v4.4, y no la del mensaje. Las cinco claves nuevas de la v4.4 no se pidieron. **La v4.5 se midió el 2026-12-15** (`docs/AUDITORIA-2026-12-15-catalogo-ua-mx-v4.5.md`): el catálogo tiene 65 filas y no las 66 que dice, sin `pacing_fy_annual` ni las de 12 meses móviles, y el período del MMM no coincide. Se piden al backend `aur_total` y `ltv_360d` en `docs/MENSAJE-2026-12-15-backend-dos-claves-de-ua-v4.5.md`, **que manda el humano**.
+**Al 2026-12-01: las nueve primeras, en QA** —verificadas contra Snowflake el 2026-11-18, ver F6.3—. **El catálogo creció** con las versiones v4.1–v4.5 de datos: con la v4.4 son 65 claves y el backend calcula 43 (`docs/AUDITORIA-2026-12-01-catalogo-ua-mx-v4.4.md` §5). Nueve con el dato listo se pidieron en `docs/MENSAJE-2026-11-30-backend-catalogo-ua-mx-v4.3.md`, **enviado el 2026-11-30**; la meta de «Inversión» quedó en espera por `docs/MENSAJE-2026-12-01-backend-esperar-la-meta-de-inversion.md`, **enviado el 2026-12-01**. Los dos los mandó el humano. **Contestados en `955c5f3`** (`docs/AUDITORIA-2026-12-10-respuesta-955c5f3.md` §2): las nueve están en código, sin medir en QA; ahí `bounce_rate_total` de octubre tiene que dar 30,37, la cifra de la v4.4, y no la del mensaje. Las cinco claves nuevas de la v4.4 no se pidieron. **La v4.5 se midió el 2026-12-15** (`docs/AUDITORIA-2026-12-15-catalogo-ua-mx-v4.5.md`): el catálogo tiene 65 filas y no las 66 que dice, sin `pacing_fy_annual` ni las de 12 meses móviles, y el período del MMM no coincide. Se piden al backend `aur_total` y `ltv_360d` en `docs/MENSAJE-2026-12-15-backend-dos-claves-de-ua-v4.5.md`, y a datos los cuatro puntos del catálogo en `docs/MENSAJE-2026-12-15-datos-catalogo-ua-mx-v4.5.md`. **Los dos se enviaron el 2026-12-15, los mandó el humano. Lo que sigue es esperar, no volver a pedirlo.**
 **Descripción.** Las once filas nuevas del catálogo de UA, con las claves que
 propuso datos, en `MetricRegistry` igual que B6.1.
 **Datos contestó el 2026-11-09** · `docs/RESPUESTA-2026-11-09-datos-metricas-de-ua.md`,
