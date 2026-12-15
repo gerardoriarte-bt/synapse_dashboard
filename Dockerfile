@@ -77,7 +77,12 @@ FROM nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f666
 #
 # `libxslt` estaba acá desde el 2026-11-10 y **salió**: la 1.30.8 ya trae
 # `1.1.43-r4`, medido el 2026-12-01 con `apk info -v` sobre este digest.
-RUN apk upgrade --no-cache libcrypto3 libssl3 libxml2
+#
+# **BusyBox, sumado el 2026-12-14**: el escaneo del CI marcó CVE-2026-140044
+# (HIGH) en `busybox`, `busybox-binsh` y `ssl_client` `1.37.0-r31`, que salen
+# del mismo paquete fuente; Alpine ya publica `1.37.0-r32`. Van los tres,
+# porque subir sólo `busybox` deja a los otros dos en la versión vulnerable.
+RUN apk upgrade --no-cache libcrypto3 libssl3 libxml2 busybox busybox-binsh ssl_client
 
 # La imagen oficial corre `envsubst` sobre `/etc/nginx/templates/*.template` al
 # arrancar y escribe el resultado en `/etc/nginx/conf.d/`. Por eso el destino es

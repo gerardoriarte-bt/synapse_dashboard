@@ -2756,11 +2756,18 @@ export interface components {
              */
             period: string;
             /**
-             * @description **Sin `omitempty`: siempre llega, y vacía cuando no se sabe.** Es el
+             * @description **`omitempty` desde `79d2e68`: falta cuando no se sabe.** Es el
              *     `last_load_at` del feed enlazado, en RFC 3339 y UTC. Sólo dos tablas
-             *     tienen feed —`ecomm` y `paid_media`—; las demás llegan con `''`.
+             *     tienen feed —`ecomm` y `paid_media`—; las demás llegan **sin el
+             *     campo**. Lo avisaron el 2026-11-25
+             *     (`docs/RESPUESTA-2026-11-25-backend-qa-con-db48310.md`) y no se
+             *     transcribió hasta el 2026-12-14, cuando el historial de envíos de QA
+             *     se cayó al formatear una fecha ausente. **Las corridas guardadas
+             *     antes de `79d2e68` siguen trayendo `''`**: el adaptador lee las dos
+             *     como «sin fecha». Leído en QA el 2026-12-14 en
+             *     `GET /admin/tenants/{tenantId}/reports/{reportId}/runs`.
              */
-            freshness: string;
+            freshness?: string;
             /**
              * @description **`omitempty`: falta cuando es `false`.** `true` si el feed de esa
              *     tabla está vencido (`FeedStatusStale`) al generar la respuesta.
