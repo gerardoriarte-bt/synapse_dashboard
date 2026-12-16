@@ -17,7 +17,7 @@ en cada corrida de la puerta con `npm run plan:ancestro`.
 ## Lo que ya está de nuestro lado
 
 No hace falta que esperen nada de estas para probar: están en la rama
-`main` del repositorio del front, con prueba y con la puerta en
+`docs/catalogo-ua-mx-v4.5` del repositorio del front, con prueba y con la puerta en
 verde.
 
 - **F1.32** · Transcribir el cable de consola a un contrato versionado
@@ -33,7 +33,7 @@ verde.
 
 ---
 
-## Antes de leer: 1 de 4 son del backend
+## Antes de leer: 4 de 7 son del backend
 
 **El resto está acá porque nos frena a NOSOTROS, no porque haya que
 construirlo del lado del backend.** Se listan igual —una tarea trabada
@@ -43,14 +43,14 @@ tiempo buscando qué implementar.
 
 | Dueño | Pedidos |
 |---|---|
-| **BACKEND** · código | 1 |
+| **BACKEND** · código | 4 |
 | DESPLIEGUE | 2 |
 | PRODUCTO | 1 |
 
 
 ---
 
-## Lo que esperamos · 4 pedido(s)
+## Lo que esperamos · 7 pedido(s)
 
 
 ### B2.12 · Correr el materializador contra datos reales y verificar los seis estados
@@ -178,9 +178,36 @@ Ninguna métrica de Terpel se calcula · sin una entrada en el registro, el clie
 **Medido contra `dc58ef5` el 2026-11-04** · las siete claves `media_*` y las dos `atl_*` están en `internal/core/dashboard/snowflake/queries.go`; en QA sigue `db91b5d`, que no las tiene.
 
 
+### B7.1 · Calcular las métricas Brand de un número por mes
+
+*Estado de la tarea: pendiente.*
+
+
+Que datos publique las filas en el catálogo. Lo pide F7.1.
+**Medido contra `5a09ce6` el 2026-12-16** · en `queries.go` la única clave de Brand es `brand_spend_total`; en el catálogo de Snowflake, ese día, también.
+
+
+### B7.2 · Calcular las métricas Brand con dimensión
+
+*Estado de la tarea: pendiente.*
+
+
+Las mismas filas del catálogo, con `DIMENSIONS` y `MIN_GRAIN` declarados.
+**Medido contra `5a09ce6` el 2026-12-16** · en `queries.go` la única clave de Brand es `brand_spend_total`; en el catálogo de Snowflake, ese día, también.
+
+
+### B7.3 · El embudo Brand como forma flujo
+
+*Estado de la tarea: pendiente.*
+
+
+La fila del catálogo del embudo, con su fuente (`VW_PBI_BRAND_PERFORMANCE_CUSTOMER_TRACKING`).
+**Medido contra `5a09ce6` el 2026-12-16** · en `queries.go` la única clave de Brand es `brand_spend_total`; en el catálogo de Snowflake, ese día, también.
+
+
 ---
 
-## ⚠️ No sabemos cuáles de estos 4 siguen vigentes
+## ⚠️ No sabemos cuáles de estos 7 siguen vigentes
 
 **Nuestro cable de consola está leído contra más de un commit suyo**:
 `7324b26` en 3 ruta(s), `fb3ca0c` en 12 ruta(s). Sin un commit único no hay contra qué decidir cuáles
@@ -194,11 +221,14 @@ hasta reverificar el cable entero.
 | **B2.14** · /config/solicitudes · pedir acceso a una métrica que no se ve | `9dc481e` | 2026-10-09 |
 | **B2.15** · Encender DD_MATERIALIZE_PROSE_ENABLED y avisar | `7324b26` | 2026-10-19 |
 | **F6.3** · Verificar en QA las métricas de Terpel y de UA | `dc58ef5` | 2026-11-04 |
+| **B7.1** · Calcular las métricas Brand de un número por mes | `5a09ce6` | 2026-12-16 |
+| **B7.2** · Calcular las métricas Brand con dimensión | `5a09ce6` | 2026-12-16 |
+| **B7.3** · El embudo Brand como forma flujo | `5a09ce6` | 2026-12-16 |
 
 
 ---
 
-## Y esto frena al front · 10 tarea(s)
+## Y esto frena al front · 13 tarea(s)
 
 **No todo lo de acá es suyo**, y por eso no está arriba: son los
 bloqueos que las tareas del front declaran en su título, tal cual
@@ -220,6 +250,9 @@ Lo de arriba son pedidos; esto es información.
 | **F6.10** · Validar las respuestas antes de activar | depende de F6.4 y del dibujo de F6.5 |
 | **F6.9** · Mirar un correo real | depende de B6.5 y B6.6 |
 | **F6.12** · La alerta al admin, dentro de la plataforma | depende de B6.7 |
+| **F7.2** · Pedirle al backend las consultas de Brand | depende de F7.1 |
+| **F7.4** · Armar y publicar la pestaña Brand de UA MX | depende de B7.1, B7.2 y B7.3 |
+| **F7.5** · Verificar en QA la pestaña Brand | depende de F7.4 |
 
 
 ---
