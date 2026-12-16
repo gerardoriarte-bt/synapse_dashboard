@@ -98,3 +98,79 @@ el panel dirá `GLD_CUSTOMER_LTV_WINDOWS` y la cifra sale de la vista mensual.
 
 **En QA, cuando esté desplegado**: materializar octubre y comparar contra
 Snowflake del mismo día. Medido el 16: `AUR_TOTAL` 41,14 y `LTV_360D` 122,28.
+
+## 6 · La segunda respuesta de datos: «aplicado», y no lo está
+
+`docs/RESPUESTA-2026-12-16-datos-aplicar-la-v4.5.md`, medida el 2026-12-16 a
+las 07:37 (hora del Pacífico), en sólo lectura con `RL_BT_UA_TRANSFORM`.
+
+**Cambió de postura en dos puntos, y los dos nos sirven**: `media_efficiency_12m`
+se queda hasta que el panel cambie, y `target_pacing_2030` también se queda,
+como alias.
+
+**Lo que ahora cuadra con lo medido:**
+
+| Punto | Lo que dice | Lo medido |
+|---|---|---|
+| MMM | 138 semanas, 2024-01-01 a 2026-08-17 | `MMM_RESULTS_WEEKLY`: 138 filas, `WEEK` de 2024-01-01 a 2026-08-17 (en epoch de nanosegundos) |
+| Pronóstico | 128 semanas, 2026-07-20 a 2028-12-25, 27 412 filas | Igual, sobre toda la tabla. La última corrida sola cubre 124 (desde 2026-08-17) |
+| Próxima corrida del pronóstico | Con el cierre de diciembre | Sin forma de medirlo hoy |
+
+**Lo que la tabla de su §5 marca «Agregado» o «Corregido» y no está:**
+
+- **El catálogo sigue en 65 filas.** No están las cuatro claves nuevas;
+  `ltv_360d` sigue con `GLD_CUSTOMER_LTV_WINDOWS`, y las BASE del MMM y del
+  pronóstico siguen diciendo 118 y «12 semanas». `SYNAPSE_METRIC_CATALOG`
+  tiene `LAST_ALTERED` del 2026-09-15.
+- **`VISITS_SHARE_PAID_PCT` sigue sin existir** en la vista mensual.
+
+**Y la cifra que prometen para visitas pagadas no sale de la vista de hoy.**
+Dicen octubre 32,05 % (641 402 / 2 001 472) y noviembre 26,98 % (736 897 /
+2 731 697). La vista, que se rehízo el 1 de diciembre, trae otros numeradores y
+denominadores:
+
+| Mes | `VISITS_PAID` | `TOTAL_SESSIONS` | Su fórmula daría |
+|---|---|---|---|
+| Octubre | 555 845 | 1 422 949 | 39,06 % |
+| Noviembre | 1 225 744 | 2 127 063 | 57,63 % |
+
+El 32,05 es el valor de octubre del 30 de noviembre, con la vista vieja. Si
+reponen la columna con esa fórmula, la cifra no será la que dicen. **Hay que
+preguntar cuál vale** antes de comparar en QA. El backend ya la lee
+(`queries.go`), así que basta con que la columna exista.
+
+## 7 · El inventario de métricas Brand
+
+`docs/RESPUESTA-2026-12-16-datos-metricas-brand-ua-mx.md`. No contesta nada:
+es una propuesta de pestaña Brand con unas 50 claves.
+
+**Las cifras se reproducen**, medidas el mismo día:
+
+| Lo que dice | Lo medido |
+|---|---|
+| Atribución, octubre: 5 408 órdenes; influenciadas 1 740; asistidas 7d 817, 30d 1 477, 90d 1 740; ingreso asistido 30d 177 954 | Igual |
+| Atribución, noviembre: 14 264; 3 309; 349; 1 159; 3 309; 130 289 | Igual |
+| Last-touch, octubre: venta 31 989, órdenes 416, visitas 614 225, costo 157 469 | Igual |
+| Last-touch, noviembre: 15 515; 155; 373 246; 84 667 | Igual |
+| `SPEND_BRAND` = costo Brand consolidado | Igual: 157 468,98 y 84 666,87 |
+| `FB_BRAND_LIFT` de 2023-04 a 2026-05, 38 meses | Igual (la fecha es `REPORT_MONTH`) |
+| `FCT_BRAND_DETALLE`, 19 138 filas | Igual |
+
+**Lo que no cuadra o queda abierto:**
+
+- **El share de Brand**: dicen 70,2 % en octubre. `BRAND_SHARE_PCT` de la vista
+  mensual da **73,8** (noviembre 35,5). 157 469 / 224 312 (la inversión
+  consolidada) sí da 70,2: son dos bases distintas con el mismo nombre.
+- **Influenciadas = asistidas a 90 días** en los dos meses, como ellos mismos
+  señalan. Sobra una de las dos claves.
+- **Asistida y last-touch no se pueden mostrar juntas sin decir cuál es
+  cuál**: en octubre 1 477 órdenes asistidas contra 416 last-touch. Son
+  definiciones distintas, y el panel tiene que llevarlo en la BASE.
+- **El Brand Lift lleva siete meses sin estudio**: lo dicen y es cierto.
+
+**Del lado nuestro**: el backend ya calcula `brand_spend_total`. Ninguna otra
+clave de Brand tiene fila en el catálogo ni consulta. **Si se arma la pestaña
+es una decisión de producto**, y no se le pide nada al backend hasta que las
+filas estén en el catálogo. Tres reglas que trae ya están en nuestras
+decisiones: last-touch sin semáforo, eje doble (permitido desde el
+2026-11-24) y la fecha del estudio visible.
