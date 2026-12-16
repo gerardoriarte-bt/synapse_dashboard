@@ -578,13 +578,15 @@ describe('`GraphBody` elige el dibujo y DECLARA el que no tiene', () => {
     expect(screen.getByRole('img', { name: /^flujo de 7 etapas/ })).toBeInTheDocument()
   })
 
-  it('`funnel` y `network` se DECLARAN y no caen a `sankey`', () => {
-    // Los dos aceptan `flujo` en el repertorio y ninguno está construido. Caer a
-    // `sankey` es exactamente el modo de falla que `UnknownPlotState` existe
-    // para impedir: un embudo dibujado como flujo se ve perfecto.
+  it('`funnel` sobre un flujo con ramas, y `network`, se DECLARAN y no caen a `sankey`', () => {
+    // `funnel` existe desde el 2026-12-16 (F7.3), pero el frame del sankey se
+    // ramifica —cuatro plataformas hacia tres divisiones— y un embudo sólo
+    // dibuja una cadena. `network` sigue sin construir. Caer a `sankey` es el
+    // modo de falla que los dos estados existen para impedir.
     monta('funnel')
-    expect(screen.getByText(/funnel/)).toBeInTheDocument()
+    expect(screen.getByText(/no forman una sola cadena/)).toBeInTheDocument()
     expect(screen.queryByRole('img', { name: /^flujo de/ })).toBeNull()
+    expect(screen.queryByRole('img', { name: /^embudo de/ })).toBeNull()
 
     monta('network')
     expect(screen.getByText(/network/)).toBeInTheDocument()

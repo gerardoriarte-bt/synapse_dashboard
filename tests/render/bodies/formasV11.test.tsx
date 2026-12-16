@@ -228,13 +228,13 @@ describe('GraphBody · `flujo` dibuja, `grafo` se declara', () => {
     expect(screen.queryByRole('img', { name: /flujo de/ })).toBeNull()
   })
 
-  it('`funnel` NO se sirve como sankey', () => {
-    // Un embudo dibujado como flujo se ve perfecto y miente sobre qué se mira —y
-    // además `transformFlow` deriva el valor de cada etapa de su flujo SALIENTE,
-    // así que la última mostraría el de la anterior.
+  it('`funnel` NO se sirve como sankey, y sobre una convergencia se declara', () => {
+    // Un embudo dibujado como flujo se ve perfecto y miente sobre qué se mira.
+    // `funnel` existe desde F7.3 (2026-12-16), pero este flujo es dos
+    // plataformas hacia un total: no es una cadena, y el embudo lo dice.
     render(<GraphBody {...base} value={FLUJO} params={{}} grafico="funnel" />)
 
-    expect(screen.getByText(/funnel/)).toBeVisible()
+    expect(screen.getByText(/no forman una sola cadena/)).toBeVisible()
     expect(screen.queryByRole('img', { name: /flujo de/ })).toBeNull()
   })
 })
