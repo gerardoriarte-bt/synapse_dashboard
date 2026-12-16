@@ -17,7 +17,7 @@ en cada corrida de la puerta con `npm run plan:ancestro`.
 ## Lo que ya está de nuestro lado
 
 No hace falta que esperen nada de estas para probar: están en la rama
-`plan/fase-7-brand` del repositorio del front, con prueba y con la puerta en
+`front/embudo` del repositorio del front, con prueba y con la puerta en
 verde.
 
 - **F1.32** · Transcribir el cable de consola a un contrato versionado
@@ -192,7 +192,7 @@ Que datos publique las filas en el catálogo. Lo pide F7.1.
 *Estado de la tarea: pendiente.*
 
 
-Las mismas filas del catálogo, con `DIMENSIONS` y `MIN_GRAIN` declarados.
+Las mismas filas del catálogo, con `DIMENSIONS` y `MIN_GRAIN` declarados. **El pacing además espera su fórmula**: `PCT_SPENT` de `GLD_BRAND_BUDGET` es de toda la campaña y se repite en cada mes (§5 de `docs/AUDITORIA-2026-12-16-respuestas-de-datos-brand.md`).
 **Medido contra `5a09ce6` el 2026-12-16** · en `queries.go` la única clave de Brand es `brand_spend_total`; en el catálogo de Snowflake, ese día, también.
 
 
@@ -201,7 +201,7 @@ Las mismas filas del catálogo, con `DIMENSIONS` y `MIN_GRAIN` declarados.
 *Estado de la tarea: pendiente.*
 
 
-La fila del catálogo del embudo, con su fuente (`VW_PBI_BRAND_PERFORMANCE_CUSTOMER_TRACKING`).
+La fila del catálogo del embudo, con su fuente (`VW_PBI_BRAND_PERFORMANCE_CUSTOMER_TRACKING`). La fuente y las cuatro etapas quedaron medidas el 2026-12-16 (octubre: 1 734 392 → 101 419 → 16 493 → 6 410); falta qué cuentan, porque las visitas superan las sesiones del sitio (§4 de `docs/AUDITORIA-2026-12-16-respuestas-de-datos-brand.md`).
 **Medido contra `5a09ce6` el 2026-12-16** · en `queries.go` la única clave de Brand es `brand_spend_total`; en el catálogo de Snowflake, ese día, también.
 
 

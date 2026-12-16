@@ -195,7 +195,10 @@ humano.
 anterior (falta «Cargar meses», que es una escritura en QA y la autoriza el
 humano), `visits_share_paid_pct` da error porque datos quitó la columna, y
 las fuentes de una respuesta del reporte citan un mes que no es el de la
-pregunta.
+pregunta. **La cifra de visitas pagadas quedó fijada el 2026-12-16**: octubre
+39,06 % y noviembre 57,63 %, confirmada por datos
+(`RESPUESTA-2026-12-16-datos-visitas-pagadas-y-catalogo.md`). La columna sigue
+fuera de la vista mensual; datos avisa cuando la agregue.
 
 **El despliegue del 10 se recorrió el 2026-12-14 y encontró un defecto
 nuestro**: «Ver envíos», «Generar las respuestas» y «Enviarme una prueba»
