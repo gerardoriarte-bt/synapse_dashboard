@@ -70,3 +70,31 @@ vista el 1 de diciembre.
    `VISITS_SHARE_PAID_PCT`.
 3. **Con las claves en el catálogo**, pedirle al backend `pacing_fy_annual` y
    las tres de 12 meses móviles, y después cambiar el panel de doce meses.
+
+## 5 · El backend registró las dos claves · `4c8d39d`
+
+`docs/RESPUESTA-2026-12-16-backend-dos-claves-de-ua-v4.5.md`, leído contra
+`origin/feature/dynamic-dashboard-backend` en `5a09ce6` (que sólo suma el hash
+a su copia de la respuesta) y corrido en una copia aparte el 2026-12-16.
+
+**Hace lo pedido.** Dos entradas en `MetricRegistry` y dos en
+`MetricColumnUsage`, con el mismo molde que las nueve de `955c5f3`:
+`periodScalar` sobre la vista mensual, filtro `MES`, columnas `AUR_TOTAL` y
+`LTV_360D`. No toca la meta de `spend` ni `pacing_fy_annual`. Sin variables de
+entorno.
+
+`go build ./...` y `go vet` limpios. `go test ./...` falla sólo en lo que ya
+fallaba antes de este commit: `tests/handler` no compila (falta
+`ArchiveDashboard` en un stub).
+
+**Un detalle, sin pedir todavía: el rótulo.** Las dos salen con
+`LabelUSDTotal` («USD · TOTAL»). Ninguna es un total: el AUR es por unidad y el
+LTV por cliente. Existe `LabelUSDPerCustomer`, que es el que usa
+`ltv_registrados`. Es el mismo caso de `aov_paid` en `955c5f3`, que es por
+orden. Se ve en el panel debajo de la cifra.
+
+**La procedencia de `ltv_360d` sigue mal hasta que datos corrija la fila**:
+el panel dirá `GLD_CUSTOMER_LTV_WINDOWS` y la cifra sale de la vista mensual.
+
+**En QA, cuando esté desplegado**: materializar octubre y comparar contra
+Snowflake del mismo día. Medido el 16: `AUR_TOTAL` 41,14 y `LTV_360D` 122,28.
