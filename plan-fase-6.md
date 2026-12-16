@@ -192,7 +192,8 @@ humano.
 **Lo abierto con el backend es desplegar `4c8d39d`** (`aur_total` y
 `ltv_360d`). Lo pide `docs/MENSAJE-2026-12-16-backend-desplegar-4c8d39d.md`,
 con los rótulos de `aov_paid`, `rpv_paid`, `ltv_360d` y `aur_total`, que hoy
-dicen «USD · TOTAL»; **lo manda el humano**. El front de `main` (`8777e16`) ya está en QA.
+dicen «USD · TOTAL»; **enviado el 2026-12-16, lo mandó el humano. Lo que sigue es
+esperar, no volver a pedirlo.** El front de `main` (`8777e16`) ya está en QA.
 **En QA, medido el 2026-12-15:** octubre sigue materializado con el backend
 anterior (falta «Cargar meses», que es una escritura en QA y la autoriza el
 humano), `visits_share_paid_pct` da error porque datos quitó la columna, y
