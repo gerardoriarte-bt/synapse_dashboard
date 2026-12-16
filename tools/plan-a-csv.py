@@ -23,11 +23,13 @@ FASES = {
     'back': {0: 'Fundamentos e infraestructura', 1: 'API de consola',
              2: 'Materialización y cache', 3: 'Chat contextual',
              4: 'Admin y Builder', 5: 'Multi-dashboard y pulido',
-             6: 'Métricas por cliente y reporte programado'},
+             6: 'Métricas por cliente y reporte programado',
+             7: 'Brand en UA MX'},
     'front': {0: 'Fundamentos', 1: 'Consola y el traslado de render/',
               2: 'Estados de materialización', 3: 'Chat contextual',
               4: 'Admin y Builder', 5: 'Multi-dashboard, pruebas y pulido',
-              6: 'Métricas por cliente y reporte programado'},
+              6: 'Métricas por cliente y reporte programado',
+              7: 'Brand en UA MX'},
 }
 
 # Un encabezado de tarea: `### ➕ F1.13a ⬜ Título · 🔒 depende de X`

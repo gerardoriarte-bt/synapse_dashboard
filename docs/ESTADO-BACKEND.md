@@ -14,10 +14,10 @@ falta para re-verificar. Para su avance real está
 
 | | |
 |---|---|
-| Tareas `B*` en el plan | **105** |
+| Tareas `B*` en el plan | **108** |
 | Verificadas por nosotros · ✅ o ⚠️ | **78** |
 | De ésas, **contra el último commit** | **0** |
-| ⬜ Esperando algo de ellos | **2** |
+| ⬜ Esperando algo de ellos | **5** |
 | ⬜ **Que NUNCA verificamos** | **24** |
 | El último commit que leímos | **no se sabe** · el cable no coincide consigo mismo |
 
@@ -99,7 +99,7 @@ identificadores no coinciden, así que los números no se restan; pero
 la distancia dice de qué lado está el trabajo pendiente.
 
 **El número que sí es nuestro y sí es un compromiso** son las que
-esperan algo de ellos: **2**, y salen en `PARA-BACKEND.md`.
+esperan algo de ellos: **5**, y salen en `PARA-BACKEND.md`.
 
 
 ## Todas, por fase
