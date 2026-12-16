@@ -5,10 +5,10 @@
 > es este archivo y se arregla regenerándolo, no editándolo.
 
 
-**230 de 300 tareas cerradas.** 27 parciales · 39 pendientes · 4 diferidas.
+**231 de 300 tareas cerradas.** 27 parciales · 38 pendientes · 4 diferidas.
 
 
-## Front · 169 de 192
+## Front · 170 de 192
 
 | Fase | Avance | Hechas | Parciales | Pendientes |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@
 | 4 · Admin y Builder | `██████████████████████` | 24/24 | 0 | 0 |
 | 5 · Pruebas y pulido | `█████████████████████·` | 61/65 | 0 | 3 |
 | 6 · Métricas y reporte | `████████··············` | 5/13 | 7 | 1 |
-| 7 · Brand | `······················` | 0/5 | 1 | 4 |
+| 7 · Brand | `████··················` | 1/5 | 1 | 3 |
 
 ## Backend · 61 de 108
 
@@ -58,7 +58,7 @@
 
 ---
 
-## Se puede tomar hoy · 7 del front
+## Se puede tomar hoy · 6 del front
 
 - **F3.16** · El mes en curso se marca en el trazo, no sólo en un aviso
 - **F3.17** · Un dato que falta se dibuja como hueco
@@ -66,7 +66,6 @@
 - **F6.11** · La plantilla del correo del reporte
 - **F6.4** · Transcribir las rutas de reportes al cable de administración
 - **F7.1** · Pedirle a datos las filas del catálogo de Brand
-- **F7.3** · El embudo, desde el dibujo del .pen
 
 ---
 

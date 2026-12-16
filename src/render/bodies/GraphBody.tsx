@@ -26,9 +26,18 @@
  *  ninguno cuelga de `flujo`. Así que se decide acá y queda declarado: **el
  *  dibujo por defecto de `GraphBody` para `flujo` es `sankey`**.
  *
- *  Los otros dos que el repertorio le da a `flujo` —`funnel` y `network`— no
- *  están construidos, y **no caen a `sankey`**: se declaran. Un embudo dibujado
- *  como sankey se ve perfecto y miente sobre qué se está mirando.
+ *  `funnel` se construyó el 2026-12-16 (F7.3, `PlotFunnel`) y se pide por id:
+ *  **no es el de por defecto**, porque un flujo con ramas no es un embudo.
+ *  `network` sigue sin construir y **no cae a `sankey`**: se declara. Un embudo
+ *  dibujado como sankey se ve perfecto y miente sobre qué se está mirando.
+ *
+ *  ── UN EMBUDO ES UNA CADENA ─────────────────────────────────────────────────
+ *
+ *  El embudo lee `etapas` en orden y supone que cada una alimenta a la
+ *  siguiente. Si los enlaces no son exactamente esa cadena —una etapa con dos
+ *  salidas, un salto, un enlace hacia atrás—, el dibujo saldría prolijo y
+ *  diría algo que el dato no dice. **Se declara en vez de dibujarse**, igual
+ *  que un gráfico que esta versión no tiene.
  *
  *  ── NINGÚN PARAM LLEGA, Y ESO TAMBIÉN ES EL TIPO ────────────────────────────
  *
@@ -50,19 +59,26 @@
  *  2026-09-30 y adaptada en `adaptValue`. Los 22 enlaces del período son las
  *  plataformas de paid media hacia un único nodo `total`.
  */
+import { PlotFunnel } from '../plots/PlotFunnel'
 import { PlotSankey } from '../plots/PlotSankey'
+import { Icon } from '../states/Icon'
+import { StateBody } from '../states/StateBody'
 import { UnknownPlotState } from '../states/UnknownPlotState'
+import { isChain } from '../plots/core/funnelLayout'
 import type { BodyProps } from '../types'
 
 /** Los gráficos que este cuerpo sabe dibujar HOY, POR FORMA.
  *
- *  De los tres que el repertorio le da a `flujo`, uno: `funnel` y `network`
- *  aceptan la forma y no tienen componente. Y `funnel` no caería bien ni con
- *  componente sobre este dato — `transformFlow` deriva el valor de cada etapa de
- *  su flujo SALIENTE, así que en un embudo la última etapa mostraría el valor de
- *  la anterior. Está medido en la prueba de contrato del fork. */
+ *  De los tres que el repertorio le da a `flujo`, dos: `network` acepta la
+ *  forma y no tiene componente.
+ *
+ *  **Acá decía que `funnel` no caería bien sobre este dato**, porque
+ *  `transformFlow` tomaba el valor de cada etapa de su flujo saliente. **Venció
+ *  en el backend**: leído en `5a09ce6` el 2026-12-16, la etapa vale lo que le
+ *  ENTRA, y la primera —que no tiene entrantes— lo recibe explícito en
+ *  `from_v`. B7.3 lo pide así. */
 const DIBUJA = {
-  flujo: ['sankey'],
+  flujo: ['sankey', 'funnel'],
   // **Vacía y no ausente**: una forma sin entrada haría `DIBUJA[value.forma]`
   // `undefined` y el `includes` de abajo reventaría. Vacía dice «esta forma no
   // tiene ningún dibujo», que es la verdad medida contra el repertorio.
@@ -74,6 +90,23 @@ const DIBUJA = {
 const NETWORK = 'network'
 
 export type GraphParams = Record<string, never>
+
+/** El embudo que no se puede dibujar, con su razón. Mismo shell y misma marca
+ *  que `UnknownPlotState`: la cifra está, lo que falta es un dibujo honesto. */
+function NotAFunnel({ phrase }: { phrase: string }) {
+  return (
+    <StateBody
+      name="Embudo no disponible"
+      mark={
+        <Icon>
+          <path d="M3 4h18l-7 8v6l-4 2v-8z" />
+        </Icon>
+      }
+      phrase={phrase}
+      detail="La cifra está disponible · lo que falta es un dibujo que no mienta"
+    />
+  )
+}
 
 export function GraphBody({
   value,
@@ -94,6 +127,25 @@ export function GraphBody({
   // estado nombra el único id que la sirve.
   if (value.forma === 'grafo') {
     return <UnknownPlotState grafico={NETWORK} />
+  }
+
+  if (grafico === 'funnel') {
+    if (!isChain(value.etapas, value.enlaces)) {
+      return <NotAFunnel phrase="Las etapas de este flujo no forman una sola cadena, y un embudo sólo dibuja eso" />
+    }
+    if (!((value.etapas[0]?.v ?? 0) > 0)) {
+      return <NotAFunnel phrase="La primera etapa vale cero, y el embudo mide todo contra ella" />
+    }
+    return (
+      <div className="h-full min-h-0">
+        <PlotFunnel
+          value={value}
+          family={family}
+          format={(v) => format.number(v, { abbreviate: true })}
+          percent={(v, decimals) => format.withUnit(format.number(v, { decimals }), '%')}
+        />
+      </div>
+    )
   }
 
   return (

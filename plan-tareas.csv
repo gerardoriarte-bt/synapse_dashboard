@@ -864,6 +864,8 @@ B7.2,Backend · Fase 7 — Brand en UA MX,Backend,7,Brand en UA MX,Calcular las 
 • Las ventanas 7/30/90 no se suman entre sí: son anidadas.
 • El alcance (REACH) no se suma entre días ni plataformas.",pendiente,no,,equipo:backend fase:7 estado:pendiente bloqueada
 B7.3,Backend · Fase 7 — Brand en UA MX,Backend,7,Brand en UA MX,El embudo Brand como forma flujo,"Una consulta que devuelva las etapas del embudo Brand —visitas, agregados al carrito, inicios de pago y órdenes— en la forma flujo que transformFlow ya produce, en ese orden.","• La v de cada etapa la calcula el backend; el front no suma enlaces.
+• La primera etapa va con from_v: no tiene enlaces entrantes, y sin ese campo transformFlow le da la suma de lo que sale, que es la segunda etapa. Leído en 5a09ce6 el 2026-12-16.
+• Los enlaces forman una sola cadena, en el orden de las etapas: si no, el embudo se declara en vez de dibujarse.
 • La cifra de cada etapa se reproduce con una consulta de agregados.",pendiente,no,,equipo:backend fase:7 estado:pendiente bloqueada
 F7.1,Front · Fase 7 — Brand en UA MX,Front,7,Brand en UA MX,Pedirle a datos las filas del catálogo de Brand,"Un mensaje que diga, clave por clave, qué hace falta en SYNAPSE_METRIC_CATALOG para la pestaña, con las dos mediciones del share (D7.1), la clave que sobra, los umbrales, la meta de 64,4 % y la fecha del próximo Brand Lift.","• Un MENSAJE- con la medición declarada y cada cifra con su consulta.
 • Se cierra cuando las filas estén en el catálogo, medido: no cuando datos diga que están.",parcial,no,,equipo:front fase:7 estado:parcial
@@ -871,7 +873,7 @@ F7.2,Front · Fase 7 — Brand en UA MX,Front,7,Brand en UA MX,Pedirle al backen
 F7.3,Front · Fase 7 — Brand en UA MX,Front,7,Brand en UA MX,"El embudo, desde el dibujo del .pen","El gráfico funnel en GraphBody, sobre la forma flujo. El .pen lo dibuja en «EMBUDO · Embudo de conversión» (Librería de gráficos). Hoy GraphBody lo declara en vez de dibujarlo, y está bien: un embudo dibujado como sankey miente sobre qué se mira.","• Se abre el dibujo antes de escribir la primera línea, y el archivo lleva su ancla §PEN.
 • La conversión entre etapas la calcula el cuerpo, como un cociente entre dos cifras que ya llegan; el total de cada etapa es el que manda el backend.
 • Una prueba que lo rompe a propósito: el embudo que cae a sankey, y la conversión calculada sumando enlaces, fallan.
-• Se mira en npm run dev:mock antes de darlo por construido.",pendiente,no,,equipo:front fase:7 estado:pendiente
+• Se mira en npm run dev:mock antes de darlo por construido.",hecho,no,,equipo:front fase:7 estado:hecho
 F7.4,Front · Fase 7 — Brand en UA MX,Front,7,Brand en UA MX,Armar y publicar la pestaña Brand de UA MX,"La pestaña con los nueve bloques, en el editor, con el gráfico que cada uno pide. Publicar en QA es una escritura: la autoriza el humano.","• Cada panel se ancla a su clave, con la BASE del catálogo.
 • Las dos mediciones del share se ven juntas y se distinguen por la BASE.
 • Last-touch sin semáforo; el Brand Lift con la fecha del estudio visible.",pendiente,no,"B7.1, B7.2 y B7.3",equipo:front fase:7 estado:pendiente bloqueada
