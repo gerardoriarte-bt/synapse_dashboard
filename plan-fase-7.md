@@ -166,7 +166,7 @@ próximo Brand Lift.
 ### F7.2 ⬜ Pedirle al backend las consultas de Brand · 🔒 depende de F7.1
 **Descripción.** El mensaje que pide B7.1, B7.2 y B7.3, con la clave, la forma
 y la consulta de cada una, como F6.1 y F6.2.
-**Las consultas ya están medidas** en `docs/AUDITORIA-2026-12-17-consultas-de-brand.md`: 21 de 21 se calculan, y cuatro piden una aclaración de datos antes de pedirlas (§4 de `docs/PROPUESTA-2026-12-17-pestana-brand.md`). Se le preguntaron en `docs/MENSAJE-2026-12-17-datos-cuatro-claves-de-brand.md`, **enviado el 2026-12-17, lo mandó el humano. Lo que sigue es esperar, no volver a pedirlo.**
+**Las consultas ya están medidas** en `docs/AUDITORIA-2026-12-17-consultas-de-brand.md`: 21 de 21 se calculan, y cuatro piden una aclaración de datos antes de pedirlas (§4 de `docs/PROPUESTA-2026-12-17-pestana-brand.md`). Se le preguntaron en `docs/MENSAJE-2026-12-17-datos-cuatro-claves-de-brand.md`, **enviado el 2026-12-17, lo mandó el humano.** **Contestado el mismo día** (`docs/AUDITORIA-2026-12-17-respuestas-de-datos-brand-definiciones.md`): la influencia y el pacing del mes cierran; el CPM de 4,23 y el costo por visita de 0,48 no se reproducen, `financial` no es una familia y la meta de 64,4 % no dice de qué share es. Lo preguntó `docs/MENSAJE-2026-12-17-datos-cpm-costo-por-visita-y-familia.md`, enviado el 2026-12-17. **Contestado el mismo día y todo cierra** (§5 de la auditoría): CPM 0,9957, costo por visita 0,2845, `pacing_fy_annual` en `media`, y la meta de 64,4 % es de `brand_share_spend_total`. **Falta la carga** (medido a las 14:30: 65 filas, sin las columnas nuevas); avisan ellos, **lo que sigue es esperar, no volver a pedirlo.** El catálogo sigue en 65 filas.
 **Lleva además** sacar la consulta de `pacing_annual_30m` (`queries.go`), si
 datos saca la fila: la meta de 30 M quedó de baja el 2026-12-16.
 **Criterio de aceptación.** Se escribe recién con las filas publicadas y
@@ -198,6 +198,7 @@ humano.
 - Last-touch sin semáforo; el Brand Lift con la fecha del estudio visible.
 - Compuesta contra `Consola · C1 · Brand · UA MX` del `.pen` (D7.5). Lo
   que quede distinto se escribe.
+- El share consolidado lleva «% DE LA META» contra 64,4 % (`BRAND_TARGET_SHARE_ANNUAL_PCT`), como en el dibujo.
 
 ### F7.5 ⬜ Verificar en QA la pestaña Brand · 🔒 depende de F7.4
 **Descripción.** Panel por panel, contra Snowflake del mismo día, como F6.3.
@@ -205,3 +206,23 @@ humano.
 - Cada cifra coincide con su consulta de agregados. Las diferencias se
   escriben con su causa.
 - Se mira la consola abierta, no sólo el cable.
+
+### F7.6 ⬜ El semáforo por fila en la tabla de pacing · 🔒 depende de B7.2
+**Descripción.** Datos definió el 2026-12-17 el pacing ajustado por vigencia
+(`PACING_ADJUSTED_PCT`), con bien entre 90 % y 110 % y mal fuera de ese
+rango. Hoy el semáforo sólo lo pintan la cifra de la `kpi`, el arco y la
+barra contra objetivo; la tabla no. El dibujo está en
+`Consola · C1 · Brand · UA MX`: una columna «ESTADO» con el estado escrito
+(«MAL · POR DEBAJO DE 90%»), del mismo color que el semáforo.
+**Criterio de aceptación.**
+- Una columna numérica de `table` puede declarar sus umbrales en el panel,
+  igual que `thresholds` en la `kpi`, y el estado se calcula con
+  `estadoPorUmbral`: el front no lee el `PACING_STATUS` de datos, que es la
+  misma regla escrita dos veces.
+- El estado se escribe al lado del color, nunca el color solo.
+- **Antes de pedirle la columna al backend**, se le pregunta a datos qué
+  ajustado lleva una campaña que cruza el fin de mes: la vista repite el
+  gasto de toda la vigencia en cada mes, así que en octubre FW26WARMUP
+  (29 oct – 17 nov) traería el gasto de noviembre. **Confirmado por el
+  humano el 2026-12-17: lo trae.** La pregunta va a datos con la medición
+  del catálogo cargado.
