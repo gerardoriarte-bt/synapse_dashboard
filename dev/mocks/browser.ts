@@ -33,7 +33,7 @@ import type { components } from '../../src/api/admin-generated'
 
 /** `LayoutDashboard` del cable, tal cual: el estado guarda lo que el servicio manda. */
 type WireDashboard = components['schemas']['LayoutDashboard']
-import { DASH_A, DASH_B, LAYOUT_PUB, TENANT_EN_ALTA, bloques, catalogo, contexto, detalle, layouts, publicaciones, roles, tenants, usuario, PANELES_MUESTRARIO, PANEL_EJE_DOBLE } from './datos'
+import { DASH_A, DASH_B, LAYOUT_PUB, TENANT_EN_ALTA, bloques, catalogo, contexto, detalle, layouts, publicaciones, roles, tenants, usuario, PANELES_MUESTRARIO, PANEL_EJE_DOBLE, PANEL_EMBUDO } from './datos'
 
 const API = '*/api/v1'
 const ok = <T,>(data: T) => HttpResponse.json({ success: true, data })
@@ -383,6 +383,27 @@ function valorPara(forma: string, i: number): Record<string, unknown> {
  *  (`include=payloads`), igual que en el servicio, donde los arma el mismo
  *  `batchForRole`. Dos generadores de datos falsos se separan. */
 function payloadDelMock(id: string, i: number): Record<string, unknown> {
+  if (id === PANEL_EMBUDO) {
+    // Las proporciones del frame —100 · 44,6 · 8,2 · 3,1 · 1,31 %— en
+    // volúmenes. La primera etapa va con su `v` explícita, que es lo que
+    // `transformFlow` necesita (`from_v`) porque no tiene entrantes.
+    const etapas = [
+      ['visitas', 'Visitas', 2_127_063],
+      ['producto', 'Producto visto', 948_670],
+      ['carrito', 'Agregado al carrito', 174_419],
+      ['checkout', 'Checkout iniciado', 65_939],
+      ['orden', 'Orden', 27_865],
+    ] as const
+    return {
+      status: 'AVAILABLE',
+      governance: { base: 'Sesiones del sitio, del mes', layer: 'GOLD', source: 'Analítica de sitio', freshness: new Date().toISOString(), catalog_version: 4 },
+      value: {
+        shape: 'flow',
+        stages: etapas.map(([id, label, v]) => ({ id, label, v })),
+        links: etapas.slice(1).map(([id, , v], k) => ({ from: etapas[k]![0], to: id, v })),
+      },
+    }
+  }
   if (id === PANEL_EJE_DOBLE) {
     // Visitas y conversión: dos series, dos unidades, cada una en su magnitud.
     const meses = ['abr', 'may', 'jun', 'jul', 'ago', 'sep']

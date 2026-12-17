@@ -135,6 +135,11 @@ que `transformFlow` ya produce, en ese orden.
 **Medido contra `5a09ce6` el 2026-12-16** · en `queries.go` la única clave de Brand es `brand_spend_total`; en el catálogo de Snowflake, ese día, también.
 **Criterio de aceptación.**
 - La `v` de cada etapa la calcula el backend; el front no suma enlaces.
+- **La primera etapa va con `from_v`**: no tiene enlaces entrantes, y sin ese
+  campo `transformFlow` le da la suma de lo que sale, que es la segunda etapa.
+  Leído en `5a09ce6` el 2026-12-16.
+- Los enlaces forman una sola cadena, en el orden de las etapas: si no, el
+  embudo se declara en vez de dibujarse.
 - La cifra de cada etapa se reproduce con una consulta de agregados.
 
 # Front
@@ -157,7 +162,8 @@ y la consulta de cada una, como F6.1 y F6.2.
 medidas en el catálogo. Pedirle al backend que programe sobre claves que no
 existen es el pedido sin medir que costó un viernes el 2026-10-05.
 
-### F7.3 ⬜ El embudo, desde el dibujo del `.pen`
+### F7.3 ✅ El embudo, desde el dibujo del `.pen`
+**Construido el 2026-12-16**, sin dato real todavía: `PlotFunnel` y `core/funnelLayout.ts`, despachado por `GraphBody` con `grafico: funnel`. La geometría reproduce el frame medida a medida, y las caídas del dibujo (55, 82, 62 y 58 %) salen de los volúmenes. Un flujo que no es una cadena, o con la primera etapa en cero, se declara. Nueve mutaciones, las nueve muertas. **Mirado en `dev:mock`** (panel 42 del muestrario). Lo que falta es B7.3.
 **Descripción.** El gráfico `funnel` en `GraphBody`, sobre la forma `flujo`.
 El `.pen` lo dibuja en «EMBUDO · Embudo de conversión» (`Librería de
 gráficos`). Hoy `GraphBody` lo declara en vez de dibujarlo, y está bien: un
