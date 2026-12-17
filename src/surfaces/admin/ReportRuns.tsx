@@ -20,10 +20,9 @@
  *  **Lo que quedó fuera del correo** · F6.12 · desde `ccef94f`. Quien recibe
  *  ve sólo las preguntas con respuesta (P6.12), y lo demás se le informa al
  *  admin: por correo y acá (P6.14). Un envío sin ninguna pregunta entregable
- *  **no salió**, y eso no es una falla: se rotula aparte (P6.13). **El dibujo
- *  todavía declara la pregunta sin dato dentro de lo mandado**: ajustarlo quedó
- *  pendiente el 2026-11-30, porque el CLI de pen.dev no dejó exportarlo para
- *  mirarlo (límite del plan). Ver F6.12 en `plan-fase-6.md`.
+ *  **no salió**, y eso no es una falla: se rotula aparte (P6.13). El dibujo lo
+ *  pinta así desde la V5 de «A7 · Envíos de un reporte» (2026-12-17): la
+ *  tarjeta «Quedaron fuera del correo», con el motivo y el aviso.
  */
 import { useState } from 'react'
 import type { CorridaDeReporte, PreguntaFuera, Reporte } from '../../api/admin'
