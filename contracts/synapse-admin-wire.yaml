@@ -1924,6 +1924,7 @@ paths:
       operationId: listReports
       summary: Los reportes por correo del cliente
       x-origen: fb3ca0c
+      x-verificado-en: 9f8ad91  # leída en QA el 2026-12-17, campo por campo
       description: |
         Todos los reportes del cliente, en orden de creación, **con sus
         destinatarios activos**: el repositorio precarga `is_active = true`. Un
@@ -1980,6 +1981,7 @@ paths:
       operationId: getReport
       summary: Un reporte, con sus destinatarios activos
       x-origen: fb3ca0c
+      x-verificado-en: 9f8ad91  # leída en QA el 2026-12-17, campo por campo
       parameters:
         - $ref: '#/components/parameters/tenantId'
         - $ref: '#/components/parameters/reportId'
@@ -2159,6 +2161,7 @@ paths:
       operationId: listReportRuns
       summary: Las últimas 20 validaciones y envíos
       x-origen: fb3ca0c
+      x-verificado-en: 9f8ad91  # leída en QA el 2026-12-17, campo por campo
       description: |
         De la más nueva a la más vieja, con tope fijo de 20 (`reportRunsLimit`).
         **Una fila por corrida, no por destinatario**: un envío dice a quiénes
@@ -2239,6 +2242,7 @@ paths:
       operationId: listReportExternalNotices
       summary: Los externos agregados a reportes, de TODOS los clientes
       x-origen: f1ccbbe
+      x-verificado-en: 9f8ad91  # leída en QA el 2026-12-17, campo por campo
       description: |
         La lista de P6.4, para Clientes (A1): **todos los clientes juntos**,
         activos e inactivos, del más nuevo al más viejo, con tope fijo de 200.
