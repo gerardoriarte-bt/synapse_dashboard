@@ -1,5 +1,7 @@
 # Para el equipo de backend · desplegar el front de `main` en QA · 2026-12-17
 
+> **No se envió · decisión humana del 2026-12-17**: el despliegue se pide cuando `main` traiga cambios de peso; sólo con el embudo no cambia nada visible. Ese día se vuelve a medir y se reescribe con la cabeza de `main`.
+
 **Medido contra `bb731c5` el 2026-12-17**, que es `main` hoy: `npm run verify`
 pasa en local y en el CI. Del lado de QA, ese mismo día y sólo leyendo: el
 `index.html` de `qa-synapse.lobueno.co` tiene `last-modified` del 2026-12-14
