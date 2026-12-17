@@ -188,15 +188,14 @@ humano.
 | `MENSAJE-2026-12-10-backend-desplegar-955c5f3-y-el-front.md` | Desplegar `955c5f3` y el front de `main` en QA | ✅ Desplegado: el humano lo confirmó el 2026-12-14, y QA sirve el front del 2026-12-10 a las 19:39 GMT |
 | `MENSAJE-2026-12-14-backend-desplegar-el-front.md` | Desplegar el front de `main` (`8777e16`): el arreglo de `freshness` ausente (#183) y BusyBox (#185) | ✅ **Desplegado**: el front del 2026-12-14 a las 15:33 GMT, medido en QA el 2026-12-15 («Ver envíos» y la validación abren) |
 | `MENSAJE-2026-12-15-backend-dos-claves-de-ua-v4.5.md` | Registrar `aur_total` y `ltv_360d`, de la vista mensual (B6.2) | ✅ **Hecho en `4c8d39d`**, leído el 2026-12-16 (§5 de `docs/AUDITORIA-2026-12-16-respuesta-de-datos-v4.5.md`). Falta desplegarlo en QA |
-| `MENSAJE-2026-12-16-backend-desplegar-4c8d39d.md` | Desplegar `4c8d39d` en QA y corregir cuatro rótulos «USD · TOTAL» | ✅ **Rótulos hechos en `9f8ad91`**, leídos el 2026-12-17 (`docs/AUDITORIA-2026-12-17-respuesta-9f8ad91.md`). El despliegue queda de ops, sin medir en QA |
+| `MENSAJE-2026-12-16-backend-desplegar-4c8d39d.md` | Desplegar `4c8d39d` en QA y corregir cuatro rótulos «USD · TOTAL» | ✅ **Rótulos hechos en `9f8ad91`**, leídos el 2026-12-17 (`docs/AUDITORIA-2026-12-17-respuesta-9f8ad91.md`). **Desplegado y medido en QA el 2026-12-17** (`docs/AUDITORIA-2026-12-17-qa-con-9f8ad91.md`): «USD · POR ORDEN» llega, y con «Cargar meses» de diciembre de 2025 a noviembre de 2026 (autorizado por el humano) los 29 paneles de UA MX quedan disponibles en los 13 meses |
 
 **Lo abierto con el backend es desplegar `4c8d39d`** (`aur_total` y
 `ltv_360d`). Lo pide `docs/MENSAJE-2026-12-16-backend-desplegar-4c8d39d.md`,
 con los rótulos de `aov_paid`, `rpv_paid`, `ltv_360d` y `aur_total`, que hoy
 dicen «USD · TOTAL»; **enviado el 2026-12-16, lo mandó el humano.** **Contestado
 el 2026-12-17 con `9f8ad91`**: los cuatro rótulos, leídos y compilados
-(`docs/AUDITORIA-2026-12-17-respuesta-9f8ad91.md`). **El despliegue queda de
-ops**: lo que sigue es esperar el aviso, no volver a pedirlo. El front de `main` (`8777e16`) ya está en QA.
+(`docs/AUDITORIA-2026-12-17-respuesta-9f8ad91.md`). **Desplegado el 2026-12-17** y medido en QA: el rótulo nuevo llega, y los meses de diciembre de 2025 a noviembre de 2026 se cargaron (`docs/AUDITORIA-2026-12-17-qa-con-9f8ad91.md`). El front de `main` (`8777e16`) ya está en QA.
 **En QA, medido el 2026-12-15:** octubre sigue materializado con el backend
 anterior (falta «Cargar meses», que es una escritura en QA y la autoriza el
 humano), `visits_share_paid_pct` da error porque datos quitó la columna, y

@@ -223,4 +223,6 @@ barra contra objetivo; la tabla no. El dibujo está en
 - **Antes de pedirle la columna al backend**, se le pregunta a datos qué
   ajustado lleva una campaña que cruza el fin de mes: la vista repite el
   gasto de toda la vigencia en cada mes, así que en octubre FW26WARMUP
-  (29 oct – 17 nov) traería el gasto de noviembre.
+  (29 oct – 17 nov) traería el gasto de noviembre. **Confirmado por el
+  humano el 2026-12-17: lo trae.** La pregunta va a datos con la medición
+  del catálogo cargado.
