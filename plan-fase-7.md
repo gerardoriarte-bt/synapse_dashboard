@@ -41,6 +41,8 @@ espera. **`npm run plan` lee los tres archivos.**
 |---|---|---|---|
 | **D7.1** | Cuando una métrica tiene dos mediciones que no coinciden, ¿cuál se muestra? | **Las dos**, cada una con su clave y una BASE que diga qué mide. Humano, 2026-12-16 | El share de Brand son dos claves (ver abajo), y la atribución asistida y la last-touch van juntas, cada una rotulada |
 | **D7.2** | ¿Se construye el embudo? | **Sí**: «un embudo es visualmente más atractivo y claro». Humano, 2026-12-16 | F7.3. Lo demás de la pestaña se dibuja con gráficos que ya existen |
+| **D7.3** | ¿Qué lleva la pestaña? (era P7.1) | **Las cinco filas de `docs/PROPUESTA-2026-12-17-pestana-brand.md` §2**: el dato de datos con la forma del dibujo Brand Momentum, sin el Brand Score, los objetivos ni el lift por campaña, que no tienen dato. Humano, 2026-12-17 | F7.4 compone eso; se mira en `dev:mock`, pestaña «Brand» |
+| **D7.4** | El embudo con las visitas se cae 99 % en el primer paso, ¿qué se dibuja? | **Empieza en el carrito** (carrito → inicio de pago → orden), y las visitas Brand van en su tarjeta al lado, con la conversión debajo. Humano, 2026-12-17 | B7.3 devuelve tres etapas; `visits_brand` y `cvr_brand` acompañan |
 
 **Las dos mediciones del share de Brand**, medidas el 2026-12-16. Las dos
 tienen el mismo Brand arriba (157 469 en octubre); cambia cómo cuentan
@@ -53,7 +55,7 @@ Performance abajo:
 
 **Abiertas**, para el humano:
 
-- **P7.1 · El alcance exacto.** Por defecto, los nueve bloques de §8 del
+- ~~**P7.1 · El alcance exacto.**~~ **Decidida como D7.3 el 2026-12-17.** Por defecto, los nueve bloques de §8 del
   inventario. Si alguno sobra, se saca del pedido a datos antes de que
   publiquen las filas. **El 2026-12-17 apareció un dibujo** que la fase no
   citaba, `Consola · C1 · Brand Momentum`, con un Brand Score compuesto que no
@@ -134,8 +136,8 @@ Devuelven filas con su etiqueta, en la forma que ya dibuja el gráfico elegido.
 
 ### B7.3 ⬜ El embudo Brand como forma `flujo`
 **Descripción.** Una consulta que devuelva las etapas del embudo Brand
-—visitas, agregados al carrito, inicios de pago y órdenes— en la forma `flujo`
-que `transformFlow` ya produce, en ese orden.
+—agregados al carrito, inicios de pago y órdenes, desde el carrito por D7.4—
+en la forma `flujo` que `transformFlow` ya produce, en ese orden.
 **Espera del backend.** La fila del catálogo del embudo, con su fuente (`VW_PBI_BRAND_PERFORMANCE_CUSTOMER_TRACKING`). La fuente y las cuatro etapas quedaron medidas el 2026-12-16 (octubre: 1 734 392 → 101 419 → 16 493 → 6 410); **qué cuentan quedó resuelto el 2026-12-17**: la consulta filtra `SCOPE_STRATEGY = 'BRAND'`, y octubre da 614 802 → 6 823 → 1 187 → 416, las órdenes last-touch (§2 de `docs/AUDITORIA-2026-12-17-respuesta-final-de-brand.md`).
 **Medido contra `5a09ce6` el 2026-12-16** · en `queries.go` la única clave de Brand es `brand_spend_total`; en el catálogo de Snowflake, ese día, también.
 **Criterio de aceptación.**
