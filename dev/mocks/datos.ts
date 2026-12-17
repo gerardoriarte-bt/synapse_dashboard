@@ -25,6 +25,7 @@
  */
 
 import type { WireLayoutPublication } from '../../src/api/admin'
+import { catalogoBrand, pestanaBrand } from './brand'
 
 export const TENANT = '11111111-1111-1111-1111-111111111111'
 export const LAYOUT_PUB = '22222222-2222-2222-2222-222222222222'
@@ -51,13 +52,18 @@ const P = (n: number) => `55555555-5555-5555-5555-5555555555${String(n).padStart
  *  dibujos acá. Exceptuar la pestaña del muestrario no es maquillar la demo —
  *  lo sería si la excepción tapara un estado que no se ve en otro lado. */
 export const PANELES_MUESTRARIO = new Set(
-  [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41].map(P),
+  [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42].map(P),
 )
 
 /** **El combinado de dos ejes** · 2026-11-24. Su multiserie trae la unidad de
  *  cada serie, como el cable desde `3651d70`; el de los demás no la trae, y así
  *  el `combo` del panel 30 sigue mostrando el combinado de un eje. */
 export const PANEL_EJE_DOBLE = P(41)
+
+/** **El embudo** · F7.3 · 2026-12-16. La métrica de flujo del mock es una
+ *  convergencia —cinco plataformas hacia un total— y un embudo no la puede
+ *  dibujar; éste trae su propia cadena, con las proporciones del frame. */
+export const PANEL_EMBUDO = P(42)
 const R = (n: number) => `66666666-6666-6666-6666-6666666666${String(n).padStart(2, '0')}`
 
 export const usuario = {
@@ -126,7 +132,7 @@ export const catalogo = FORMAS.flatMap(([shape, family], i) =>
     dimensions: ['canal', 'categoria'],
     catalog_version: 4,
   })),
-)
+).concat(catalogoBrand)
 
 /** Los quince tipos con sus rangos · es lo que gobierna la biblioteca y el
  *  binder, así que tiene que estar completo o el builder miente sobre qué
@@ -449,8 +455,12 @@ const tabsDe = (layout: string) => [
       // Más bajo es mejor —`bien` menor que `mal`— y la cifra pasa el corte malo.
       panel(39, 2, TAB_C, 1, 5, 'gauge', 'bullet', { maximum: 200000, thresholds: { bien: 50000, mal: 100000 } }),
       panel(41, 9, TAB_C, 6, 7, 'series', 'combo'),
+      panel(42, 28, TAB_C, 1, 12, 'graph', 'funnel', {}, 7),
     ],
   },
+  // **La pestaña Brand de UA MX, para decidir su alcance** (P7.1) · 2026-12-17.
+  // Vive en `brand.ts` con sus cifras medidas.
+  pestanaBrand(layout),
 ]
 
 export const detalle = (layout: string) => ({

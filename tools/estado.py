@@ -40,10 +40,10 @@ ESTADOS = {"✅": "hecho", "⚠️": "parcial", "⬜": "pendiente", "🕓": "dif
 FASES = {
     "back": {0: "Fundamentos", 1: "API de consola", 2: "Materialización",
              3: "Chat contextual", 4: "Admin y Builder", 5: "Multi-dashboard y pulido",
-             6: "Métricas y reporte"},
+             6: "Métricas y reporte", 7: "Brand"},
     "front": {0: "Fundamentos", 1: "Consola y render/", 2: "Estados",
               3: "Chat contextual", 4: "Admin y Builder", 5: "Pruebas y pulido",
-              6: "Métricas y reporte"},
+              6: "Métricas y reporte", 7: "Brand"},
 }
 
 

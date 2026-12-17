@@ -5,10 +5,10 @@
 > es este archivo y se arregla regenerándolo, no editándolo.
 
 
-**230 de 292 tareas cerradas.** 26 parciales · 32 pendientes · 4 diferidas.
+**231 de 301 tareas cerradas.** 27 parciales · 39 pendientes · 4 diferidas.
 
 
-## Front · 169 de 187
+## Front · 170 de 193
 
 | Fase | Avance | Hechas | Parciales | Pendientes |
 |---|---|---|---|---|
@@ -19,8 +19,9 @@
 | 4 · Admin y Builder | `██████████████████████` | 24/24 | 0 | 0 |
 | 5 · Pruebas y pulido | `█████████████████████·` | 61/65 | 0 | 3 |
 | 6 · Métricas y reporte | `████████··············` | 5/13 | 7 | 1 |
+| 7 · Brand | `████··················` | 1/6 | 1 | 4 |
 
-## Backend · 61 de 105
+## Backend · 61 de 108
 
 > ⚠️ **Este número está bajo y no refleja al backend.** El plan de acá
 > es la fuente del FRONT; el estado de las tareas `B*` solo se mueve
@@ -53,20 +54,22 @@
 | 4 · Admin y Builder | `████████████████████··` | 18/20 | 1 | 1 |
 | 5 · Multi-dashboard y pulido | `██████················` | 2/7 | 1 | 3 |
 | 6 · Métricas y reporte | `······················` | 0/7 | 4 | 3 |
+| 7 · Brand | `······················` | 0/3 | 0 | 3 |
 
 ---
 
-## Se puede tomar hoy · 5 del front
+## Se puede tomar hoy · 6 del front
 
 - **F3.16** · El mes en curso se marca en el trazo, no sólo en un aviso
 - **F3.17** · Un dato que falta se dibuja como hueco
 - **F5.21** · Qué hace un gráfico cuando el dato excede lo legible
 - **F6.11** · La plantilla del correo del reporte
 - **F6.4** · Transcribir las rutas de reportes al cable de administración
+- **F7.1** · Pedirle a datos las filas del catálogo de Brand
 
 ---
 
-## Bloqueadas · 13
+## Bloqueadas · 20
 
 Lo que el front espera del backend está detallado en
 [`PARA-BACKEND.md`](PARA-BACKEND.md), que también se genera desde el plan.
@@ -84,12 +87,19 @@ Lo que el front espera del backend está detallado en
 - **F6.6** · Los reportes de un cliente, en administración
 - **F6.7** · Crear y editar un reporte
 - **F6.9** · Mirar un correo real
+- **F7.2** · Pedirle al backend las consultas de Brand
+- **F7.4** · Armar y publicar la pestaña Brand de UA MX
+- **F7.5** · Verificar en QA la pestaña Brand
+- **F7.6** · El semáforo por fila en la tabla de pacing
 
 **Backend**
 
 - **B2.12** · Correr el materializador contra datos reales y verificar los seis estados
 - **B2.14** · /config/solicitudes · pedir acceso a una métrica que no se ve
 - **B2.15** · Encender DD_MATERIALIZE_PROSE_ENABLED y avisar
+- **B7.1** · Calcular las métricas Brand de un número por mes
+- **B7.2** · Calcular las métricas Brand con dimensión
+- **B7.3** · El embudo Brand como forma flujo
 
 ---
 

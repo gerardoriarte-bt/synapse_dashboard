@@ -18,7 +18,8 @@ Fase 1 es portar el motor de panel desde el repositorio archivado.
 |---|---|---|
 | `nuevo-desarrollo.md` | Arquitectura del front dinámico | **Normativo** |
 | `plan-de-trabajo.md` | Las tareas con fase, estado y criterio · **el conteo sale de `docs/ESTADO.md`** | **Fuente del plan** |
-| `plan-fase-6.md` | **La Fase 6**: las métricas de cada cliente y el reporte programado · desde el 2026-11-03 | **Fuente del plan** · `npm run plan` lee los dos |
+| `plan-fase-6.md` | **La Fase 6**: las métricas de cada cliente y el reporte programado · desde el 2026-11-03 | **Fuente del plan** · `npm run plan` lee los tres |
+| `plan-fase-7.md` | **La Fase 7**: la pestaña Brand de UA MX y el embudo · desde el 2026-12-16 | **Fuente del plan** |
 | `contracts/synapse-api.yaml` | Forma de las respuestas del backend | **El contrato**, y su casa |
 | `.cursorrules` | Idioma, estructura, convenciones de componente | Normativo |
 | `tareas-front-back.md` | El desglose original del backend | Histórico · lo extiende `plan-de-trabajo.md` |
@@ -612,6 +613,23 @@ perdería, se le cuenta al humano y decide él. `npm run guardia` —en la
 puerta— comprueba que siga frenando.
 
 ## Dónde retomar
+
+### ⇩ ACÁ SE PARÓ · 2026-12-17 · Brand dibujada, QA medido, esperando a datos y al backend
+
+**El día entero está en `docs/BITACORA-2026-12-17.md`**, con por dónde
+retomar en su §1. **Esperamos dos cosas, y no se vuelven a pedir**: que
+datos cargue las filas de Brand en el catálogo
+(`MENSAJE-2026-12-17-datos-cargar-brand.md`, F7.1) y que el backend saque
+del correo la pregunta sin dato (`MENSAJE-2026-12-17-backend-reportes-en-qa.md`,
+F6.12). Los dos los mandó el humano el 2026-12-17.
+
+**QA corre `9f8ad91`** y UA MX tiene los 13 meses con los 29 paneles
+disponibles. **La Fase 7 vive en `plan-fase-7.md`**: la pestaña Brand está
+dibujada en el `.pen` y armada en `dev:mock`; falta el dato.
+
+**Antes de escribir en QA, se mira de quién es la sesión del navegador**
+(`/config/me`). El 2026-12-17 la carga de meses quedó a nombre de José porque
+su sesión era la que estaba abierta.
 
 ### ⇩ ACÁ SE PARÓ · 2026-12-01 (cierre) · llegó la v4.5, sin medir
 

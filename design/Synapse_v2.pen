@@ -144186,39 +144186,6 @@
                         },
                         {
                           "type": "frame",
-                          "id": "CYDKu",
-                          "name": "Respuesta",
-                          "width": "fill_container",
-                          "gap": 12,
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "ao6F6",
-                              "name": "Texto",
-                              "fill": "$ink",
-                              "content": "4",
-                              "fontFamily": "$font-mono",
-                              "fontSize": 9,
-                              "fontWeight": "normal",
-                              "letterSpacing": 1.08
-                            },
-                            {
-                              "type": "text",
-                              "id": "Z2uoXs",
-                              "name": "Texto",
-                              "fill": "$ink",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "Sin dato: la pregunta pide una decisión, y se declaró así.",
-                              "lineHeight": 1.5,
-                              "fontFamily": "$font-body",
-                              "fontSize": 13,
-                              "fontWeight": "normal"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
                           "id": "FZiyq",
                           "name": "Pie",
                           "width": "fill_container",
@@ -144268,6 +144235,79 @@
                                   "fill": "$ink"
                                 }
                               ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "0bAtGH",
+                      "name": "Quedaron fuera",
+                      "width": "fill_container",
+                      "fill": "$panel",
+                      "cornerRadius": "$r-xl",
+                      "stroke": "$w3",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": 20,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hzRfoH",
+                          "name": "Texto",
+                          "fill": "$dim",
+                          "content": "QUEDARON FUERA DEL CORREO",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 10,
+                          "fontWeight": "normal",
+                          "letterSpacing": 1.2
+                        },
+                        {
+                          "type": "text",
+                          "id": "fNpFSz",
+                          "name": "Texto",
+                          "fill": "$dim",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Se le avisó por correo a quien creó el reporte.",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sRGuEm",
+                          "name": "Pregunta fuera",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "gPW4tl",
+                              "name": "Texto",
+                              "fill": "$ink",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "¿Qué deberíamos hacer el próximo mes?",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "WFzLlA",
+                              "name": "Texto",
+                              "fill": "$dim",
+                              "content": "SIN DATO",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "letterSpacing": 1.2
                             }
                           ]
                         }
@@ -147531,7 +147571,7 @@
       "name": "Nota · A7 envíos",
       "width": 760,
       "height": 0,
-      "content": "A7 · ENVÍOS DE UN REPORTE\nV4 · R9\n\nCada envío guarda lo que se mandó ese día, no lo de hoy: si alguien pregunta por qué el correo de octubre decía algo, la respuesta tiene que estar.\n\nResultado por destinatario; un rebote se explica con lo que diga el servicio de correo. Las pruebas van marcadas. Un envío que falla entero queda como fallido y NO se reintenta en silencio (R12).\n\nEl detalle es el del 3 de octubre (datos de septiembre), el mismo correo que dibuja V6.\n\nCifras: las de pauta de Terpel medidas el 2026-11-03 (septiembre y octubre de 2026). Nombres, correos y fechas de envío son de ejemplo.\n\nDe dónde sale: docs/PROPUESTA-2026-11-03-reporte-programado-mapa-de-ux.md (F6.5) y las decisiones D6.1–D6.5 y P6.1–P6.7 de plan-fase-6.md. Dibujado el 2026-11-04."
+      "content": "A7 · ENVÍOS DE UN REPORTE\nV5 · R9\n\nCada envío guarda lo que se mandó ese día, no lo de hoy: si alguien pregunta por qué el correo de octubre decía algo, la respuesta tiene que estar.\n\nResultado por destinatario; un rebote se explica con lo que diga el servicio de correo. Las pruebas van marcadas. Un envío que falla entero queda como fallido y NO se reintenta en silencio (R12).\n\nEl detalle es el del 3 de octubre (datos de septiembre), el mismo correo que dibuja V6.\n\nCifras: las de pauta de Terpel medidas el 2026-11-03 (septiembre y octubre de 2026). Nombres, correos y fechas de envío son de ejemplo.\n\nDe dónde sale: docs/PROPUESTA-2026-11-03-reporte-programado-mapa-de-ux.md (F6.5) y las decisiones D6.1–D6.5 y P6.1–P6.7 de plan-fase-6.md. Dibujado el 2026-11-04. V5, 2026-12-17: la pregunta sin dato ya no va en lo mandado; queda en «Quedaron fuera del correo», con su motivo y el aviso a quien creó el reporte (P6.12, P6.14, F6.12). Es lo que pinta ReportRuns.tsx."
     },
     {
       "type": "note",
@@ -152274,6 +152314,2149 @@
       "width": 760,
       "height": 104,
       "content": "B1 · DASHBOARDS · ARCHIVAR\nB1 · Archivar un dashboard · 2026-11-24\n\nPOST /admin/dashboards/{id}/archive llegó con 5b917f7 y NO HAY RUTA PARA DESARCHIVAR. Por eso «Archivar» no archiva: pregunta, y la pregunta dice que no se puede deshacer. El dashboard no se borra; sale de la consola y de los roles.\n\nEl predeterminado no ofrece el botón (A): el servicio lo rechaza con 409, y un botón que se aprieta para recibir un «no» es peor que uno ausente. La ayuda dice qué hacer antes. El 409 igual puede llegar con una lista vieja (C), y se dice en el español de la casa, no con el texto del servicio.\n\nLOS ARCHIVADOS SE MUESTRAN APARTE, ATENUADOS Y SIN ELEGIRSE. La lista del servicio los trae, y siguen ocupando su nombre: crear «Temporada 2025» otra vez da 409. Escondidos, ese 409 no tendría explicación.\n\nLa acción que archiva es la de peligro: caja w5 y texto en --color-peligro, que vive en decisiones.css y este archivo no emite. Acá va en $ink. Implementado en src/surfaces/builder/ContextView.tsx."
+    },
+    {
+      "type": "frame",
+      "id": "b9Q6pi",
+      "x": 22400,
+      "y": 4400,
+      "name": "Consola · C1 · Brand · UA MX",
+      "theme": {
+        "Mode": "Dark"
+      },
+      "clip": true,
+      "width": 1440,
+      "fill": "$bg",
+      "layout": "vertical",
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "frame",
+          "id": "10O2JF",
+          "name": "Navbar",
+          "width": "fill_container",
+          "height": 60,
+          "fill": "$dock",
+          "stroke": "$w2",
+          "strokeWidth": {
+            "bottom": 1
+          },
+          "strokeAlignment": "inner",
+          "gap": 14,
+          "padding": [
+            0,
+            24
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "NzX7ZN",
+              "name": "Logo",
+              "gap": 9,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": "$r-xs",
+                  "id": "bq4RSp",
+                  "name": "Mark",
+                  "fill": "$acc",
+                  "width": 10,
+                  "height": 10
+                },
+                {
+                  "type": "text",
+                  "id": "JxpGy5",
+                  "name": "Wordmark",
+                  "fill": "$ink",
+                  "content": "Synapse",
+                  "fontFamily": "$font-display",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "letterSpacing": -0.3
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "NAokSz",
+              "name": "Divider",
+              "fill": "$w3",
+              "width": 1,
+              "height": 26
+            },
+            {
+              "type": "frame",
+              "id": "o8Glw3",
+              "name": "Tenant",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "2YHUXz",
+                  "name": "Avatar",
+                  "width": 30,
+                  "height": 30,
+                  "fill": "$elev",
+                  "cornerRadius": "$r-md",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SE47k9",
+                      "fill": "$ink",
+                      "content": "UA",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 10,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.2
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xEo4KH",
+                  "name": "Names",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "o4CXg2",
+                      "name": "Name",
+                      "fill": "$ink",
+                      "content": "Under Armour",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "7uxSW3",
+                      "fill": "$dim",
+                      "content": "UA PERFORMANCE · MÉXICO · ROL CEO",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1.08
+                    }
+                  ]
+                },
+                {
+                  "type": "icon",
+                  "id": "Q0jY4R",
+                  "name": "Selector",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "chevrons-up-down",
+                  "library": "lucide",
+                  "fill": "$dim"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "dvYOC5",
+              "name": "Spacer",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "id": "zfY8Nk",
+              "type": "ref",
+              "ref": "mCRjP",
+              "name": "Tema",
+              "descendants": {
+                "toICZ": {
+                  "icon": "sun"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "LQnh9L",
+              "name": "Selector de período",
+              "height": 32,
+              "cornerRadius": "$r-lg",
+              "stroke": "$w3",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "gap": 9,
+              "padding": [
+                0,
+                12
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "IbysN0",
+                  "name": "Icon",
+                  "width": 14,
+                  "height": 14,
+                  "icon": "calendar",
+                  "library": "lucide",
+                  "fill": "$dim"
+                },
+                {
+                  "type": "text",
+                  "id": "KRE4Z5",
+                  "fill": "$ink",
+                  "content": "OCT 2026",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "icon",
+                  "id": "xLWHry",
+                  "name": "Chevron",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "chevron-down",
+                  "library": "lucide",
+                  "fill": "$dim"
+                }
+              ]
+            },
+            {
+              "id": "dJAQbZ",
+              "type": "ref",
+              "ref": "mCRjP",
+              "name": "Notificaciones"
+            },
+            {
+              "type": "frame",
+              "id": "A3S65v",
+              "name": "CTA Synapse",
+              "height": 32,
+              "fill": "$acc",
+              "cornerRadius": "$r-lg",
+              "gap": 8,
+              "padding": [
+                0,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "USeQEc",
+                  "name": "Icon",
+                  "width": 14,
+                  "height": 14,
+                  "icon": "sparkles",
+                  "library": "lucide",
+                  "fill": "$on-acc"
+                },
+                {
+                  "type": "text",
+                  "id": "bwW1bc",
+                  "fill": "$on-acc",
+                  "content": "PREGUNTAR",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10,
+                  "fontWeight": "500",
+                  "letterSpacing": 1.2
+                }
+              ]
+            },
+            {
+              "id": "A4ZfkZ",
+              "type": "ref",
+              "ref": "RoRGj",
+              "name": "Usuario"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "bP1CoW",
+          "name": "Header",
+          "width": 1200,
+          "height": 96,
+          "gap": 16,
+          "padding": [
+            0,
+            32
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "trjz4F",
+              "name": "Titles",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "EI7shQ",
+                  "fill": "$dim",
+                  "content": "UA MX · BRAND",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "BO23Ga",
+                  "name": "Question",
+                  "fill": "$ink",
+                  "content": "¿Cuánto pesa Brand, y qué mueve?",
+                  "fontFamily": "$font-display",
+                  "fontSize": 26,
+                  "fontWeight": "500",
+                  "letterSpacing": -0.7
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "flZvzO",
+              "name": "Rango",
+              "layout": "vertical",
+              "gap": 5,
+              "alignItems": "end",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "QnHwxE",
+                  "fill": "$dim",
+                  "content": "PERÍODO",
+                  "textAlign": "right",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "VrG3Mq",
+                  "fill": "$ink",
+                  "content": "1 – 31 OCT 2026 · MES CERRADO",
+                  "textAlign": "right",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "oW4h2O",
+          "name": "Chapter Tabs",
+          "width": 1200,
+          "height": 52,
+          "stroke": "#00000000",
+          "strokeWidth": {
+            "bottom": 1
+          },
+          "strokeAlignment": "inner",
+          "gap": 6,
+          "padding": [
+            0,
+            32
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "id": "CzFzTK",
+              "type": "ref",
+              "ref": "k7cfSY",
+              "name": "Tab eCommerce Overview",
+              "fill": "#00000000",
+              "descendants": {
+                "pOFw9": {
+                  "icon": "layout-grid",
+                  "fill": "$dim"
+                },
+                "w5n6O": {
+                  "content": "eCommerce Overview",
+                  "fill": "$dim"
+                },
+                "H9iWF": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "id": "8oATeH",
+              "type": "ref",
+              "ref": "k7cfSY",
+              "name": "Tab Inventory & Shopping",
+              "fill": "#00000000",
+              "descendants": {
+                "pOFw9": {
+                  "icon": "box",
+                  "fill": "$dim"
+                },
+                "w5n6O": {
+                  "content": "Inventory & Shopping",
+                  "fill": "$dim"
+                },
+                "H9iWF": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "id": "b5vwE6",
+              "type": "ref",
+              "ref": "k7cfSY",
+              "name": "Tab Brand",
+              "fill": "$elev",
+              "descendants": {
+                "pOFw9": {
+                  "icon": "tag",
+                  "fill": "$ink"
+                },
+                "w5n6O": {
+                  "content": "Brand",
+                  "fill": "$ink"
+                },
+                "H9iWF": {
+                  "enabled": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "c44UA6",
+          "name": "Regla",
+          "width": "fill_container",
+          "height": 1,
+          "fill": "$w2"
+        },
+        {
+          "type": "frame",
+          "id": "4jiRN2",
+          "name": "Body",
+          "width": "fill_container",
+          "justifyContent": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lPJH88",
+              "name": "Canvas",
+              "width": 1200,
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 32,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "aWS5RA",
+                  "name": "Row 1 · El peso de Brand",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "4VKal5",
+                      "type": "ref",
+                      "ref": "PqkQX",
+                      "name": "1 · Share sobre plataformas",
+                      "width": 272,
+                      "height": 368,
+                      "context": "metricId=brand_share_spend_platforms tipo=kpi forma=escalar",
+                      "descendants": {
+                        "gkLo2": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "OoPTR": {
+                          "content": "Share de inversión Brand"
+                        },
+                        "ifQki": {
+                          "content": "BASE · BRAND / (BRAND + PERFORMANCE PLATAFORMAS) · MES"
+                        },
+                        "jIKJX/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "jIKJX/oWz0A": {
+                          "content": "Unit economics"
+                        },
+                        "jIKJX/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "h93e8j": {
+                          "children": [
+                            {
+                              "id": "wGGjFC",
+                              "type": "ref",
+                              "ref": "KsiLk",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "descendants": {
+                                "CHOaa": {
+                                  "enabled": true,
+                                  "content": "% · TOTAL"
+                                },
+                                "eF2fr": {
+                                  "content": "73.8%"
+                                },
+                                "b7wWL": {
+                                  "enabled": false
+                                },
+                                "HE38T": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NwkOW": {
+                          "content": "NEUTRAL / INFORMATIVO"
+                        }
+                      }
+                    },
+                    {
+                      "id": "cAloaq",
+                      "type": "ref",
+                      "ref": "PqkQX",
+                      "name": "2 · Share consolidado",
+                      "width": 272,
+                      "height": 368,
+                      "context": "metricId=brand_share_spend_total tipo=kpi forma=escalar",
+                      "descendants": {
+                        "gkLo2": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "OoPTR": {
+                          "content": "Share de inversión Brand · consolidado"
+                        },
+                        "ifQki": {
+                          "content": "BASE · BRAND / INVERSIÓN FULL-FUNNEL · MES"
+                        },
+                        "jIKJX/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "jIKJX/oWz0A": {
+                          "content": "Métricas diarias"
+                        },
+                        "jIKJX/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "h93e8j": {
+                          "children": [
+                            {
+                              "id": "Yj9gMb",
+                              "type": "ref",
+                              "ref": "KsiLk",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "descendants": {
+                                "CHOaa": {
+                                  "enabled": true,
+                                  "content": "% · TOTAL"
+                                },
+                                "eF2fr": {
+                                  "content": "70.2%"
+                                },
+                                "b7wWL": {
+                                  "enabled": true
+                                },
+                                "HE38T": {
+                                  "enabled": false
+                                },
+                                "b7wWL/k0qtV": {
+                                  "content": "% DE LA META"
+                                },
+                                "b7wWL/dwH2k": {
+                                  "content": "109%"
+                                },
+                                "b7wWL/yTKM8": {
+                                  "width": 224,
+                                  "fill": "$fam-medios-1"
+                                },
+                                "b7wWL/CXPZW": {
+                                  "enabled": true,
+                                  "x": 205
+                                },
+                                "b7wWL/aPgKE": {
+                                  "content": "META ANUAL 64.4%"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NwkOW": {
+                          "content": "NEUTRAL / INFORMATIVO"
+                        }
+                      }
+                    },
+                    {
+                      "id": "CLrWWp",
+                      "type": "ref",
+                      "ref": "PqkQX",
+                      "name": "3 · Tasa de influencia",
+                      "width": 272,
+                      "height": 368,
+                      "context": "metricId=brand_influence_rate tipo=kpi forma=escalar",
+                      "descendants": {
+                        "gkLo2": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "OoPTR": {
+                          "content": "Conversiones influenciadas por Brand"
+                        },
+                        "ifQki": {
+                          "content": "BASE · ÓRDENES DEL SITIO · VENTANA 90 DÍAS"
+                        },
+                        "jIKJX/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "jIKJX/oWz0A": {
+                          "content": "Atribución Brand"
+                        },
+                        "jIKJX/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "h93e8j": {
+                          "children": [
+                            {
+                              "id": "jhIRS0",
+                              "type": "ref",
+                              "ref": "KsiLk",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "descendants": {
+                                "CHOaa": {
+                                  "enabled": true,
+                                  "content": "% · DE LAS ÓRDENES"
+                                },
+                                "eF2fr": {
+                                  "content": "27.15%"
+                                },
+                                "b7wWL": {
+                                  "enabled": false
+                                },
+                                "HE38T": {
+                                  "enabled": true
+                                },
+                                "X0Uw17/XyPpI": {
+                                  "content": "ÓRDENES INFLUENCIADAS"
+                                },
+                                "X0Uw17/h5RbCs": {
+                                  "content": "1,740"
+                                },
+                                "gWyTm/XyPpI": {
+                                  "content": "ÓRDENES DEL SITIO"
+                                },
+                                "gWyTm/h5RbCs": {
+                                  "content": "6,410"
+                                },
+                                "V74t2C": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NwkOW": {
+                          "content": "MÁS ALTO = MEJOR"
+                        }
+                      }
+                    },
+                    {
+                      "id": "aLQkEg",
+                      "type": "ref",
+                      "ref": "PqkQX",
+                      "name": "4 · Ingresos asistidos",
+                      "width": 272,
+                      "height": 368,
+                      "context": "metricId=brand_assisted_revenue_30d tipo=kpi forma=escalar",
+                      "descendants": {
+                        "gkLo2": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "OoPTR": {
+                          "content": "Ingresos asistidos por Brand"
+                        },
+                        "ifQki": {
+                          "content": "BASE · ÓRDENES CON TOQUE BRAND · VENTANA 30 DÍAS"
+                        },
+                        "jIKJX/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "jIKJX/oWz0A": {
+                          "content": "Atribución Brand"
+                        },
+                        "jIKJX/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "h93e8j": {
+                          "children": [
+                            {
+                              "id": "lguHr5",
+                              "type": "ref",
+                              "ref": "KsiLk",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "descendants": {
+                                "CHOaa": {
+                                  "enabled": true,
+                                  "content": "USD · TOTAL"
+                                },
+                                "eF2fr": {
+                                  "content": "USD 178K"
+                                },
+                                "b7wWL": {
+                                  "enabled": false
+                                },
+                                "HE38T": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NwkOW": {
+                          "content": "MÁS ALTO = MEJOR"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "luebIq",
+                  "name": "Row 2 · El embudo",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "LmurMl",
+                      "type": "ref",
+                      "ref": "nolZa",
+                      "name": "5 · Embudo Brand",
+                      "width": 752,
+                      "height": 656,
+                      "context": "metricId=brand_funnel_journey tipo=graph forma=flujo",
+                      "descendants": {
+                        "CDiFi": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "cl8pI": {
+                          "content": "Embudo de conversión Brand"
+                        },
+                        "MMtXs": {
+                          "content": "BASE · TRÁFICO BRAND · DESDE EL CARRITO · MES"
+                        },
+                        "PNEUG/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "PNEUG/oWz0A": {
+                          "content": "Adobe Analytics"
+                        },
+                        "PNEUG/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "KKnfd": {
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "B08wNo",
+                              "name": "Plot",
+                              "layout": "none",
+                              "width": 704,
+                              "height": 480,
+                              "children": [
+                                {
+                                  "type": "path",
+                                  "id": "BJVabz",
+                                  "x": 0,
+                                  "y": 0,
+                                  "name": "p1",
+                                  "geometry": "M168.0 8.0l400.0 0-165.2 146.7-69.6 0z",
+                                  "viewBox": [
+                                    0,
+                                    0,
+                                    704,
+                                    480
+                                  ],
+                                  "fill": "$fam-medios-0",
+                                  "width": 704,
+                                  "height": 480
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "sM36On",
+                                  "x": 0,
+                                  "y": 63.3,
+                                  "name": "etapa1",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 150,
+                                  "height": 19.2,
+                                  "content": "Agregado al carrito",
+                                  "lineHeight": 1.2,
+                                  "textAlign": "right",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "J7dOs6",
+                                  "x": 0,
+                                  "y": 82.3,
+                                  "name": "cifra1",
+                                  "fill": "$dim",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 150,
+                                  "height": 17.6,
+                                  "content": "6,823",
+                                  "lineHeight": 1.2,
+                                  "textAlign": "right",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Xl7WoQ",
+                                  "x": 584,
+                                  "y": 63.3,
+                                  "name": "pct1",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 80,
+                                  "height": 17.6,
+                                  "content": "100%",
+                                  "lineHeight": 1.2,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "path",
+                                  "id": "tOaCnE",
+                                  "x": 0,
+                                  "y": 0,
+                                  "name": "p2",
+                                  "geometry": "M333.2 166.7l69.6 0-22.6 146.7-24.4 0z",
+                                  "viewBox": [
+                                    0,
+                                    0,
+                                    704,
+                                    480
+                                  ],
+                                  "fill": "$fam-medios-1",
+                                  "width": 704,
+                                  "height": 480
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "AXz28E",
+                                  "x": 0,
+                                  "y": 222.0,
+                                  "name": "etapa2",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 150,
+                                  "height": 19.2,
+                                  "content": "Checkout iniciado",
+                                  "lineHeight": 1.2,
+                                  "textAlign": "right",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "cKqhJ2",
+                                  "x": 0,
+                                  "y": 241.0,
+                                  "name": "cifra2",
+                                  "fill": "$dim",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 150,
+                                  "height": 17.6,
+                                  "content": "1,187",
+                                  "lineHeight": 1.2,
+                                  "textAlign": "right",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "O8HD2g",
+                                  "x": 584,
+                                  "y": 222.0,
+                                  "name": "pct2",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 80,
+                                  "height": 17.6,
+                                  "content": "17.4%",
+                                  "lineHeight": 1.2,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "fknoH9",
+                                  "x": 584,
+                                  "y": 241.0,
+                                  "name": "cae2",
+                                  "fill": "$dim",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 80,
+                                  "height": 14.4,
+                                  "content": "CAE 83%",
+                                  "lineHeight": 1.2,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-mono",
+                                  "fontSize": 9,
+                                  "letterSpacing": 1.08,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "path",
+                                  "id": "g0CFIk",
+                                  "x": 0,
+                                  "y": 0,
+                                  "name": "p3",
+                                  "geometry": "M355.8 325.3l24.4 0-0.0 146.7-24.4 0z",
+                                  "viewBox": [
+                                    0,
+                                    0,
+                                    704,
+                                    480
+                                  ],
+                                  "fill": "$fam-medios-2",
+                                  "width": 704,
+                                  "height": 480
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "29uZSw",
+                                  "x": 0,
+                                  "y": 380.7,
+                                  "name": "etapa3",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 150,
+                                  "height": 19.2,
+                                  "content": "Orden",
+                                  "lineHeight": 1.2,
+                                  "textAlign": "right",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "at5vt2",
+                                  "x": 0,
+                                  "y": 399.7,
+                                  "name": "cifra3",
+                                  "fill": "$dim",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 150,
+                                  "height": 17.6,
+                                  "content": "416",
+                                  "lineHeight": 1.2,
+                                  "textAlign": "right",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ZV07lw",
+                                  "x": 584,
+                                  "y": 380.7,
+                                  "name": "pct3",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 80,
+                                  "height": 17.6,
+                                  "content": "6.1%",
+                                  "lineHeight": 1.2,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-mono",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "xYACsg",
+                                  "x": 584,
+                                  "y": 399.7,
+                                  "name": "cae3",
+                                  "fill": "$dim",
+                                  "textGrowth": "fixed-width-height",
+                                  "width": 80,
+                                  "height": 14.4,
+                                  "content": "CAE 65%",
+                                  "lineHeight": 1.2,
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$font-mono",
+                                  "fontSize": 9,
+                                  "letterSpacing": 1.08,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "p06std": {
+                          "content": "CADA ETAPA SOBRE LA PRIMERA · CAE = CONTRA LA ANTERIOR"
+                        }
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "57ntvN",
+                      "name": "Visitas y conversión",
+                      "width": 368,
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "id": "BZasPM",
+                          "type": "ref",
+                          "ref": "PqkQX",
+                          "name": "6 · Visitas Brand",
+                          "width": 368,
+                          "height": 368,
+                          "context": "metricId=visits_brand tipo=kpi forma=escalar",
+                          "descendants": {
+                            "gkLo2": {
+                              "fill": "$fam-medios-1"
+                            },
+                            "OoPTR": {
+                              "content": "Visitas de entrada Brand"
+                            },
+                            "ifQki": {
+                              "content": "BASE · SESIONES CON ENTRADA EN CANALES BRAND · LAST-TOUCH · MES"
+                            },
+                            "jIKJX/X3lMb": {
+                              "content": "GOLD"
+                            },
+                            "jIKJX/oWz0A": {
+                              "content": "Métricas diarias"
+                            },
+                            "jIKJX/UiKX2": {
+                              "content": "HACE 4 H"
+                            },
+                            "h93e8j": {
+                              "children": [
+                                {
+                                  "id": "6c5LAg",
+                                  "type": "ref",
+                                  "ref": "KsiLk",
+                                  "name": "Cuerpo",
+                                  "width": "fill_container",
+                                  "gap": 12,
+                                  "descendants": {
+                                    "CHOaa": {
+                                      "enabled": true,
+                                      "content": "VISITAS · TOTAL"
+                                    },
+                                    "eF2fr": {
+                                      "content": "614K"
+                                    },
+                                    "b7wWL": {
+                                      "enabled": false
+                                    },
+                                    "HE38T": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "NwkOW": {
+                              "content": "NEUTRAL / INFORMATIVO"
+                            }
+                          }
+                        },
+                        {
+                          "id": "5nhJ5i",
+                          "type": "ref",
+                          "ref": "PqkQX",
+                          "name": "7 · Conversión Brand",
+                          "width": 368,
+                          "height": 272,
+                          "context": "metricId=cvr_brand tipo=kpi forma=escalar",
+                          "descendants": {
+                            "gkLo2": {
+                              "fill": "$fam-medios-1"
+                            },
+                            "OoPTR": {
+                              "content": "Conversión last-touch Brand"
+                            },
+                            "ifQki": {
+                              "content": "BASE · ÓRDENES / VISITAS BRAND · MES"
+                            },
+                            "jIKJX/X3lMb": {
+                              "content": "GOLD"
+                            },
+                            "jIKJX/oWz0A": {
+                              "content": "Métricas diarias"
+                            },
+                            "jIKJX/UiKX2": {
+                              "content": "HACE 4 H"
+                            },
+                            "h93e8j": {
+                              "children": [
+                                {
+                                  "id": "pKq7ap",
+                                  "type": "ref",
+                                  "ref": "KsiLk",
+                                  "name": "Cuerpo",
+                                  "width": "fill_container",
+                                  "gap": 12,
+                                  "descendants": {
+                                    "CHOaa": {
+                                      "enabled": true,
+                                      "content": "% · TOTAL"
+                                    },
+                                    "eF2fr": {
+                                      "content": "0.07%"
+                                    },
+                                    "b7wWL": {
+                                      "enabled": false
+                                    },
+                                    "HE38T": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "NwkOW": {
+                              "content": "NEUTRAL / INFORMATIVO"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "EfOsco",
+                  "name": "Row 3 · Asistida y medios",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "4GxeaV",
+                      "type": "ref",
+                      "ref": "PqkQX",
+                      "name": "8 · Asistidas por ventana",
+                      "width": 368,
+                      "height": 368,
+                      "context": "metricId=brand_assisted_orders_window tipo=bars forma=categorica",
+                      "descendants": {
+                        "gkLo2": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "OoPTR": {
+                          "content": "Órdenes asistidas por ventana"
+                        },
+                        "ifQki": {
+                          "content": "BASE · VENTANAS ANIDADAS · NO SE SUMAN"
+                        },
+                        "jIKJX/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "jIKJX/oWz0A": {
+                          "content": "Atribución Brand"
+                        },
+                        "jIKJX/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "h93e8j": {
+                          "children": [
+                            {
+                              "id": "XRd9rs",
+                              "type": "ref",
+                              "ref": "t7MBw",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "children": [
+                                {
+                                  "id": "JTbnHn",
+                                  "type": "ref",
+                                  "ref": "SqTHH",
+                                  "name": "90 días",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "k0qtV": {
+                                      "content": "90 días",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "letterSpacing": 0,
+                                      "fill": "$ink"
+                                    },
+                                    "dwH2k": {
+                                      "content": "1,740"
+                                    },
+                                    "yTKM8": {
+                                      "width": 300,
+                                      "fill": "$fam-medios-1"
+                                    },
+                                    "CXPZW": {
+                                      "enabled": false
+                                    },
+                                    "aPgKE": {
+                                      "content": "CON UN TOQUE BRAND EN LOS 90 DÍAS PREVIOS"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "EwEWn0",
+                                  "type": "ref",
+                                  "ref": "SqTHH",
+                                  "name": "30 días",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "k0qtV": {
+                                      "content": "30 días",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "letterSpacing": 0,
+                                      "fill": "$ink"
+                                    },
+                                    "dwH2k": {
+                                      "content": "1,477"
+                                    },
+                                    "yTKM8": {
+                                      "width": 255,
+                                      "fill": "$fam-medios-1"
+                                    },
+                                    "CXPZW": {
+                                      "enabled": false
+                                    },
+                                    "aPgKE": {
+                                      "content": "CON UN TOQUE BRAND EN LOS 30 DÍAS PREVIOS"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "OwlRvn",
+                                  "type": "ref",
+                                  "ref": "SqTHH",
+                                  "name": "7 días",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "k0qtV": {
+                                      "content": "7 días",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "letterSpacing": 0,
+                                      "fill": "$ink"
+                                    },
+                                    "dwH2k": {
+                                      "content": "817"
+                                    },
+                                    "yTKM8": {
+                                      "width": 141,
+                                      "fill": "$fam-medios-1"
+                                    },
+                                    "CXPZW": {
+                                      "enabled": false
+                                    },
+                                    "aPgKE": {
+                                      "content": "CON UN TOQUE BRAND EN LOS 7 DÍAS PREVIOS"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "NwkOW": {
+                          "content": "MÁS ALTO = MEJOR"
+                        }
+                      }
+                    },
+                    {
+                      "id": "RC2WJd",
+                      "type": "ref",
+                      "ref": "nolZa",
+                      "name": "9 · Medios por plataforma",
+                      "width": 752,
+                      "height": 368,
+                      "context": "metricId=brand_media_by_platform tipo=table forma=tabular",
+                      "descendants": {
+                        "CDiFi": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "cl8pI": {
+                          "content": "Medios Brand por plataforma"
+                        },
+                        "MMtXs": {
+                          "content": "BASE · IMPRESIONES, CPM Y CTR POR FUENTE · MES"
+                        },
+                        "PNEUG/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "PNEUG/oWz0A": {
+                          "content": "Brand detalle"
+                        },
+                        "PNEUG/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "KKnfd": {
+                          "children": [
+                            {
+                              "id": "M8oTad",
+                              "type": "ref",
+                              "ref": "R6RiF7",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "descendants": {
+                                "a1a24U": {
+                                  "content": "FUENTE"
+                                },
+                                "ktGAi": {
+                                  "content": "IMPRESIONES",
+                                  "width": 110
+                                },
+                                "IqmxB": {
+                                  "content": "CPM (USD)",
+                                  "width": 90
+                                },
+                                "kkYTM": {
+                                  "content": "CTR",
+                                  "width": 70
+                                },
+                                "vudRc": {
+                                  "content": "COSTO / VISITA",
+                                  "width": 120
+                                },
+                                "mlC8g": {
+                                  "enabled": false
+                                },
+                                "P9FGAG": {
+                                  "children": [
+                                    {
+                                      "id": "W66NPF",
+                                      "type": "ref",
+                                      "ref": "N63bi",
+                                      "name": "Facebook",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "Kh5Yk": {
+                                          "content": "Facebook",
+                                          "fill": "$ink"
+                                        },
+                                        "N3VgN": {
+                                          "enabled": true,
+                                          "fill": "$fam-medios-1"
+                                        },
+                                        "ij5d5": {
+                                          "content": "148.4M",
+                                          "width": 110
+                                        },
+                                        "kVUzF": {
+                                          "content": "0.34",
+                                          "width": 90
+                                        },
+                                        "ohVvt": {
+                                          "content": "0.56%",
+                                          "width": 70
+                                        },
+                                        "CpHje": {
+                                          "content": "0.20",
+                                          "width": 120
+                                        },
+                                        "QvVUo": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "OO5l81",
+                                      "type": "ref",
+                                      "ref": "N63bi",
+                                      "name": "MGID",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "Kh5Yk": {
+                                          "content": "MGID",
+                                          "fill": "$ink"
+                                        },
+                                        "N3VgN": {
+                                          "enabled": true,
+                                          "fill": "$fam-medios-1"
+                                        },
+                                        "ij5d5": {
+                                          "content": "89.1M",
+                                          "width": 110
+                                        },
+                                        "kVUzF": {
+                                          "content": "0.77",
+                                          "width": 90
+                                        },
+                                        "ohVvt": {
+                                          "content": "0.36%",
+                                          "width": 70
+                                        },
+                                        "CpHje": {
+                                          "content": "—",
+                                          "width": 120
+                                        },
+                                        "QvVUo": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "GIOso1",
+                                      "type": "ref",
+                                      "ref": "N63bi",
+                                      "name": "Google",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "Kh5Yk": {
+                                          "content": "Google",
+                                          "fill": "$ink"
+                                        },
+                                        "N3VgN": {
+                                          "enabled": true,
+                                          "fill": "$fam-medios-1"
+                                        },
+                                        "ij5d5": {
+                                          "content": "31.0M",
+                                          "width": 110
+                                        },
+                                        "kVUzF": {
+                                          "content": "0.88",
+                                          "width": 90
+                                        },
+                                        "ohVvt": {
+                                          "content": "0.48%",
+                                          "width": 70
+                                        },
+                                        "CpHje": {
+                                          "content": "0.60",
+                                          "width": 120
+                                        },
+                                        "QvVUo": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "XoJ1NY",
+                                      "type": "ref",
+                                      "ref": "N63bi",
+                                      "name": "DV360",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "Kh5Yk": {
+                                          "content": "DV360",
+                                          "fill": "$ink"
+                                        },
+                                        "N3VgN": {
+                                          "enabled": true,
+                                          "fill": "$fam-medios-1"
+                                        },
+                                        "ij5d5": {
+                                          "content": "16.2M",
+                                          "width": 110
+                                        },
+                                        "kVUzF": {
+                                          "content": "0.34",
+                                          "width": 90
+                                        },
+                                        "ohVvt": {
+                                          "content": "3.60%",
+                                          "width": 70
+                                        },
+                                        "CpHje": {
+                                          "content": "—",
+                                          "width": 120
+                                        },
+                                        "QvVUo": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "XzyRvd",
+                                      "type": "ref",
+                                      "ref": "N63bi",
+                                      "name": "RTB House",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "Kh5Yk": {
+                                          "content": "RTB House",
+                                          "fill": "$ink"
+                                        },
+                                        "N3VgN": {
+                                          "enabled": true,
+                                          "fill": "$fam-medios-1"
+                                        },
+                                        "ij5d5": {
+                                          "content": "14.2M",
+                                          "width": 110
+                                        },
+                                        "kVUzF": {
+                                          "content": "1.70",
+                                          "width": 90
+                                        },
+                                        "ohVvt": {
+                                          "content": "1.28%",
+                                          "width": 70
+                                        },
+                                        "CpHje": {
+                                          "content": "—",
+                                          "width": 120
+                                        },
+                                        "QvVUo": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "Yz0QVc",
+                                      "type": "ref",
+                                      "ref": "N63bi",
+                                      "name": "TikTok",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "Kh5Yk": {
+                                          "content": "TikTok",
+                                          "fill": "$ink"
+                                        },
+                                        "N3VgN": {
+                                          "enabled": true,
+                                          "fill": "$fam-medios-1"
+                                        },
+                                        "ij5d5": {
+                                          "content": "10.8M",
+                                          "width": 110
+                                        },
+                                        "kVUzF": {
+                                          "content": "0.65",
+                                          "width": 90
+                                        },
+                                        "ohVvt": {
+                                          "content": "0.25%",
+                                          "width": 70
+                                        },
+                                        "CpHje": {
+                                          "content": "—",
+                                          "width": 120
+                                        },
+                                        "QvVUo": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "p06std": {
+                          "content": "NEUTRAL / INFORMATIVO"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "aYg9Fg",
+                  "name": "Row 4 · Venta de marca",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "fdON2N",
+                      "type": "ref",
+                      "ref": "PqkQX",
+                      "name": "10 · Venta Brand",
+                      "width": 368,
+                      "height": 368,
+                      "context": "metricId=revenue_brand tipo=kpi forma=escalar",
+                      "descendants": {
+                        "gkLo2": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "OoPTR": {
+                          "content": "Venta last-touch Brand"
+                        },
+                        "ifQki": {
+                          "content": "BASE · ÚLTIMO CLIC EN CANALES BRAND · MES"
+                        },
+                        "jIKJX/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "jIKJX/oWz0A": {
+                          "content": "Métricas diarias"
+                        },
+                        "jIKJX/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "h93e8j": {
+                          "children": [
+                            {
+                              "id": "AbN88r",
+                              "type": "ref",
+                              "ref": "KsiLk",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "descendants": {
+                                "CHOaa": {
+                                  "enabled": true,
+                                  "content": "USD · TOTAL"
+                                },
+                                "eF2fr": {
+                                  "content": "USD 32K"
+                                },
+                                "b7wWL": {
+                                  "enabled": false
+                                },
+                                "HE38T": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NwkOW": {
+                          "content": "NEUTRAL / INFORMATIVO"
+                        }
+                      }
+                    },
+                    {
+                      "id": "XV7LiC",
+                      "type": "ref",
+                      "ref": "PqkQX",
+                      "name": "11 · Órdenes Brand",
+                      "width": 368,
+                      "height": 368,
+                      "context": "metricId=orders_brand tipo=kpi forma=escalar",
+                      "descendants": {
+                        "gkLo2": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "OoPTR": {
+                          "content": "Órdenes last-touch Brand"
+                        },
+                        "ifQki": {
+                          "content": "BASE · ÚLTIMO CLIC EN CANALES BRAND · MES"
+                        },
+                        "jIKJX/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "jIKJX/oWz0A": {
+                          "content": "Métricas diarias"
+                        },
+                        "jIKJX/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "h93e8j": {
+                          "children": [
+                            {
+                              "id": "mFA7QS",
+                              "type": "ref",
+                              "ref": "KsiLk",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "descendants": {
+                                "CHOaa": {
+                                  "enabled": true,
+                                  "content": "ÓRDENES · TOTAL"
+                                },
+                                "eF2fr": {
+                                  "content": "416"
+                                },
+                                "b7wWL": {
+                                  "enabled": false
+                                },
+                                "HE38T": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NwkOW": {
+                          "content": "NEUTRAL / INFORMATIVO"
+                        }
+                      }
+                    },
+                    {
+                      "id": "JElryz",
+                      "type": "ref",
+                      "ref": "PqkQX",
+                      "name": "12 · MER Brand",
+                      "width": 368,
+                      "height": 368,
+                      "context": "metricId=mer_brand tipo=kpi forma=escalar",
+                      "descendants": {
+                        "gkLo2": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "OoPTR": {
+                          "content": "MER last-touch Brand"
+                        },
+                        "ifQki": {
+                          "content": "BASE · VENTA BRAND / INVERSIÓN BRAND · MES"
+                        },
+                        "jIKJX/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "jIKJX/oWz0A": {
+                          "content": "Métricas diarias"
+                        },
+                        "jIKJX/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "h93e8j": {
+                          "children": [
+                            {
+                              "id": "YKWX1H",
+                              "type": "ref",
+                              "ref": "KsiLk",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "descendants": {
+                                "CHOaa": {
+                                  "enabled": true,
+                                  "content": "X · TOTAL"
+                                },
+                                "eF2fr": {
+                                  "content": "0.20x"
+                                },
+                                "b7wWL": {
+                                  "enabled": false
+                                },
+                                "HE38T": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NwkOW": {
+                          "content": "NEUTRAL / INFORMATIVO"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Se2n8t",
+                  "name": "Row 5 · Presupuesto y estudio",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "xwmoqd",
+                      "type": "ref",
+                      "ref": "nolZa",
+                      "name": "13 · Pacing por campaña",
+                      "width": 752,
+                      "height": 368,
+                      "context": "metricId=brand_pacing_pct tipo=table forma=tabular",
+                      "descendants": {
+                        "CDiFi": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "cl8pI": {
+                          "content": "Pacing de campañas Brand"
+                        },
+                        "MMtXs": {
+                          "content": "BASE · GASTO / PRESUPUESTO PRORRATEADO POR VIGENCIA"
+                        },
+                        "PNEUG/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "PNEUG/oWz0A": {
+                          "content": "Presupuesto Brand"
+                        },
+                        "PNEUG/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "KKnfd": {
+                          "children": [
+                            {
+                              "id": "cnJMvH",
+                              "type": "ref",
+                              "ref": "R6RiF7",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "descendants": {
+                                "a1a24U": {
+                                  "content": "CAMPAÑA"
+                                },
+                                "ktGAi": {
+                                  "content": "VIGENCIA",
+                                  "width": 110
+                                },
+                                "IqmxB": {
+                                  "content": "GASTO / PRESUPUESTO",
+                                  "width": 140
+                                },
+                                "kkYTM": {
+                                  "content": "AJUSTADO",
+                                  "width": 80
+                                },
+                                "vudRc": {
+                                  "content": "ESTADO",
+                                  "width": 180
+                                },
+                                "mlC8g": {
+                                  "enabled": false
+                                },
+                                "P9FGAG": {
+                                  "children": [
+                                    {
+                                      "id": "RRFt4Q",
+                                      "type": "ref",
+                                      "ref": "N63bi",
+                                      "name": "FW26DOTD",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "Kh5Yk": {
+                                          "content": "FW26DOTD",
+                                          "fill": "$ink"
+                                        },
+                                        "N3VgN": {
+                                          "enabled": true,
+                                          "fill": "$fam-medios-1"
+                                        },
+                                        "ij5d5": {
+                                          "content": "25 sep – 31 oct",
+                                          "width": 110
+                                        },
+                                        "kVUzF": {
+                                          "content": "118,898 / 143,373",
+                                          "width": 140
+                                        },
+                                        "ohVvt": {
+                                          "content": "82.9%",
+                                          "width": 80
+                                        },
+                                        "CpHje": {
+                                          "content": "MAL · POR DEBAJO DE 90%",
+                                          "width": 180,
+                                          "fill": "#F2648A",
+                                          "fontSize": 10,
+                                          "letterSpacing": 1.2
+                                        },
+                                        "QvVUo": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "f2wcGZ",
+                                      "type": "ref",
+                                      "ref": "N63bi",
+                                      "name": "FW26WLF",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "Kh5Yk": {
+                                          "content": "FW26WLF",
+                                          "fill": "$ink"
+                                        },
+                                        "N3VgN": {
+                                          "enabled": true,
+                                          "fill": "$fam-medios-1"
+                                        },
+                                        "ij5d5": {
+                                          "content": "17 sep – 29 oct",
+                                          "width": 110
+                                        },
+                                        "kVUzF": {
+                                          "content": "41,853 / 51,005",
+                                          "width": 140
+                                        },
+                                        "ohVvt": {
+                                          "content": "82.1%",
+                                          "width": 80
+                                        },
+                                        "CpHje": {
+                                          "content": "MAL · POR DEBAJO DE 90%",
+                                          "width": 180,
+                                          "fill": "#F2648A",
+                                          "fontSize": 10,
+                                          "letterSpacing": 1.2
+                                        },
+                                        "QvVUo": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "id": "h0p1lG",
+                                      "type": "ref",
+                                      "ref": "N63bi",
+                                      "name": "FW26WARMUP",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "Kh5Yk": {
+                                          "content": "FW26WARMUP",
+                                          "fill": "$ink"
+                                        },
+                                        "N3VgN": {
+                                          "enabled": true,
+                                          "fill": "$fam-medios-1"
+                                        },
+                                        "ij5d5": {
+                                          "content": "29 oct – 17 nov",
+                                          "width": 110
+                                        },
+                                        "kVUzF": {
+                                          "content": "36,751 / 40,977",
+                                          "width": 140
+                                        },
+                                        "ohVvt": {
+                                          "content": "89.7%",
+                                          "width": 80
+                                        },
+                                        "CpHje": {
+                                          "content": "MAL · POR DEBAJO DE 90%",
+                                          "width": 180,
+                                          "fill": "#F2648A",
+                                          "fontSize": 10,
+                                          "letterSpacing": 1.2
+                                        },
+                                        "QvVUo": {
+                                          "enabled": false
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "p06std": {
+                          "content": "BIEN ENTRE 90% Y 110% · FUERA DE ESE RANGO, MAL"
+                        }
+                      }
+                    },
+                    {
+                      "id": "xHy5eq",
+                      "type": "ref",
+                      "ref": "PqkQX",
+                      "name": "14 · Brand Lift",
+                      "width": 368,
+                      "height": 368,
+                      "context": "metricId=brand_lift_ad_recall tipo=kpi forma=escalar",
+                      "descendants": {
+                        "gkLo2": {
+                          "fill": "$fam-medios-1"
+                        },
+                        "OoPTR": {
+                          "content": "Lift en recuerdo de anuncio"
+                        },
+                        "ifQki": {
+                          "content": "BASE · ESTUDIO DE BRAND LIFT · ÚLTIMO PUBLICADO"
+                        },
+                        "jIKJX/X3lMb": {
+                          "content": "GOLD"
+                        },
+                        "jIKJX/oWz0A": {
+                          "content": "Brand Lift"
+                        },
+                        "jIKJX/UiKX2": {
+                          "content": "HACE 4 H"
+                        },
+                        "h93e8j": {
+                          "children": [
+                            {
+                              "id": "4TVFjE",
+                              "type": "ref",
+                              "ref": "KsiLk",
+                              "name": "Cuerpo",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "descendants": {
+                                "CHOaa": {
+                                  "enabled": true,
+                                  "content": "PP · ESTUDIO MAY 2026"
+                                },
+                                "eF2fr": {
+                                  "content": "+17.9 pp"
+                                },
+                                "b7wWL": {
+                                  "enabled": false
+                                },
+                                "HE38T": {
+                                  "enabled": true
+                                },
+                                "X0Uw17/XyPpI": {
+                                  "content": "BENCHMARK LATAM"
+                                },
+                                "X0Uw17/h5RbCs": {
+                                  "content": "5.6 pp"
+                                },
+                                "gWyTm/XyPpI": {
+                                  "content": "BENCHMARK RETAIL"
+                                },
+                                "gWyTm/h5RbCs": {
+                                  "content": "9.3 pp"
+                                },
+                                "V74t2C": {
+                                  "enabled": false
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NwkOW": {
+                          "content": "MÁS ALTO = MEJOR"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "fwSOnM",
+          "name": "Barra inferior",
+          "width": "fill_container",
+          "height": 56,
+          "fill": "$dock",
+          "stroke": "$w2",
+          "strokeWidth": {
+            "top": 1
+          },
+          "strokeAlignment": "inner",
+          "gap": 10,
+          "padding": [
+            0,
+            24
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "KytyGY",
+              "name": "PREGUNTAR A SYNAPSE",
+              "height": 32,
+              "cornerRadius": "$r-lg",
+              "stroke": "$w3",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "gap": 8,
+              "padding": [
+                0,
+                12
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "iQCB3y",
+                  "name": "Icon",
+                  "width": 14,
+                  "height": 14,
+                  "icon": "sparkles",
+                  "library": "lucide",
+                  "fill": "$dim"
+                },
+                {
+                  "type": "text",
+                  "id": "8TDgdb",
+                  "fill": "$ink",
+                  "content": "PREGUNTAR A SYNAPSE",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IPefUZ",
+              "name": "Spacer",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "v5Upmm",
+              "name": "Contexto",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "XSUkqI",
+                  "name": "Dot",
+                  "fill": "$fam-medios-1",
+                  "width": 7,
+                  "height": 7
+                },
+                {
+                  "type": "text",
+                  "id": "q56Zl9",
+                  "fill": "$dim",
+                  "content": "CONTEXTO · UA MX · BRAND · OCT 2026 · 14 PANELES",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "id": "EIVGhl",
+      "x": 22400,
+      "y": 4090,
+      "name": "Nota · C1 · Brand · UA MX",
+      "width": 760,
+      "height": 104,
+      "content": "C1 · PESTAÑA DE UA MX\nConsola · C1 · Brand · UA MX\n\n¿Cuánto pesa Brand, y qué mueve? Lo decidido el 2026-12-17 (D7.3 y D7.4 de plan-fase-7.md): el dato de datos con la forma de Brand Momentum, sin Brand Score, objetivos ni lift por campaña, que no tienen dato. El embudo empieza en el carrito; las visitas van en su tarjeta. Cifras de octubre 2026 medidas en Snowflake. Reemplaza a Brand Momentum para UA MX. La meta de 64,4 % va en el share consolidado, y el pacing va ajustado por vigencia con su estado (bien entre 90 y 110 %); la tabla del front todavía no pinta el semáforo por fila.\n\n[14 paneles · 5 filas]"
     }
   ],
   "themes": {

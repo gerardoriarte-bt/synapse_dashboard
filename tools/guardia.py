@@ -66,6 +66,7 @@ PROTEGIDOS = (
     "CLAUDE.md",
     "plan-de-trabajo.md",
     "plan-fase-6.md",
+    "plan-fase-7.md",
     "nuevo-desarrollo.md",
     ".git",
     "worktrees",
