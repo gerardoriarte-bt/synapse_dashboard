@@ -190,7 +190,10 @@ humano.
 | `MENSAJE-2026-12-15-backend-dos-claves-de-ua-v4.5.md` | Registrar `aur_total` y `ltv_360d`, de la vista mensual (B6.2) | ✅ **Hecho en `4c8d39d`**, leído el 2026-12-16 (§5 de `docs/AUDITORIA-2026-12-16-respuesta-de-datos-v4.5.md`). Falta desplegarlo en QA |
 
 **Lo abierto con el backend es desplegar `4c8d39d`** (`aur_total` y
-`ltv_360d`), todavía sin pedir. El front de `main` (`8777e16`) ya está en QA.
+`ltv_360d`). Lo pide `docs/MENSAJE-2026-12-16-backend-desplegar-4c8d39d.md`,
+con los rótulos de `aov_paid`, `rpv_paid`, `ltv_360d` y `aur_total`, que hoy
+dicen «USD · TOTAL»; **enviado el 2026-12-16, lo mandó el humano. Lo que sigue es
+esperar, no volver a pedirlo.** El front de `main` (`8777e16`) ya está en QA.
 **En QA, medido el 2026-12-15:** octubre sigue materializado con el backend
 anterior (falta «Cargar meses», que es una escritura en QA y la autoriza el
 humano), `visits_share_paid_pct` da error porque datos quitó la columna, y
