@@ -120,7 +120,7 @@ mes, nunca promediando días.
 (7, 30 y 90 días), los medios por plataforma (impresiones, CPM, CTR, costo por
 visita), el pacing por campaña, y el Brand Lift contra sus dos benchmarks.
 Devuelven filas con su etiqueta, en la forma que ya dibuja el gráfico elegido.
-**Espera del backend.** Las mismas filas del catálogo, con `DIMENSIONS` y `MIN_GRAIN` declarados. **El pacing además espera su fórmula**: `PCT_SPENT` de `GLD_BRAND_BUDGET` es de toda la campaña y se repite en cada mes (§5 de `docs/AUDITORIA-2026-12-16-respuestas-de-datos-brand.md`).
+**Espera del backend.** Las mismas filas del catálogo, con `DIMENSIONS` y `MIN_GRAIN` declarados. **El pacing además espera su fórmula**: `PCT_SPENT` de `GLD_BRAND_BUDGET` es de toda la campaña y se repite en cada mes (§5 de `docs/AUDITORIA-2026-12-16-respuestas-de-datos-brand.md`). Datos lo confirmó el 2026-12-17 como pacing de la vida de la campaña, en escala 0–100; el semáforo espera una columna de pacing ajustado o va sin semáforo (§3 de `docs/AUDITORIA-2026-12-17-respuesta-final-de-brand.md`).
 **Medido contra `5a09ce6` el 2026-12-16** · en `queries.go` la única clave de Brand es `brand_spend_total`; en el catálogo de Snowflake, ese día, también.
 **Criterio de aceptación.**
 - En QA cada panel muestra todas sus filas con etiqueta.
@@ -131,7 +131,7 @@ Devuelven filas con su etiqueta, en la forma que ya dibuja el gráfico elegido.
 **Descripción.** Una consulta que devuelva las etapas del embudo Brand
 —visitas, agregados al carrito, inicios de pago y órdenes— en la forma `flujo`
 que `transformFlow` ya produce, en ese orden.
-**Espera del backend.** La fila del catálogo del embudo, con su fuente (`VW_PBI_BRAND_PERFORMANCE_CUSTOMER_TRACKING`). La fuente y las cuatro etapas quedaron medidas el 2026-12-16 (octubre: 1 734 392 → 101 419 → 16 493 → 6 410); falta qué cuentan, porque las visitas superan las sesiones del sitio (§4 de `docs/AUDITORIA-2026-12-16-respuestas-de-datos-brand.md`).
+**Espera del backend.** La fila del catálogo del embudo, con su fuente (`VW_PBI_BRAND_PERFORMANCE_CUSTOMER_TRACKING`). La fuente y las cuatro etapas quedaron medidas el 2026-12-16 (octubre: 1 734 392 → 101 419 → 16 493 → 6 410); **qué cuentan quedó resuelto el 2026-12-17**: la consulta filtra `SCOPE_STRATEGY = 'BRAND'`, y octubre da 614 802 → 6 823 → 1 187 → 416, las órdenes last-touch (§2 de `docs/AUDITORIA-2026-12-17-respuesta-final-de-brand.md`).
 **Medido contra `5a09ce6` el 2026-12-16** · en `queries.go` la única clave de Brand es `brand_spend_total`; en el catálogo de Snowflake, ese día, también.
 **Criterio de aceptación.**
 - La `v` de cada etapa la calcula el backend; el front no suma enlaces.
@@ -145,7 +145,7 @@ que `transformFlow` ya produce, en ese orden.
 # Front
 
 ### F7.1 ⚠️ Pedirle a datos las filas del catálogo de Brand
-**Enviado el 2026-12-16**: `docs/MENSAJE-2026-12-16-datos-metricas-brand.md`, lo mandó el humano. **Datos contestó el mismo día** (`RESPUESTA-2026-12-16-datos-pestana-brand.md`) con las 21 filas descritas y **sin cargar**: el catálogo sigue en 65 filas. Medido en `docs/AUDITORIA-2026-12-16-respuestas-de-datos-brand.md`: tres campos no cargarían como están (`SHAPE` del embudo, `SEMANTIC_DIRECTION`, BASE y ventana), y faltan qué cuenta el embudo y la fórmula del pacing. Lo pide `docs/MENSAJE-2026-12-16-datos-antes-de-cargar-brand.md`, **enviado el 2026-12-16, lo mandó el humano. Lo que sigue es esperar, no volver a pedirlo.** Tomado de la respuesta: influenciadas = asistidas a 90 días (`brand_assisted_orders_90d`), umbrales de `brand_influence_rate` (`bien` 25, `mal` 15), la last-touch sin semáforo, y el próximo Brand Lift en enero de 2027.
+**Enviado el 2026-12-16**: `docs/MENSAJE-2026-12-16-datos-metricas-brand.md`, lo mandó el humano. **Datos contestó el mismo día** (`RESPUESTA-2026-12-16-datos-pestana-brand.md`) con las 21 filas descritas y **sin cargar**: el catálogo sigue en 65 filas. Medido en `docs/AUDITORIA-2026-12-16-respuestas-de-datos-brand.md`: tres campos no cargarían como están (`SHAPE` del embudo, `SEMANTIC_DIRECTION`, BASE y ventana), y faltan qué cuenta el embudo y la fórmula del pacing. Lo pide `docs/MENSAJE-2026-12-16-datos-antes-de-cargar-brand.md`, **enviado el 2026-12-16, lo mandó el humano. Lo que sigue es esperar, no volver a pedirlo.** **Datos contestó el 2026-12-17** (`RESPUESTA-2026-12-16-datos-antes-de-cargar-brand.md`): corrige los tres campos, define el embudo (`SCOPE_STRATEGY = 'BRAND'`, cuadra con la last-touch) y el pacing (vida de la campaña, 0–100), y saca del catálogo las metas de 30 M y 2030. Medido en `docs/AUDITORIA-2026-12-17-respuesta-final-de-brand.md`: **el catálogo sigue sin cargar**. Quedan el nombre del embudo, el semáforo del pacing y la meta de 64,4 %: `docs/MENSAJE-2026-12-17-datos-cargar-brand.md`, **lo manda el humano**. Tomado de la respuesta: influenciadas = asistidas a 90 días (`brand_assisted_orders_90d`), umbrales de `brand_influence_rate` (`bien` 25, `mal` 15), la last-touch sin semáforo, y el próximo Brand Lift en enero de 2027.
 **Descripción.** Un mensaje que diga, clave por clave, qué hace falta en
 `SYNAPSE_METRIC_CATALOG` para la pestaña, con las dos mediciones del share
 (D7.1), la clave que sobra, los umbrales, la meta de 64,4 % y la fecha del
