@@ -1,5 +1,7 @@
 # La pestaña Brand de UA MX: el dibujo contra el dato · 2026-12-17
 
+**Decidida el 2026-12-17 (humano)**: las cinco filas de §2 son el alcance (D7.3), y el embudo empieza en el carrito (D7.4, §3). Las cuatro aclaraciones de §4 se le piden a datos en `MENSAJE-2026-12-17-datos-cuatro-claves-de-brand.md`.
+
 **Para decidir P7.1** (el alcance de la pestaña). Compara las dos propuestas
 que hay y arma una tercera con lo que existe de las dos.
 
@@ -34,9 +36,9 @@ afuera, escrito acá. Cinco filas, de lo más agregado a lo más detallado:
 | Fila | Paneles | Claves |
 |---|---|---|
 | 1 · El peso de Brand | Cuatro KPI: share sobre plataformas, share consolidado, tasa de influencia (con semáforo 25 / 15), ingresos asistidos a 30 días | `brand_share_spend_platforms`, `brand_share_spend_total`, `brand_influence_rate`, `brand_assisted_revenue_30d` |
-| 2 · El embudo | El embudo Brand, ancho completo | `brand_funnel_journey` |
+| 2 · El embudo | El embudo Brand desde el carrito (8 columnas) y, al lado, las visitas Brand y la conversión last-touch | `brand_funnel_journey`, `visits_brand`, `cvr_brand` |
 | 3 · Asistida y medios | Barras de órdenes asistidas por ventana; tabla de medios por plataforma (impresiones, CPM, CTR, costo por visita) | `brand_assisted_orders_7d` / `_30d` / `_90d`; las cuatro de `FCT_BRAND_DETALLE` |
-| 4 · Venta de marca | Cuatro KPI last-touch: venta, órdenes, MER, CVR. Es el panel 14 del dibujo, sin objetivo | `revenue_brand`, `orders_brand`, `mer_brand`, `cvr_brand` |
+| 4 · Venta de marca | Tres KPI last-touch: venta, órdenes y MER. Es el panel 14 del dibujo, sin objetivo | `revenue_brand`, `orders_brand`, `mer_brand` |
 | 5 · Presupuesto y estudio | Tabla de pacing por campaña, sin semáforo hasta que datos conteste; KPI de Brand Lift con la fecha del estudio | `brand_pacing_pct`; `brand_lift_ad_recall` |
 
 **Lo que queda afuera, con su razón:**
@@ -51,10 +53,9 @@ afuera, escrito acá. Cinco filas, de lo más agregado a lo más detallado:
   campaña del año anterior» no es un cruce que exista hoy. Si producto la
   quiere, datos tiene que decir cómo se emparejan.
 
-**`visits_brand`, `brand_assisted_orders_90d` como tarjeta, los otros dos
-lifts y la dispersión (P7.2)** quedan fuera de esta primera versión para no
-repetir cifras: la visita Brand es la primera etapa del embudo, y las 90
-días están en las barras.
+**`brand_assisted_orders_90d` como tarjeta, los otros dos lifts y la
+dispersión (P7.2)** quedan fuera de esta primera versión para no repetir
+cifras: las 90 días están en las barras.
 
 ## §3 · Lo que se vio al abrirla: el embudo se cae 99 % en el primer paso
 
