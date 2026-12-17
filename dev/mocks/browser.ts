@@ -34,7 +34,7 @@ import type { components } from '../../src/api/admin-generated'
 /** `LayoutDashboard` del cable, tal cual: el estado guarda lo que el servicio manda. */
 type WireDashboard = components['schemas']['LayoutDashboard']
 import { DASH_A, DASH_B, LAYOUT_PUB, TENANT_EN_ALTA, bloques, catalogo, contexto, detalle, layouts, publicaciones, roles, tenants, usuario, PANELES_MUESTRARIO, PANEL_EJE_DOBLE, PANEL_EMBUDO } from './datos'
-import { PANELES_BRAND, gobiernoBrand, valorBrand } from './brand'
+import { PANELES_BRAND, gobiernoBrand, presentacionBrand, valorBrand } from './brand'
 
 const API = '*/api/v1'
 const ok = <T,>(data: T) => HttpResponse.json({ success: true, data })
@@ -390,6 +390,7 @@ function payloadDelMock(id: string, i: number): Record<string, unknown> {
       status: 'AVAILABLE',
       governance: { ...gobiernoBrand(id), layer: 'GOLD', freshness: new Date().toISOString(), catalog_version: 4 },
       value: valorBrand(id),
+      ...(presentacionBrand(id) === undefined ? {} : { presentation: presentacionBrand(id) }),
     }
   }
   if (id === PANEL_EMBUDO) {
