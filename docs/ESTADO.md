@@ -5,10 +5,10 @@
 > es este archivo y se arregla regenerándolo, no editándolo.
 
 
-**231 de 300 tareas cerradas.** 27 parciales · 38 pendientes · 4 diferidas.
+**231 de 301 tareas cerradas.** 27 parciales · 39 pendientes · 4 diferidas.
 
 
-## Front · 170 de 192
+## Front · 170 de 193
 
 | Fase | Avance | Hechas | Parciales | Pendientes |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@
 | 4 · Admin y Builder | `██████████████████████` | 24/24 | 0 | 0 |
 | 5 · Pruebas y pulido | `█████████████████████·` | 61/65 | 0 | 3 |
 | 6 · Métricas y reporte | `████████··············` | 5/13 | 7 | 1 |
-| 7 · Brand | `████··················` | 1/5 | 1 | 3 |
+| 7 · Brand | `████··················` | 1/6 | 1 | 4 |
 
 ## Backend · 61 de 108
 
@@ -69,7 +69,7 @@
 
 ---
 
-## Bloqueadas · 19
+## Bloqueadas · 20
 
 Lo que el front espera del backend está detallado en
 [`PARA-BACKEND.md`](PARA-BACKEND.md), que también se genera desde el plan.
@@ -90,6 +90,7 @@ Lo que el front espera del backend está detallado en
 - **F7.2** · Pedirle al backend las consultas de Brand
 - **F7.4** · Armar y publicar la pestaña Brand de UA MX
 - **F7.5** · Verificar en QA la pestaña Brand
+- **F7.6** · El semáforo por fila en la tabla de pacing
 
 **Backend**
 
