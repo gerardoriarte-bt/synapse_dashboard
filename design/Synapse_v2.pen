@@ -152826,10 +152826,27 @@
                                   "content": "70.2%"
                                 },
                                 "b7wWL": {
-                                  "enabled": false
+                                  "enabled": true
                                 },
                                 "HE38T": {
                                   "enabled": false
+                                },
+                                "b7wWL/k0qtV": {
+                                  "content": "% DE LA META"
+                                },
+                                "b7wWL/dwH2k": {
+                                  "content": "109%"
+                                },
+                                "b7wWL/yTKM8": {
+                                  "width": 224,
+                                  "fill": "$fam-medios-1"
+                                },
+                                "b7wWL/CXPZW": {
+                                  "enabled": true,
+                                  "x": 205
+                                },
+                                "b7wWL/aPgKE": {
+                                  "content": "META ANUAL 64.4%"
                                 }
                               }
                             }
@@ -154043,7 +154060,7 @@
                           "content": "Pacing de campañas Brand"
                         },
                         "MMtXs": {
-                          "content": "BASE · GASTO / PRESUPUESTO NETO · VIGENCIA"
+                          "content": "BASE · GASTO / PRESUPUESTO PRORRATEADO POR VIGENCIA"
                         },
                         "PNEUG/X3lMb": {
                           "content": "GOLD"
@@ -154069,19 +154086,19 @@
                                 },
                                 "ktGAi": {
                                   "content": "VIGENCIA",
-                                  "width": 130
-                                },
-                                "IqmxB": {
-                                  "content": "GASTO (USD)",
                                   "width": 110
                                 },
-                                "kkYTM": {
-                                  "content": "PRESUPUESTO (USD)",
+                                "IqmxB": {
+                                  "content": "GASTO / PRESUPUESTO",
                                   "width": 140
                                 },
-                                "vudRc": {
-                                  "content": "PACING",
+                                "kkYTM": {
+                                  "content": "AJUSTADO",
                                   "width": 80
+                                },
+                                "vudRc": {
+                                  "content": "ESTADO",
+                                  "width": 180
                                 },
                                 "mlC8g": {
                                   "enabled": false
@@ -154105,19 +154122,22 @@
                                         },
                                         "ij5d5": {
                                           "content": "25 sep – 31 oct",
-                                          "width": 130
-                                        },
-                                        "kVUzF": {
-                                          "content": "118,898",
                                           "width": 110
                                         },
-                                        "ohVvt": {
-                                          "content": "143,373",
+                                        "kVUzF": {
+                                          "content": "118,898 / 143,373",
                                           "width": 140
                                         },
-                                        "CpHje": {
+                                        "ohVvt": {
                                           "content": "82.9%",
                                           "width": 80
+                                        },
+                                        "CpHje": {
+                                          "content": "MAL · POR DEBAJO DE 90%",
+                                          "width": 180,
+                                          "fill": "#F2648A",
+                                          "fontSize": 10,
+                                          "letterSpacing": 1.2
                                         },
                                         "QvVUo": {
                                           "enabled": false
@@ -154141,19 +154161,22 @@
                                         },
                                         "ij5d5": {
                                           "content": "17 sep – 29 oct",
-                                          "width": 130
-                                        },
-                                        "kVUzF": {
-                                          "content": "41,853",
                                           "width": 110
                                         },
-                                        "ohVvt": {
-                                          "content": "51,005",
+                                        "kVUzF": {
+                                          "content": "41,853 / 51,005",
                                           "width": 140
                                         },
-                                        "CpHje": {
+                                        "ohVvt": {
                                           "content": "82.1%",
                                           "width": 80
+                                        },
+                                        "CpHje": {
+                                          "content": "MAL · POR DEBAJO DE 90%",
+                                          "width": 180,
+                                          "fill": "#F2648A",
+                                          "fontSize": 10,
+                                          "letterSpacing": 1.2
                                         },
                                         "QvVUo": {
                                           "enabled": false
@@ -154177,19 +154200,22 @@
                                         },
                                         "ij5d5": {
                                           "content": "29 oct – 17 nov",
-                                          "width": 130
-                                        },
-                                        "kVUzF": {
-                                          "content": "36,751",
                                           "width": 110
                                         },
-                                        "ohVvt": {
-                                          "content": "40,977",
+                                        "kVUzF": {
+                                          "content": "36,751 / 40,977",
                                           "width": 140
                                         },
-                                        "CpHje": {
+                                        "ohVvt": {
                                           "content": "89.7%",
                                           "width": 80
+                                        },
+                                        "CpHje": {
+                                          "content": "MAL · POR DEBAJO DE 90%",
+                                          "width": 180,
+                                          "fill": "#F2648A",
+                                          "fontSize": 10,
+                                          "letterSpacing": 1.2
                                         },
                                         "QvVUo": {
                                           "enabled": false
@@ -154203,7 +154229,7 @@
                           ]
                         },
                         "p06std": {
-                          "content": "NEUTRAL / INFORMATIVO · SIN SEMÁFORO HASTA QUE DATOS LO DEFINA"
+                          "content": "BIEN ENTRE 90% Y 110% · FUERA DE ESE RANGO, MAL"
                         }
                       }
                     },
@@ -154390,7 +154416,7 @@
       "name": "Nota · C1 · Brand · UA MX",
       "width": 760,
       "height": 104,
-      "content": "C1 · PESTAÑA DE UA MX\nConsola · C1 · Brand · UA MX\n\n¿Cuánto pesa Brand, y qué mueve? Lo decidido el 2026-12-17 (D7.3 y D7.4 de plan-fase-7.md): el dato de datos con la forma de Brand Momentum, sin Brand Score, objetivos ni lift por campaña, que no tienen dato. El embudo empieza en el carrito; las visitas van en su tarjeta. Cifras de octubre 2026 medidas en Snowflake. Reemplaza a Brand Momentum para UA MX.\n\n[14 paneles · 5 filas]"
+      "content": "C1 · PESTAÑA DE UA MX\nConsola · C1 · Brand · UA MX\n\n¿Cuánto pesa Brand, y qué mueve? Lo decidido el 2026-12-17 (D7.3 y D7.4 de plan-fase-7.md): el dato de datos con la forma de Brand Momentum, sin Brand Score, objetivos ni lift por campaña, que no tienen dato. El embudo empieza en el carrito; las visitas van en su tarjeta. Cifras de octubre 2026 medidas en Snowflake. Reemplaza a Brand Momentum para UA MX. La meta de 64,4 % va en el share consolidado, y el pacing va ajustado por vigencia con su estado (bien entre 90 y 110 %); la tabla del front todavía no pinta el semáforo por fila.\n\n[14 paneles · 5 filas]"
     }
   ],
   "themes": {
