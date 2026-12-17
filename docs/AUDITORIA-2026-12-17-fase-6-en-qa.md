@@ -55,3 +55,54 @@ volver a validar es una escritura.
 **Con la sesión del humano** se hace todo en un rato: validar el reporte de
 prueba (dice si la fuente sigue mal), «Enviarme una prueba» (F6.9 y F6.11), y
 agregarle una pregunta sin dato para ver la alerta (F6.12).
+
+## §4 · Con la sesión del humano · 2026-12-17, tarde
+
+**Autorizado por el humano** («si avanza»), con su sesión
+(`gerardo.riarte@buentipo.com`, rol `Admin` de UA MX).
+
+**Se le agregó una quinta pregunta sin dato al reporte de prueba**: «¿Cuál fue
+el NPS de las tiendas físicas el mes pasado?». Al guardar volvió a borrador,
+como dice la pantalla.
+
+**Validar dio 504 la primera vez** («El servicio respondió 504 sin cuerpo») y
+no quedó ninguna corrida. El segundo intento terminó y quedó registrado:
+`validation/ok` a las 21:20 UTC, cinco respuestas, y el reporte `validated`.
+Con cinco preguntas la validación pasa el minuto, y el proxy corta antes.
+
+**La pregunta sin dato pasa la validación como si tuviera respuesta.** El
+agente contesta «No hay datos disponibles sobre NPS de tiendas físicas…», sin
+`sources` y sin `error`, y la corrida queda `ok`. P6.12 dice que una pregunta
+sin dato no sale en el correo; si el backend la reconoce por `error` o por un
+estado, ésta no lo tiene. Se confirma con el correo.
+
+**La fuente sigue citando otro mes con `9f8ad91`.** Las cuatro preguntas con
+dato contestan con noviembre de 2026 (y la de los últimos siete días, con el
+10 al 16 de diciembre), y todas sus fuentes dicen `2026-01`. Es el defecto de
+`reportPeriodFromSQL` del 25 de noviembre; no está corregido.
+
+**«Enviarme una prueba» dio 504 la primera vez**, y el correo no llegó
+(confirmado por el humano). El error apareció en pantalla después de un
+rato, no al volver el botón. **El segundo intento contestó 200 en 59 s** y
+quedó `test/ok` a las 21:25 UTC, enviado a `gerardo.riarte@buentipo.com`, con
+las cinco respuestas y **sin `skipped`**: la pregunta del NPS va en lo
+mandado, sin fuentes.
+
+**El corte es de 60 s y no es nuestro nginx**, que espera 90 s
+(`deploy/nginx.conf.template`). Validar y probar regeneran las cinco
+respuestas con el agente, y con cinco preguntas rondan el minuto: pasan o no
+según cuánto tarde el agente. Es una capa del backend o de la
+infraestructura de QA; lo pide el mensaje al backend.
+
+**Al recargar «Validar» la pantalla dice «Todavía no se generó»** en las cinco
+preguntas, aunque la validación de las 21:20 existe. Es nuestro: la pantalla
+sólo muestra lo que generó en esa visita.
+
+**Confirmado por el humano: la pregunta del NPS sale en el correo.** La
+causa está en `9f8ad91`: `skipReasonForAnswer` (`dd_report_mailer.go`)
+marca `no_data` sólo si `Answer` viene vacío, y el agente escribe «No hay
+datos…». Lo pide `MENSAJE-2026-12-17-backend-reportes-en-qa.md`, con el
+período de las fuentes y el corte de 60 s.
+
+**El reporte de prueba quedó con la pregunta del NPS y validado, sin
+activar.** Se deja así para volver a probar cuando el backend lo corrija.
