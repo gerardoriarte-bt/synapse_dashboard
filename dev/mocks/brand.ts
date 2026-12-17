@@ -47,7 +47,7 @@ const FILAS: Fila[] = [
   { n: 63, key: 'brand_assisted_revenue_30d', name: 'Ingresos Asistidos por Brand (Ventana 30 Días)', shape: 'scalar', unit: 'USD', direction: ALTO, source: 'VW_PBI_BRAND_ATTRIBUTION_JOURNEY',
     base: 'Suma de facturación USD en órdenes con touchpoint Brand previo en ventana de 30 días (IS_BRAND_ASSISTED_30D = 1)' },
   { n: 64, key: 'brand_funnel_journey', name: 'Embudo de Conversión de Entrada Brand', shape: 'flow', unit: null, direction: ALTO, source: 'VW_PBI_BRAND_PERFORMANCE_CUSTOMER_TRACKING',
-    base: "Etapas del embudo de tráfico proveniente de campañas de Brand (SCOPE_STRATEGY = 'BRAND'): Visitas → ATC → Check → Buy" },
+    base: "Etapas del embudo de tráfico proveniente de campañas de Brand (SCOPE_STRATEGY = 'BRAND'), desde que se agrega al carrito: ATC → Check → Buy. Las visitas van en su propia tarjeta" },
   { n: 65, key: 'brand_assisted_orders_windows', name: 'Órdenes Asistidas por Brand, por Ventana', shape: 'categorical', unit: 'órdenes', direction: ALTO, source: 'VW_PBI_BRAND_ATTRIBUTION_JOURNEY',
     base: 'Conteo de órdenes con interacción previa de Brand en los últimos 7, 30 y 90 días naturales. Las ventanas son anidadas: no se suman' },
   { n: 66, key: 'brand_media_by_platform', name: 'Medios Brand por Plataforma', shape: 'tabular', unit: null, direction: NEUTRO, source: 'FCT_BRAND_DETALLE',
@@ -60,6 +60,8 @@ const FILAS: Fila[] = [
     base: 'Facturación directa Brand dividida por Inversión en Brand (informativo, no se evalúa con umbrales de performance)' },
   { n: 70, key: 'cvr_brand', name: 'Conversión Last-Touch Brand', shape: 'scalar', unit: '%', direction: NEUTRO, source: 'GLD_ECOMM_METRICS_DAILY',
     base: 'Tasa de conversión de último clic directo en canales Brand (Órdenes Brand / Visitas Brand × 100)' },
+  { n: 73, key: 'visits_brand', name: 'Visitas Directas Last-Touch Brand', shape: 'scalar', unit: 'visitas', direction: NEUTRO, source: 'GLD_ECOMM_METRICS_DAILY',
+    base: 'Sesiones registradas con punto de entrada directo en canales Brand' },
   { n: 71, key: 'brand_pacing_by_campaign', name: 'Pacing de Ejecución Presupuestal Brand', shape: 'tabular', unit: null, direction: NEUTRO, source: 'GLD_BRAND_BUDGET',
     base: 'Gasto ejecutado acumulado de la campaña dividido por su presupuesto neto total asignado × 100, por campaña activa en el mes' },
   { n: 72, key: 'brand_lift_ad_recall', name: 'Lift en Recuerdo de Anuncio (Ad Recall Lift)', shape: 'scalar', unit: 'pp', direction: ALTO, source: 'FB_BRAND_LIFT',
@@ -102,16 +104,21 @@ export const pestanaBrand = (layout: string) => ({
     // Los umbrales que datos definió el 2026-12-16: saludable ≥ 25, bajo < 15.
     panel(62, 62, 7, 3, 'kpi', '', { thresholds: { bien: 25, mal: 15 } }),
     panel(63, 63, 10, 3, 'kpi'),
-    // 2 · El embudo
-    panel(64, 64, 1, 12, 'graph', 'funnel', {}, 7),
+    // 2 · El embudo, desde el carrito, y al lado las visitas y la conversión.
+    // Decisión humana del 2026-12-17: con las visitas adentro, el embudo se
+    // caía 99 % en el primer paso y se dibujaba como un triángulo y tres
+    // líneas. Las visitas pasan a su tarjeta, y el CVR, que es la caída entera,
+    // va debajo.
+    panel(64, 64, 1, 8, 'graph', 'funnel', {}, 7),
+    panel(73, 73, 9, 4, 'kpi'),
+    panel(70, 70, 9, 4, 'kpi', '', {}, 3),
     // 3 · Asistida y medios
     panel(65, 65, 1, 4, 'bars'),
     panel(66, 66, 5, 8, 'table'),
     // 4 · Venta de marca, last-touch y sin semáforo
-    panel(67, 67, 1, 3, 'kpi'),
-    panel(68, 68, 4, 3, 'kpi'),
-    panel(69, 69, 7, 3, 'kpi'),
-    panel(70, 70, 10, 3, 'kpi'),
+    panel(67, 67, 1, 4, 'kpi'),
+    panel(68, 68, 5, 4, 'kpi'),
+    panel(69, 69, 9, 4, 'kpi'),
     // 5 · Presupuesto y estudio. El pacing va sin semáforo hasta que datos
     // conteste cómo no penalizar una campaña recién empezada.
     panel(71, 71, 1, 8, 'table'),
@@ -137,7 +144,6 @@ const C = {
   influencia: 27.15,
   asistidos30d: 177_954.3,
   embudo: [
-    ['visitas', 'Visitas', 614_802],
     ['carrito', 'Agregado al carrito', 6_823],
     ['checkout', 'Checkout iniciado', 1_187],
     ['orden', 'Orden', 416],
@@ -155,6 +161,7 @@ const C = {
     { fuente: 'Daily Motion', impresiones: 8310970, cpm: 4.08, ctr: 0.46, cpv: null },
     { fuente: 'TapTap', impresiones: 5598400, cpm: 8.0, ctr: 0.39, cpv: null },
   ] as { fuente: string; impresiones: number; cpm: number; ctr: number; cpv: number | null }[],
+  visitas: 614_225,
   venta: 31_989,
   ordenes: 416,
   mer: 0.2,
@@ -169,6 +176,17 @@ const C = {
 }
 
 /** El `value` de cada panel, en la forma del cable. */
+/** La meta de 64,4 % del share consolidado, que datos fijó el 2026-12-17
+ *  (`BRAND_TARGET_SHARE_ANNUAL_PCT`): 70,2 / 64,4 = 109 %. Viaja como la
+ *  `presentation` del cable, igual que la meta de «Ingresos». */
+export function presentacionBrand(panelId: string): Record<string, unknown> | undefined {
+  if (panelId !== P(61)) return undefined
+  return {
+    label: 'TOTAL',
+    meter: { label: '% DE LA META', percentage: 109, note: 'META ANUAL 64.4%' },
+  }
+}
+
 export function valorBrand(panelId: string): Record<string, unknown> | null {
   switch (panelId) {
     case P(60): return { shape: 'scalar', v: C.sharePlataformas }
@@ -203,6 +221,9 @@ export function valorBrand(panelId: string): Record<string, unknown> | null {
     case P(68): return { shape: 'scalar', v: C.ordenes }
     case P(69): return { shape: 'scalar', v: C.mer }
     case P(70): return { shape: 'scalar', v: C.cvr }
+    // `VISITS_BRAND` de la diaria. La primera etapa del embudo, que salió,
+    // daba 614 802: la diferencia de 577 está avisada a datos.
+    case P(73): return { shape: 'scalar', v: C.visitas }
     case P(71): return {
       shape: 'tabular',
       columns: [
@@ -210,7 +231,10 @@ export function valorBrand(panelId: string): Record<string, unknown> | null {
         { key: 'vigencia', title: 'Vigencia', numeric: false },
         { key: 'gasto', title: 'Gasto acumulado (USD)', numeric: true },
         { key: 'presupuesto', title: 'Presupuesto neto (USD)', numeric: true },
-        { key: 'pacing', title: 'Pacing (%)', numeric: true },
+        // Ajustado por vigencia, como lo define datos el 2026-12-17: las tres
+        // campañas ya terminaron, así que el ajustado es el nominal. El
+        // semáforo (bien entre 90 y 110) todavía no lo pinta la tabla.
+        { key: 'pacing', title: 'Pacing ajustado (%)', numeric: true },
       ],
       rows: C.pacing.map((r) => ({ ...r, pacing: Math.round((r.gasto / r.presupuesto) * 10_000) / 100 })),
     }
