@@ -43,6 +43,7 @@ espera. **`npm run plan` lee los tres archivos.**
 | **D7.2** | ¿Se construye el embudo? | **Sí**: «un embudo es visualmente más atractivo y claro». Humano, 2026-12-16 | F7.3. Lo demás de la pestaña se dibuja con gráficos que ya existen |
 | **D7.3** | ¿Qué lleva la pestaña? (era P7.1) | **Las cinco filas de `docs/PROPUESTA-2026-12-17-pestana-brand.md` §2**: el dato de datos con la forma del dibujo Brand Momentum, sin el Brand Score, los objetivos ni el lift por campaña, que no tienen dato. Humano, 2026-12-17 | F7.4 compone eso; se mira en `dev:mock`, pestaña «Brand» |
 | **D7.4** | El embudo con las visitas se cae 99 % en el primer paso, ¿qué se dibuja? | **Empieza en el carrito** (carrito → inicio de pago → orden), y las visitas Brand van en su tarjeta al lado, con la conversión debajo. Humano, 2026-12-17 | B7.3 devuelve tres etapas; `visits_brand` y `cvr_brand` acompañan |
+| **D7.5** | ¿Contra qué dibujo se compone? | **`Consola · C1 · Brand · UA MX`** en el `.pen`, dibujado el 2026-12-17 con las cinco filas y las cifras de octubre medidas. Brand Momentum queda como el patrón genérico. Pedido por el humano, 2026-12-17 | F7.4 lo mira antes de componer |
 
 **Las dos mediciones del share de Brand**, medidas el 2026-12-16. Las dos
 tienen el mismo Brand arriba (157 469 en octubre); cambia cómo cuentan
@@ -195,6 +196,8 @@ humano.
 - Cada panel se ancla a su clave, con la BASE del catálogo.
 - Las dos mediciones del share se ven juntas y se distinguen por la BASE.
 - Last-touch sin semáforo; el Brand Lift con la fecha del estudio visible.
+- Compuesta contra `Consola · C1 · Brand · UA MX` del `.pen` (D7.5). Lo
+  que quede distinto se escribe.
 
 ### F7.5 ⬜ Verificar en QA la pestaña Brand · 🔒 depende de F7.4
 **Descripción.** Panel por panel, contra Snowflake del mismo día, como F6.3.

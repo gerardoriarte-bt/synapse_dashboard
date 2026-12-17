@@ -104,6 +104,7 @@ que su resultado esté escrito.
 | `Consola · C1 · Brand Momentum` | La misma `Console`: la pestaña la manda el layout, no el código |
 | `Consola · C1 · Product Sales` | ídem |
 | `Consola · C1 · Inventory & Shopping` | ídem |
+| `Consola · C1 · Brand · UA MX` | **No construida** · dibujada el 2026-12-17 · la misma `Console`: es la pestaña Brand de UA MX que compone F7.4 en el editor (D7.3 y D7.4 de `plan-fase-7.md`). Espera las filas del catálogo y las consultas del backend |
 | `Consola · C1 · Media Mix` | ídem · el módulo MMM propio es F3.11, diferida por D3 |
 | `Consola · C1 · Forecast` | **No construida** · dibujada el 2026-09-28 · es una pestaña más del layout, así que la pinta la misma `Console`. **Espera dos filas de catálogo** —`series_with_band` y `scalar_with_interval`—, pedidas en `docs/snowflake/PEDIDO-2026-09-28-metricas-mmm-y-forecast.md`. Su panel F5 está dibujado `BLOQUEADO` a propósito: hoy no hay pronóstico publicado |
 | `C1 · 768 · seis columnas` | `src/render/useColumns.ts` · el colapso se resuelve en JS · F1.30 |
