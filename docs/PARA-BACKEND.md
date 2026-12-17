@@ -17,7 +17,7 @@ en cada corrida de la puerta con `npm run plan:ancestro`.
 ## Lo que ya está de nuestro lado
 
 No hace falta que esperen nada de estas para probar: están en la rama
-`docs/respuesta-final-brand` del repositorio del front, con prueba y con la puerta en
+`docs/fase-6-en-qa` del repositorio del front, con prueba y con la puerta en
 verde.
 
 - **F1.32** · Transcribir el cable de consola a un contrato versionado
@@ -228,7 +228,7 @@ hasta reverificar el cable entero.
 
 ---
 
-## Y esto frena al front · 13 tarea(s)
+## Y esto frena al front · 14 tarea(s)
 
 **No todo lo de acá es suyo**, y por eso no está arriba: son los
 bloqueos que las tareas del front declaran en su título, tal cual
@@ -253,6 +253,7 @@ Lo de arriba son pedidos; esto es información.
 | **F7.2** · Pedirle al backend las consultas de Brand | depende de F7.1 |
 | **F7.4** · Armar y publicar la pestaña Brand de UA MX | depende de B7.1, B7.2 y B7.3 |
 | **F7.5** · Verificar en QA la pestaña Brand | depende de F7.4 |
+| **F7.6** · El semáforo por fila en la tabla de pacing | depende de B7.2 |
 
 
 ---
