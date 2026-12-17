@@ -627,6 +627,11 @@ F6.12). Los dos los mandó el humano el 2026-12-17.
 disponibles. **La Fase 7 vive en `plan-fase-7.md`**: la pestaña Brand está
 dibujada en el `.pen` y armada en `dev:mock`; falta el dato.
 
+**`main` está en `bb731c5`**, con toda la cadena del día. **El despliegue
+del front no se pide todavía** (decisión humana del 2026-12-17): sólo trae el
+embudo, que ningún panel usa. Se pide con cambios de peso; el mensaje está
+escrito y sin enviar en el PR #202.
+
 **Antes de escribir en QA, se mira de quién es la sesión del navegador**
 (`/config/me`). El 2026-12-17 la carga de meses quedó a nombre de José porque
 su sesión era la que estaba abierta.
