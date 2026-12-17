@@ -176,6 +176,17 @@ const C = {
 }
 
 /** El `value` de cada panel, en la forma del cable. */
+/** La meta de 64,4 % del share consolidado, que datos fijó el 2026-12-17
+ *  (`BRAND_TARGET_SHARE_ANNUAL_PCT`): 70,2 / 64,4 = 109 %. Viaja como la
+ *  `presentation` del cable, igual que la meta de «Ingresos». */
+export function presentacionBrand(panelId: string): Record<string, unknown> | undefined {
+  if (panelId !== P(61)) return undefined
+  return {
+    label: 'TOTAL',
+    meter: { label: '% DE LA META', percentage: 109, note: 'META ANUAL 64.4%' },
+  }
+}
+
 export function valorBrand(panelId: string): Record<string, unknown> | null {
   switch (panelId) {
     case P(60): return { shape: 'scalar', v: C.sharePlataformas }
@@ -220,7 +231,10 @@ export function valorBrand(panelId: string): Record<string, unknown> | null {
         { key: 'vigencia', title: 'Vigencia', numeric: false },
         { key: 'gasto', title: 'Gasto acumulado (USD)', numeric: true },
         { key: 'presupuesto', title: 'Presupuesto neto (USD)', numeric: true },
-        { key: 'pacing', title: 'Pacing (%)', numeric: true },
+        // Ajustado por vigencia, como lo define datos el 2026-12-17: las tres
+        // campañas ya terminaron, así que el ajustado es el nominal. El
+        // semáforo (bien entre 90 y 110) todavía no lo pinta la tabla.
+        { key: 'pacing', title: 'Pacing ajustado (%)', numeric: true },
       ],
       rows: C.pacing.map((r) => ({ ...r, pacing: Math.round((r.gasto / r.presupuesto) * 10_000) / 100 })),
     }
