@@ -1,6 +1,6 @@
 # La pestaña Brand de UA MX: el dibujo contra el dato · 2026-12-17
 
-**Decidida el 2026-12-17 (humano)**: las cinco filas de §2 son el alcance (D7.3), y el embudo empieza en el carrito (D7.4, §3). Las cuatro aclaraciones de §4 se le piden a datos en `MENSAJE-2026-12-17-datos-cuatro-claves-de-brand.md`.
+**Decidida el 2026-12-17 (humano)**: las cinco filas de §2 son el alcance (D7.3), y el embudo empieza en el carrito (D7.4, §3). Las cuatro aclaraciones de §4 se le piden a datos en `MENSAJE-2026-12-17-datos-cuatro-claves-de-brand.md`, enviado el 2026-12-17.
 
 **Para decidir P7.1** (el alcance de la pestaña). Compara las dos propuestas
 que hay y arma una tercera con lo que existe de las dos.
