@@ -166,7 +166,7 @@ próximo Brand Lift.
 ### F7.2 ⬜ Pedirle al backend las consultas de Brand · 🔒 depende de F7.1
 **Descripción.** El mensaje que pide B7.1, B7.2 y B7.3, con la clave, la forma
 y la consulta de cada una, como F6.1 y F6.2.
-**Las consultas ya están medidas** en `docs/AUDITORIA-2026-12-17-consultas-de-brand.md`: 21 de 21 se calculan, y cuatro piden una aclaración de datos antes de pedirlas (§4 de `docs/PROPUESTA-2026-12-17-pestana-brand.md`). Se le preguntaron en `docs/MENSAJE-2026-12-17-datos-cuatro-claves-de-brand.md`, **enviado el 2026-12-17, lo mandó el humano. Lo que sigue es esperar, no volver a pedirlo.**
+**Las consultas ya están medidas** en `docs/AUDITORIA-2026-12-17-consultas-de-brand.md`: 21 de 21 se calculan, y cuatro piden una aclaración de datos antes de pedirlas (§4 de `docs/PROPUESTA-2026-12-17-pestana-brand.md`). Se le preguntaron en `docs/MENSAJE-2026-12-17-datos-cuatro-claves-de-brand.md`, **enviado el 2026-12-17, lo mandó el humano.** **Contestado el mismo día** (`docs/AUDITORIA-2026-12-17-respuestas-de-datos-brand-definiciones.md`): la influencia y el pacing del mes cierran; el CPM de 4,23 y el costo por visita de 0,48 no se reproducen, `financial` no es una familia y la meta de 64,4 % no dice de qué share es. Lo pregunta `docs/MENSAJE-2026-12-17-datos-cpm-costo-por-visita-y-familia.md`, **que manda el humano**. El catálogo sigue en 65 filas.
 **Lleva además** sacar la consulta de `pacing_annual_30m` (`queries.go`), si
 datos saca la fila: la meta de 30 M quedó de baja el 2026-12-16.
 **Criterio de aceptación.** Se escribe recién con las filas publicadas y
