@@ -55,7 +55,12 @@ Performance abajo:
 
 - **P7.1 · El alcance exacto.** Por defecto, los nueve bloques de §8 del
   inventario. Si alguno sobra, se saca del pedido a datos antes de que
-  publiquen las filas.
+  publiquen las filas. **El 2026-12-17 apareció un dibujo** que la fase no
+  citaba, `Consola · C1 · Brand Momentum`, con un Brand Score compuesto que no
+  tiene dato. La propuesta que junta los dos está en
+  `docs/PROPUESTA-2026-12-17-pestana-brand.md`, y se mira en `dev:mock`
+  (pestaña «Brand»). Trae también qué hacer con el embudo, que con el dato
+  real se cae 99 % en el primer paso.
 - **P7.2 · La dispersión.** La propuesta la usa para comparar CPM con CTR por
   plataforma. Construirla pide pares `(x, y)` que ninguna forma del contrato
   lleva: es una propuesta de spec y trabajo del backend. **La propuesta del
@@ -158,6 +163,7 @@ próximo Brand Lift.
 ### F7.2 ⬜ Pedirle al backend las consultas de Brand · 🔒 depende de F7.1
 **Descripción.** El mensaje que pide B7.1, B7.2 y B7.3, con la clave, la forma
 y la consulta de cada una, como F6.1 y F6.2.
+**Las consultas ya están medidas** en `docs/AUDITORIA-2026-12-17-consultas-de-brand.md`: 21 de 21 se calculan, y cuatro piden una aclaración de datos antes de pedirlas (§4 de `docs/PROPUESTA-2026-12-17-pestana-brand.md`).
 **Lleva además** sacar la consulta de `pacing_annual_30m` (`queries.go`), si
 datos saca la fila: la meta de 30 M quedó de baja el 2026-12-16.
 **Criterio de aceptación.** Se escribe recién con las filas publicadas y

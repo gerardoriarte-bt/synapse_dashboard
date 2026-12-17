@@ -25,6 +25,7 @@
  */
 
 import type { WireLayoutPublication } from '../../src/api/admin'
+import { catalogoBrand, pestanaBrand } from './brand'
 
 export const TENANT = '11111111-1111-1111-1111-111111111111'
 export const LAYOUT_PUB = '22222222-2222-2222-2222-222222222222'
@@ -131,7 +132,7 @@ export const catalogo = FORMAS.flatMap(([shape, family], i) =>
     dimensions: ['canal', 'categoria'],
     catalog_version: 4,
   })),
-)
+).concat(catalogoBrand)
 
 /** Los quince tipos con sus rangos · es lo que gobierna la biblioteca y el
  *  binder, así que tiene que estar completo o el builder miente sobre qué
@@ -457,6 +458,9 @@ const tabsDe = (layout: string) => [
       panel(42, 28, TAB_C, 1, 12, 'graph', 'funnel', {}, 7),
     ],
   },
+  // **La pestaña Brand de UA MX, para decidir su alcance** (P7.1) · 2026-12-17.
+  // Vive en `brand.ts` con sus cifras medidas.
+  pestanaBrand(layout),
 ]
 
 export const detalle = (layout: string) => ({
