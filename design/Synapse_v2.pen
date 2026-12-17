@@ -144186,39 +144186,6 @@
                         },
                         {
                           "type": "frame",
-                          "id": "CYDKu",
-                          "name": "Respuesta",
-                          "width": "fill_container",
-                          "gap": 12,
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "ao6F6",
-                              "name": "Texto",
-                              "fill": "$ink",
-                              "content": "4",
-                              "fontFamily": "$font-mono",
-                              "fontSize": 9,
-                              "fontWeight": "normal",
-                              "letterSpacing": 1.08
-                            },
-                            {
-                              "type": "text",
-                              "id": "Z2uoXs",
-                              "name": "Texto",
-                              "fill": "$ink",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "Sin dato: la pregunta pide una decisión, y se declaró así.",
-                              "lineHeight": 1.5,
-                              "fontFamily": "$font-body",
-                              "fontSize": 13,
-                              "fontWeight": "normal"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
                           "id": "FZiyq",
                           "name": "Pie",
                           "width": "fill_container",
@@ -144268,6 +144235,79 @@
                                   "fill": "$ink"
                                 }
                               ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "0bAtGH",
+                      "name": "Quedaron fuera",
+                      "width": "fill_container",
+                      "fill": "$panel",
+                      "cornerRadius": "$r-xl",
+                      "stroke": "$w3",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": 20,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hzRfoH",
+                          "name": "Texto",
+                          "fill": "$dim",
+                          "content": "QUEDARON FUERA DEL CORREO",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 10,
+                          "fontWeight": "normal",
+                          "letterSpacing": 1.2
+                        },
+                        {
+                          "type": "text",
+                          "id": "fNpFSz",
+                          "name": "Texto",
+                          "fill": "$dim",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Se le avisó por correo a quien creó el reporte.",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sRGuEm",
+                          "name": "Pregunta fuera",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "gPW4tl",
+                              "name": "Texto",
+                              "fill": "$ink",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "¿Qué deberíamos hacer el próximo mes?",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "WFzLlA",
+                              "name": "Texto",
+                              "fill": "$dim",
+                              "content": "SIN DATO",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 10,
+                              "fontWeight": "normal",
+                              "letterSpacing": 1.2
                             }
                           ]
                         }
@@ -147531,7 +147571,7 @@
       "name": "Nota · A7 envíos",
       "width": 760,
       "height": 0,
-      "content": "A7 · ENVÍOS DE UN REPORTE\nV4 · R9\n\nCada envío guarda lo que se mandó ese día, no lo de hoy: si alguien pregunta por qué el correo de octubre decía algo, la respuesta tiene que estar.\n\nResultado por destinatario; un rebote se explica con lo que diga el servicio de correo. Las pruebas van marcadas. Un envío que falla entero queda como fallido y NO se reintenta en silencio (R12).\n\nEl detalle es el del 3 de octubre (datos de septiembre), el mismo correo que dibuja V6.\n\nCifras: las de pauta de Terpel medidas el 2026-11-03 (septiembre y octubre de 2026). Nombres, correos y fechas de envío son de ejemplo.\n\nDe dónde sale: docs/PROPUESTA-2026-11-03-reporte-programado-mapa-de-ux.md (F6.5) y las decisiones D6.1–D6.5 y P6.1–P6.7 de plan-fase-6.md. Dibujado el 2026-11-04."
+      "content": "A7 · ENVÍOS DE UN REPORTE\nV5 · R9\n\nCada envío guarda lo que se mandó ese día, no lo de hoy: si alguien pregunta por qué el correo de octubre decía algo, la respuesta tiene que estar.\n\nResultado por destinatario; un rebote se explica con lo que diga el servicio de correo. Las pruebas van marcadas. Un envío que falla entero queda como fallido y NO se reintenta en silencio (R12).\n\nEl detalle es el del 3 de octubre (datos de septiembre), el mismo correo que dibuja V6.\n\nCifras: las de pauta de Terpel medidas el 2026-11-03 (septiembre y octubre de 2026). Nombres, correos y fechas de envío son de ejemplo.\n\nDe dónde sale: docs/PROPUESTA-2026-11-03-reporte-programado-mapa-de-ux.md (F6.5) y las decisiones D6.1–D6.5 y P6.1–P6.7 de plan-fase-6.md. Dibujado el 2026-11-04. V5, 2026-12-17: la pregunta sin dato ya no va en lo mandado; queda en «Quedaron fuera del correo», con su motivo y el aviso a quien creó el reporte (P6.12, P6.14, F6.12). Es lo que pinta ReportRuns.tsx."
     },
     {
       "type": "note",
