@@ -70,3 +70,24 @@ Un mensaje corto a datos con §2 y §3:
 `MENSAJE-2026-12-17-datos-cpm-costo-por-visita-y-familia.md`. Con el
 catálogo cargado se miden las filas contra
 `AUDITORIA-2026-12-17-consultas-de-brand.md`, y se escribe F7.2.
+
+## §5 · La respuesta al mensaje, el mismo día: todo cierra
+
+Registrada en `RESPUESTA-2026-12-17-datos-cpm-costo-por-visita-y-familia.md`.
+Contrastada con las mediciones de §2 y §3:
+
+| Tema | Lo que definen | Contra lo medido |
+|---|---|---|
+| `brand_cpm` | El total de `FCT_BRAND_DETALLE`, sin filtro: 0,9957. Los 79,1 M eran sólo display | ✓ es lo medido |
+| `brand_cost_per_visit` | Las fuentes con visitas, GCM-Other incluido: 0,2845 | ✓ es lo medido. Dicen «Facebook, Google, GCM-Other», y entran también cuatro fuentes con 1 a 12 visitas y costo casi nulo: no mueve la cifra |
+| Familia de `pacing_fy_annual` | `media` | ✓ existe |
+| Meta de 64,4 % | De `brand_share_spend_total` (70,2 % en octubre), como «% DE LA META»: 109 % | ✓ encaja con la tarjeta |
+| BASE del embudo | La que arranca en el carrito | ✓ D7.4 |
+
+**Medido a las 14:30 del 2026-12-17, todavía no cargaron**: el catálogo
+sigue en 65 filas con una de Brand, sin `pacing_fy_annual`, y no existe
+ninguna de las tres columnas nuevas (`BRAND_TARGET_SHARE_ANNUAL_PCT`,
+`PACING_ADJUSTED_PCT`, `PACING_STATUS`). Avisan ellos: **lo que sigue es
+esperar, no volver a pedirlo.** Con la carga se miden las 21 filas contra
+`AUDITORIA-2026-12-17-consultas-de-brand.md` y se escribe F7.2, que lleva
+además la meta en `brand_share_spend_total` y el estado del pacing.
