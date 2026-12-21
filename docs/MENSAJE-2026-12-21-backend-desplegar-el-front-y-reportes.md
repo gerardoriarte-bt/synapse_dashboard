@@ -1,5 +1,7 @@
 # Para el equipo de backend · desplegar el front, y lo que falta de los reportes · 2026-12-21
 
+> **Enviado el 2026-12-21, lo mandó el humano.**
+
 **Medido contra `4854b98` el 2026-12-21**: es la cabeza de
 `feature/dynamic-dashboard-backend` ese día, la misma del 17 (`58533b7` y su
 nota). `58533b7` se leyó y se corrió en una copia aparte: `go build`, `go vet`
