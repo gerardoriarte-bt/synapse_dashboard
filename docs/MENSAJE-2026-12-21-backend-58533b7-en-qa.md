@@ -16,6 +16,13 @@ respuestas» dio **504 a los 60 s dos veces seguidas**, y ninguno de los dos
 intentos dejó corrida en `runs`. El 17, antes de este commit y con las
 preguntas en serie, el segundo intento pasó en 59 s.
 
+**El que corta es un nginx delante de `qa-synapse-api.lobueno.co`**, no el
+balanceador. Lo medimos en un tercer intento, guardando la respuesta entera:
+504 a los 60,2 s con la página de error de nginx (`text/html`, 562 bytes,
+con el relleno para Internet Explorer), y `Server: nginx` en ese host. Los 60
+s son el `proxy_read_timeout` por defecto de nginx. El nginx que está delante
+del front (`qa-synapse.lobueno.co`) probablemente tiene el mismo valor.
+
 Con las preguntas en paralelo esperábamos bastante menos del minuto. Por
 eso preguntamos:
 
@@ -23,10 +30,11 @@ eso preguntamos:
   pudieran exponer el commit en alguna ruta sin sesión, nos ahorraría esta
   pregunta cada vez.
 - Si es `58533b7`: **¿cuánto tarda cada pregunta** en sus logs? Si Cortex
-  las atiende de a una, el paralelo no ayuda, y lo que lo resuelve es el
-  *idle timeout* del balanceador.
-- **¿Subieron el balanceador de QA a 120 s o más?** Si lo suben, nosotros
-  subimos el proxy del front a 180 s, para no pasar a ser el que corta.
+  las atiende de a una, el paralelo no ayuda, y lo que lo resuelve es subir
+  el tiempo de espera de los nginx.
+- **¿Pueden subir `proxy_read_timeout` a 180 s en los dos nginx de QA**, el
+  de la API y el que está delante del front? Nosotros subimos el nuestro a
+  180 s en el mismo despliegue, para no pasar a ser el que corta.
 
 Mientras validar no pase, no podemos mandar la prueba y ver en QA la
 pregunta del NPS fuera del correo.
