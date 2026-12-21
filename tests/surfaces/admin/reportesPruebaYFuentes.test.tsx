@@ -71,6 +71,11 @@ function servir() {
     http.get(`${API}/admin/tenants/:t/roles/composition`, () => ok(roles)),
     http.get(`${API}/admin/tenants/:t/users`, () => ok([])),
     http.get(`${API}/admin/tenants/:t/reports`, () => ok([borrador])),
+    // «Validar» lee los envíos buscando la última validación · F6.10.
+    http.get(`${API}/admin/tenants/:t/reports/:r/runs`, () => {
+      pedidos.push('runs')
+      return ok([])
+    }),
     http.post(`${API}/admin/tenants/:t/reports/:r/validate`, () =>
       ok({ report: borrador, validated: true, answers: respuestas }),
     ),
@@ -284,5 +289,85 @@ describe('las advertencias por externos, en Clientes · P6.4', () => {
     await waitFor(() => expect(leido.me).toBe(true))
     expect(screen.queryByRole('region', { name: 'Advertencias · externos en reportes' })).toBeNull()
     expect(pedidos).not.toContain('avisos')
+  })
+})
+
+/** Una validación guardada, con la forma de `ReportRun` del cable. */
+const corrida = (id: string, kind: string, created_at: string, answers: unknown[]) => ({
+  id, report_id: 'r-2', tenant_id: 't-1', kind, status: 'ok', answers,
+  sent_to: kind === 'validation' ? [] : ['maria@terpel.co'], actor_user_id: 'u-9', created_at,
+})
+
+describe('al volver a «Validar», la última validación guardada · QA, 2026-12-17', () => {
+  it('se ve sin generar de nuevo, con la hora del cliente', async () => {
+    // **En QA decía «Todavía no se generó» en las cinco preguntas**, con la
+    // validación de las 21:20 UTC guardada: la pantalla sólo mostraba lo que
+    // había generado en esa visita.
+    servir()
+    server.use(
+      http.get(`${API}/admin/tenants/:t/reports/:r/runs`, () =>
+        ok([
+          // La más nueva gana aunque el servicio la mande segunda, y una
+          // prueba posterior no cuenta como validación.
+          corrida('c-1', 'validation', '2026-11-20T15:00:00Z', respuestas.map((r) => ({ ...r, answer: 'Vieja.' }))),
+          corrida('c-2', 'validation', '2026-11-24T15:00:00Z', respuestas),
+          corrida('c-3', 'test', '2026-11-25T15:00:00Z', respuestas.map((r) => ({ ...r, answer: 'De la prueba.' }))),
+        ]),
+      ),
+    )
+    montar('/admin/reportes/r-2/validar')
+    expect(await screen.findByText('COP 1.228 M en pauta.')).toBeInTheDocument()
+    expect(screen.queryByText('Todavía no se generó.')).toBeNull()
+    expect(screen.queryByText('Vieja.')).toBeNull()
+    expect(screen.queryByText('De la prueba.')).toBeNull()
+    // 15:00 UTC son las 10:00 en Bogotá.
+    expect(screen.getByText(/^Generadas el .*2026, 10:00 · hora de America\/Bogota$/)).toBeInTheDocument()
+    // Y se lee como la de esta visita: la pregunta sin fuentes, contada aparte.
+    expect(within(screen.getByRole('region', { name: 'Pregunta 3' })).getByText('Sin dato')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Volver a generar todas' })).toBeInTheDocument()
+  })
+
+  it('si una pregunta cambió después, no se muestra: no se reparte por posición', async () => {
+    servir()
+    server.use(
+      http.get(`${API}/admin/tenants/:t/reports/:r/runs`, () =>
+        ok([corrida('c-2', 'validation', '2026-11-24T15:00:00Z', [respuestas[0], respuestas[1], { ...respuestas[2], question: '¿Qué hicimos?' }])]),
+      ),
+    )
+    montar('/admin/reportes/r-2/validar')
+    expect(await screen.findAllByText('Todavía no se generó.')).toHaveLength(3)
+    expect(screen.queryByText('COP 1.228 M en pauta.')).toBeNull()
+    expect(screen.queryByText(/^Generadas /)).toBeNull()
+  })
+
+  it('mientras se leen los envíos no dice «Todavía no se generó»', async () => {
+    servir()
+    let soltar = () => {}
+    const espera = new Promise<void>((r) => (soltar = r))
+    server.use(
+      http.get(`${API}/admin/tenants/:t/reports/:r/runs`, async () => {
+        await espera
+        return ok([corrida('c-2', 'validation', '2026-11-24T15:00:00Z', respuestas)])
+      }),
+    )
+    montar('/admin/reportes/r-2/validar')
+    expect(await screen.findAllByText('Buscando la última validación…')).toHaveLength(3)
+    expect(screen.queryByText('Todavía no se generó.')).toBeNull()
+    soltar()
+    expect(await screen.findByText('COP 1.228 M en pauta.')).toBeInTheDocument()
+  })
+
+  it('validar vuelve a leer los envíos, donde queda la nueva', async () => {
+    // **No hace falta invalidarlos aparte**: la clave de los envíos empieza con
+    // la de la lista, y validar ya la invalida (`useValidateReport`).
+    const pedidos = servir()
+    montar('/admin/reportes/r-2/validar')
+    await screen.findAllByText('Todavía no se generó.')
+    expect(pedidos.filter((x) => x === 'runs')).toHaveLength(1)
+    await userEvent.click(screen.getByRole('button', { name: 'Generar las respuestas' }))
+    await screen.findByText('COP 1.228 M en pauta.')
+    await waitFor(() => expect(pedidos.filter((x) => x === 'runs').length).toBeGreaterThanOrEqual(2))
+    // La recién generada, con la hora en que llegó.
+    expect(screen.getByText(/^Generadas hoy \d\d:\d\d · hora de America\/Bogota$/)).toBeInTheDocument()
   })
 })

@@ -5,10 +5,10 @@
 > es este archivo y se arregla regenerándolo, no editándolo.
 
 
-**231 de 301 tareas cerradas.** 27 parciales · 39 pendientes · 4 diferidas.
+**234 de 301 tareas cerradas.** 24 parciales · 39 pendientes · 4 diferidas.
 
 
-## Front · 170 de 193
+## Front · 173 de 193
 
 | Fase | Avance | Hechas | Parciales | Pendientes |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@
 | 3 · Chat contextual | `█████████████████·····` | 13/17 | 0 | 2 |
 | 4 · Admin y Builder | `██████████████████████` | 24/24 | 0 | 0 |
 | 5 · Pruebas y pulido | `█████████████████████·` | 61/65 | 0 | 3 |
-| 6 · Métricas y reporte | `████████··············` | 5/13 | 7 | 1 |
+| 6 · Métricas y reporte | `██████████████········` | 8/13 | 4 | 1 |
 | 7 · Brand | `████··················` | 1/6 | 1 | 4 |
 
 ## Backend · 61 de 108
@@ -69,7 +69,7 @@
 
 ---
 
-## Bloqueadas · 20
+## Bloqueadas · 17
 
 Lo que el front espera del backend está detallado en
 [`PARA-BACKEND.md`](PARA-BACKEND.md), que también se genera desde el plan.
@@ -81,11 +81,8 @@ Lo que el front espera del backend está detallado en
 - **F1.44** · El orden de una tabla se anuncia, no se aplica
 - **F5.13** · Períodos libres en el selector
 - **F5.3** · Completar los plots que falten
-- **F6.10** · Validar las respuestas antes de activar
 - **F6.12** · La alerta al admin, dentro de la plataforma
 - **F6.3** · Verificar en QA las métricas de Terpel y de UA
-- **F6.6** · Los reportes de un cliente, en administración
-- **F6.7** · Crear y editar un reporte
 - **F6.9** · Mirar un correo real
 - **F7.2** · Pedirle al backend las consultas de Brand
 - **F7.4** · Armar y publicar la pestaña Brand de UA MX
