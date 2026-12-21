@@ -153,10 +153,16 @@ server {
         proxy_buffering    off;
         proxy_cache        off;
 
-        # El agente tarda. 90 s de lectura, que es más que cualquier respuesta
-        # que hayamos medido y menos que dejar una conexión colgada para siempre.
-        proxy_read_timeout 90s;
-        proxy_send_timeout 90s;
+        # El agente tarda. **180 s desde el 2026-12-21**: validar un reporte y
+        # «Enviarme una prueba» regeneran todas sus respuestas con el agente, y
+        # con cinco preguntas pasan el minuto. En QA cortaba a los 60 s un nginx
+        # de la infraestructura, delante de la API (medido ese día: 504 a los
+        # 60,2 s con la página de error de nginx, pasando por el nuestro). Se le
+        # pidió al backend subir los suyos a 180 s; el nuestro va igual, para no
+        # pasar a ser el que corta. Sigue teniendo un tope: una conexión colgada
+        # no queda abierta para siempre.
+        proxy_read_timeout 180s;
+        proxy_send_timeout 180s;
 
         # Sin esto, un proxy intermedio puede bufferear igual aunque nginx no.
         add_header X-Accel-Buffering no always;
