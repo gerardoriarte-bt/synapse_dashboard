@@ -614,6 +614,24 @@ puerta— comprueba que siga frenando.
 
 ## Dónde retomar
 
+### ⇩ ACÁ SE PARÓ · 2026-12-21 · el despliegue del front, pedido con los reportes
+
+**El backend contestó con `58533b7`** (`RESPUESTA-2026-12-17-backend-reportes-en-qa.md`),
+medido en `docs/AUDITORIA-2026-12-21-respuesta-58533b7.md`. En QA, validar
+el reporte de prueba **corta a los 60 s en un nginx delante de la API**, no
+en el código ni en un balanceador (§6): 504 con la página de error de nginx,
+pasando por el nuestro. Y el mes de la fuente de «el mes pasado» ahora sale
+un mes adelantado.
+
+**F6.6, F6.7 y F6.10 cerradas** con lo probado en QA el 2026-12-17 (#211),
+que además arregla «Validar»: al volver muestra la última validación
+guardada. **El proxy del front espera 180 s** (#212).
+
+**Un solo mensaje pide todo**:
+`MENSAJE-2026-12-21-backend-desplegar-el-front-y-reportes.md` —desplegar el
+front, subir los nginx de QA a 180 s, el commit de QA y el mes de la
+fuente—. Reemplaza a los dos que estaban en espera. **Lo manda el humano.**
+
 ### ⇩ ACÁ SE PARÓ · 2026-12-17 · Brand dibujada, QA medido, esperando a datos y al backend
 
 **El día entero está en `docs/BITACORA-2026-12-17.md`**, con por dónde
@@ -626,6 +644,11 @@ F6.12). Los dos los mandó el humano el 2026-12-17.
 **QA corre `9f8ad91`** y UA MX tiene los 13 meses con los 29 paneles
 disponibles. **La Fase 7 vive en `plan-fase-7.md`**: la pestaña Brand está
 dibujada en el `.pen` y armada en `dev:mock`; falta el dato.
+
+**`main` está en `bb731c5`**, con toda la cadena del día. **El despliegue
+del front no se pide todavía** (decisión humana del 2026-12-17): sólo trae el
+embudo, que ningún panel usa. Se pide con cambios de peso; el mensaje está
+escrito y sin enviar en el PR #202.
 
 **Antes de escribir en QA, se mira de quién es la sesión del navegador**
 (`/config/me`). El 2026-12-17 la carga de meses quedó a nombre de José porque
