@@ -121,3 +121,14 @@ describe('el registro de errores', () => {
     expect(receptor).toContain('proxy_pass http://127.0.0.1:8099;')
   })
 })
+
+describe('la API espera lo que tarda un reporte · 2026-12-21', () => {
+  it('lee y escribe hasta 180 s: validar con cinco preguntas pasa el minuto', () => {
+    // En QA validar cortaba a los 60 s, en un nginx de la infraestructura.
+    // Cuando lo suban, el nuestro no tiene que ser el próximo en cortar.
+    const api = locations(TEMPLATE).find((l) => l.nombre.trim() === '/api/v1')
+    expect(api).toBeDefined()
+    expect(api?.cuerpo).toMatch(/proxy_read_timeout\s+180s;/)
+    expect(api?.cuerpo).toMatch(/proxy_send_timeout\s+180s;/)
+  })
+})
