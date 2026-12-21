@@ -630,7 +630,11 @@ guardada. **El proxy del front espera 180 s** (#212).
 **Un solo mensaje pide todo**:
 `MENSAJE-2026-12-21-backend-desplegar-el-front-y-reportes.md` —desplegar el
 front, subir los nginx de QA a 180 s, el commit de QA y el mes de la
-fuente—. Reemplaza a los dos que estaban en espera. **Lo manda el humano.**
+fuente—. Reemplaza a los dos que estaban en espera. **Enviado el
+2026-12-21, lo mandó el humano. Lo que sigue es esperar, no volver a
+pedirlo.** `main` quedó en `5e92edf`; el front a desplegar es `785c7f1` (lo
+que sigue es documentación). Cuando avisen: mirar el bundle de QA, y con la
+sesión del humano validar, «Enviarme una prueba» y el mes de las fuentes.
 
 ### ⇩ ACÁ SE PARÓ · 2026-12-17 · Brand dibujada, QA medido, esperando a datos y al backend
 
