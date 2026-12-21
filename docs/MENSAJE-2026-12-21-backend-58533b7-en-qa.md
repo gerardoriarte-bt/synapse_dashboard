@@ -1,6 +1,8 @@
 # Para el equipo de backend · `58533b7` en QA: validar sigue cortando, y el mes de la fuente · 2026-12-21
 
 > **No se envió · decisión humana del 2026-12-21**: va junto con el próximo pedido de despliegue (`MENSAJE-2026-12-17-backend-desplegar-el-front.md`), cuando haya más contenido. Ese día se vuelve a medir y se reescribe.
+>
+> **No se envía · lo reemplaza `MENSAJE-2026-12-21-backend-desplegar-el-front-y-reportes.md`** (2026-12-21), que junta este pedido con el otro en espera, medido de nuevo.
 
 **Medido contra `58533b7` el 2026-12-21**: leído y corrido en una copia
 aparte (`go build`, `go vet` y sus pruebas de reportes pasan), y en QA con
