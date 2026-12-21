@@ -60,3 +60,34 @@ que subirlo también.
    «Enviarme una prueba»: la del NPS fuera, «Enviado · N fuera» en el
    historial, y las fuentes con el mes que den.
 3. Decidir el proxy: subirlo a 180 s si suben el balanceador.
+
+## §5 · En QA, el 2026-12-21 · validar sigue cortando a los 60 s
+
+**El humano avisó que `58533b7` está desplegado.** QA no tiene una ruta que
+diga la versión (`/api/v1/health` y `/api/v1/version` dan 404, y el
+backend no declara ninguna), así que no se pudo confirmar.
+
+Con la sesión del humano (`gerardo.riarte@buentipo.com`, `Admin` de UA MX;
+la que estaba abierta en Chrome era otra vez la de José, y se pidió cambiarla
+antes de escribir), «Generar las respuestas» del reporte de prueba, con sus
+cinco preguntas:
+
+| Intento | Resultado | Duración |
+|---|---|---|
+| 1 | 504 sin cuerpo | 60 s |
+| 2 | 504 sin cuerpo | 60 s |
+
+**Ninguno dejó corrida** en `runs`: la última sigue siendo la prueba del
+2026-12-17 a las 21:25 UTC. Al cortarse la conexión, el servicio no guarda lo
+que generó.
+
+**El 2026-12-17, antes de `58533b7`, el segundo intento pasó en 59 s**, con
+las preguntas en serie. Si el paralelo estuviera corriendo, lo esperable es
+que tarde lo que la pregunta más lenta, bastante menos que el minuto. Dos
+lecturas posibles, y desde acá no se distinguen: o QA no corre `58533b7`, o
+corre y Cortex atiende las cinco de a una.
+
+**No se mandó «Enviarme una prueba»**: va por la misma ruta de respuestas y
+daría el mismo corte. La pregunta del NPS fuera del correo y el mes de las
+fuentes quedan sin medir en QA. Lo pide
+`MENSAJE-2026-12-21-backend-58533b7-en-qa.md`.
