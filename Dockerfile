@@ -64,7 +64,7 @@ RUN npm run build
 # ── ETAPA 2 · servir ──────────────────────────────────────────────────────────
 # **La 1.30, que es la estable** · 2026-11-09. Estaba en la 1.27, una rama que
 # ya no recibe parches. Por digest, igual que la de arriba.
-FROM nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 AS serve
+FROM nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS serve
 
 # **OpenSSL y `libxml2` corregidos antes de que la base los traiga** ·
 # 2026-12-01. Sobre este digest el escaneo del CI marcó CVE-2026-124709 (HIGH)
