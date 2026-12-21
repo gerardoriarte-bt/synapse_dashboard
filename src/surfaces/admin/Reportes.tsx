@@ -21,8 +21,9 @@
  *  un aviso arriba de la vista a la que llevan. Y **si una edición lo devolvió a
  *  borrador, va directo a validar** (A5), que es lo que sigue.
  *
- *  **Las rutas no están en QA** · F6.4 las transcribió de `fb3ca0c`. Esto se
- *  construyó y se miró contra MSW.
+ *  **Se construyó contra MSW** con las rutas que F6.4 transcribió de
+ *  `fb3ca0c`, y **se probó en QA el 2026-12-17 contra `9f8ad91`**: editar,
+ *  validar, la prueba y los envíos.
  */
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -43,9 +44,10 @@ import { EncabezadoDeReportes } from './EncabezadoDeReportes'
 import { ReportEditor } from './ReportEditor'
 import { ReportValidation } from './ReportValidation'
 import { ReportRuns } from './ReportRuns'
-import { aQuien } from './reporte'
+import { aQuien, ultimaValidacion } from './reporte'
 import { FallaDeCarga } from './FallaDeCarga'
 import { rutaDe, vistaDe } from './rutasDeReportes'
+import { useNow } from '../useNow'
 import type { Vista } from './rutasDeReportes'
 
 const MIGA = 'font-mono text-nota leading-rotulo tracking-rotulo uppercase'
@@ -71,6 +73,7 @@ export function Reportes({ tenantId, cliente, zonaHoraria, roles, usuarios, form
     calendar: (iso) => delNavegador.calendar(iso, zonaHoraria),
     clock: (iso) => delNavegador.clock(iso, zonaHoraria),
   }
+  const ahora = useNow()
   const { pathname } = useLocation()
   const navegar = useNavigate()
   const vista = vistaDe(pathname)
@@ -83,10 +86,13 @@ export function Reportes({ tenantId, cliente, zonaHoraria, roles, usuarios, form
   const pausar = usePauseReport(tenantId)
   const probar = useSendTestReport(tenantId)
   const idElegido = vista.tipo === 'lista' ? null : vista.id
-  const corridas = useReportRuns(tenantId, vista.tipo === 'envios' ? vista.id : null)
-  /** Las respuestas de la última validación de esta sesión · de ese reporte y
-   *  de ninguno más. */
-  const [respuestas, setRespuestas] = useState<{ id: string; lista: RespuestaDeReporte[] } | null>(null)
+  // **«Validar» también lee los envíos**: ahí queda la última validación, y es
+  // lo que se muestra al volver a la pantalla · F6.10.
+  const corridas = useReportRuns(tenantId, vista.tipo === 'envios' || vista.tipo === 'validar' ? vista.id : null)
+  /** Las respuestas generadas en esta visita · de ese reporte y de ninguno más.
+   *  `en` es cuando llegaron: ganan sobre la validación guardada, que se
+   *  relee después. */
+  const [respuestas, setRespuestas] = useState<{ id: string; lista: RespuestaDeReporte[]; en: string } | null>(null)
   /** **El aviso de lo que se hizo** · A4. Vale para la ruta a la que llevó y
    *  se apaga al ir a otra: un «Pausado» no acompaña al editor de otro. */
   const [aviso, setAviso] = useState<{ texto: string; en: string } | null>(null)
@@ -96,6 +102,12 @@ export function Reportes({ tenantId, cliente, zonaHoraria, roles, usuarios, form
 
   const lista = reportes.data ?? []
   const reporte = idElegido === null ? null : (lista.find((r) => r.id === idElegido) ?? null)
+  const generadas =
+    reporte === null
+      ? null
+      : respuestas?.id === reporte.id
+        ? { en: respuestas.en, respuestas: respuestas.lista }
+        : ultimaValidacion(corridas.data ?? [], reporte.preguntas)
 
   const avisar = (texto: string, destino: Vista) => {
     setAviso({ texto, en: rutaDe(destino) })
@@ -240,7 +252,13 @@ export function Reportes({ tenantId, cliente, zonaHoraria, roles, usuarios, form
           {vista.tipo === 'validar' && reporte !== null && (
             <ReportValidation
               reporte={reporte}
-              respuestas={respuestas?.id === reporte.id ? respuestas.lista : null}
+              respuestas={generadas?.respuestas ?? null}
+              generadasEn={generadas?.en ?? null}
+              zonaHoraria={zonaHoraria}
+              // Mientras se leen los envíos no se dice «Todavía no se generó»:
+              // puede haber una validación guardada.
+              buscando={generadas === null && corridas.isLoading}
+              ahora={ahora}
               validando={validar.isPending}
               activando={activar.isPending}
               probando={probar.isPending}
@@ -249,7 +267,7 @@ export function Reportes({ tenantId, cliente, zonaHoraria, roles, usuarios, form
               onValidar={() =>
                 validar.mutate(reporte.id, {
                   onSuccess: (v) => {
-                    setRespuestas({ id: reporte.id, lista: v.respuestas })
+                    setRespuestas({ id: reporte.id, lista: v.respuestas, en: new Date().toISOString() })
                     // El aviso que pedía generarlas ya se cumplió · visto el 2026-11-18.
                     setAviso(null)
                   },

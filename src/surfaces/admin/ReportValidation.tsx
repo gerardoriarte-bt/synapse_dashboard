@@ -16,6 +16,11 @@
  *    que nadie manda.
  *  - **No hay «volver a generar esta»**: se generan todas juntas.
  *
+ *  **Al volver, muestra la última validación guardada** · QA, 2026-12-17. La
+ *  pantalla decía «Todavía no se generó» con la de las 21:20 en los envíos.
+ *  Cuál se muestra lo decide `ultimaValidacion`; la hora va al lado del
+ *  estado, como «GENERADAS HOY 10:42 · HORA DE AMERICA/BOGOTA» en el dibujo.
+ *
  *  **«Enviarme una prueba» llegó con `5b917f7`**: va al correo de quien la
  *  pide y nunca a otro, no cambia el estado, y queda en los envíos marcada
  *  como prueba. Lo que dice al terminar lo escribe `Reportes`, en el aviso de
@@ -35,8 +40,17 @@ const CARTA = 'flex flex-col gap-3 rounded-xl border border-w3 bg-panel p-5'
 
 type Props = {
   reporte: Reporte
-  /** `null` hasta generar · las de la última validación de esta sesión. */
+  /** `null` hasta generar · las de esta visita, o las de la última validación
+   *  guardada si contesta todas las preguntas de hoy (`ultimaValidacion`). */
   respuestas: readonly RespuestaDeReporte[] | null
+  /** Cuándo se generaron · `null` si no hay respuestas. */
+  generadasEn: string | null
+  /** La del cliente, escrita al lado de la hora, como en el dibujo. */
+  zonaHoraria: string
+  /** Leyendo los envíos, donde puede haber una validación guardada. */
+  buscando: boolean
+  /** El reloj, para decir «hoy» · viene de `useNow` en el contenedor. */
+  ahora: Date
   onValidar: () => void
   onActivar: () => void
   /** **Corregir una pregunta sin salir por la migaja** · M4. */
@@ -57,6 +71,10 @@ const sinDato = (r: RespuestaDeReporte) => r.error === null && r.fuentes.length 
 export function ReportValidation({
   reporte,
   respuestas,
+  generadasEn,
+  zonaHoraria,
+  buscando,
+  ahora,
   onValidar,
   onActivar,
   onEditar,
@@ -77,6 +95,14 @@ export function ReportValidation({
    *  son un solo paso en el servicio: lo que confundía era decir «Validar ✓»
    *  sobre algo que todavía nadie leyó. */
   const momento = respuestas === null ? 'antes' : fallaron > 0 ? 'fallaron' : 'leer'
+  /** «GENERADAS HOY 10:42 · HORA DE AMERICA/BOGOTA», como el dibujo, junto al
+   *  estado. Con la hora del cliente: es la que el reporte usa para salir. */
+  const cuando = (() => {
+    if (generadasEn === null || respuestas === null) return null
+    const dia = format.calendar(generadasEn)
+    const hoy = format.calendar(ahora.toISOString()) === dia
+    return `Generadas ${hoy ? 'hoy' : `el ${dia},`} ${format.clock(generadasEn)} · hora de ${zonaHoraria}`
+  })()
 
   return (
     <div className="flex flex-col gap-6">
@@ -85,7 +111,10 @@ export function ReportValidation({
           <h2 className="m-0 font-display text-titulo-lg leading-titulo tracking-titulo text-ink">Validar las respuestas</h2>
           <Ayuda>Así saldría el correo hoy, con los datos de este cliente. Nada se envía hasta activarlo.</Ayuda>
         </div>
-        <StatusChip>{NOMBRE_DE_ESTADO[reporte.estado]}</StatusChip>
+        <div className="flex flex-wrap items-center gap-3">
+          <StatusChip>{NOMBRE_DE_ESTADO[reporte.estado]}</StatusChip>
+          {cuando !== null && <Label>{cuando}</Label>}
+        </div>
       </div>
 
       {error !== null && (
@@ -108,7 +137,7 @@ export function ReportValidation({
                   {r !== null && <StatusChip>{r.error !== null ? 'Falló' : sinDato(r) ? 'Sin dato' : 'Respondida'}</StatusChip>}
                 </div>
                 {r === null ? (
-                  <Ayuda>{validando ? 'Generando…' : 'Todavía no se generó.'}</Ayuda>
+                  <Ayuda>{validando ? 'Generando…' : buscando ? 'Buscando la última validación…' : 'Todavía no se generó.'}</Ayuda>
                 ) : r.error === null ? (
                   <>
                     <p className="m-0 whitespace-pre-line font-body text-cuerpo font-medium leading-cuerpo text-ink">{r.respuesta}</p>

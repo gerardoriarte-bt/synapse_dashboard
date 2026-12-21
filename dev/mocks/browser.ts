@@ -123,6 +123,7 @@ const respuestasMock = (preguntas: readonly string[]) =>
         : { question, answer: 'No hay un dato que conteste esta pregunta: pide una decisión, y ninguna métrica de este cliente la contesta.' },
   )
 type CorridaDeReporteMock = { id: string; report_id: string; tenant_id: string; kind: string; status: string; answers: unknown[]; sent_to: string[]; actor_user_id: string | null; created_at: string }
+/** `pruebas` son las corridas que se suman en la sesión: pruebas y validaciones. */
 const reportes: { lista: ReporteMock[]; pruebas: CorridaDeReporteMock[] } = {
   pruebas: [],
   lista: [
@@ -1349,7 +1350,14 @@ export const worker = setupWorker(
     if (r === undefined) return mal('reporte no encontrado', 404)
     const validado = { ...r, status: 'validated', validated_at: new Date().toISOString() }
     reportes.lista = reportes.lista.map((x) => (x.id === r.id ? validado : x))
-    return ok({ report: validado, validated: true, answers: respuestasMock(r.questions) })
+    const answers = respuestasMock(r.questions)
+    // **La validación queda en los envíos**, como en QA (`validation/ok`, el
+    // 2026-12-17): «Validar» la lee de ahí al volver a la pantalla.
+    reportes.pruebas = [
+      { id: crypto.randomUUID(), report_id: r.id, tenant_id: r.tenant_id, kind: 'validation', status: 'ok', answers, sent_to: [], actor_user_id: 'u-1', created_at: validado.validated_at },
+      ...reportes.pruebas,
+    ]
+    return ok({ report: validado, validated: true, answers })
   }),
   /* **«Enviarme una prueba»** · `5b917f7`. Llega al correo de quien la pide
      —acá, el del contexto—, no cambia el estado y queda en los envíos con

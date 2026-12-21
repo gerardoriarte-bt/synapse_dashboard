@@ -6,7 +6,7 @@
  *  `plan-fase-6.md`). **El servicio vuelve a validar todo**: estas reglas
  *  existen para decirlo antes de guardar, no para reemplazarlo.
  */
-import type { EstadoDeReporte, FrecuenciaDeReporte, Reporte } from '../../api/admin'
+import type { CorridaDeReporte, EstadoDeReporte, FrecuenciaDeReporte, Reporte, RespuestaDeReporte } from '../../api/admin'
 
 /** De 3 a 5 · B6.3. */
 export const MINIMO_DE_PREGUNTAS = 3
@@ -100,4 +100,30 @@ export function aQuien(r: Pick<Reporte, 'destinatarios'>): string {
   const externos = r.destinatarios.length - usuarios
   const n = r.destinatarios.length
   return `${String(n)} ${n === 1 ? 'destinatario' : 'destinatarios'}: ${String(usuarios)} ${usuarios === 1 ? 'usuario' : 'usuarios'} y ${String(externos)} ${externos === 1 ? 'externo' : 'externos'}`
+}
+
+/** **La última validación guardada** · F6.10, visto en QA el 2026-12-17: al
+ *  recargar «Validar», las cinco preguntas decían «Todavía no se generó» con
+ *  la validación de las 21:20 UTC guardada en los envíos.
+ *
+ *  **Sólo si contesta TODAS las preguntas de hoy, por su texto.** Editar una
+ *  pregunta deja la validación vieja sin la nueva, y repartir lo que queda por
+ *  posición le pondría a una pregunta la respuesta de otra. En ese caso no hay
+ *  validación que mostrar: el reporte volvió a borrador y hay que generarlas.
+ *  La más nueva se elige por fecha, sin suponer el orden del servicio. */
+export function ultimaValidacion(
+  corridas: readonly CorridaDeReporte[],
+  preguntas: readonly string[],
+): { en: string; respuestas: RespuestaDeReporte[] } | null {
+  let ultima: CorridaDeReporte | null = null
+  for (const c of corridas)
+    if (c.tipo === 'validacion' && (ultima === null || Date.parse(c.creadaEn) > Date.parse(ultima.creadaEn))) ultima = c
+  if (ultima === null) return null
+  const respuestas: RespuestaDeReporte[] = []
+  for (const p of preguntas) {
+    const r = ultima.respuestas.find((x) => x.pregunta === p)
+    if (r === undefined) return null
+    respuestas.push(r)
+  }
+  return { en: ultima.creadaEn, respuestas }
 }
