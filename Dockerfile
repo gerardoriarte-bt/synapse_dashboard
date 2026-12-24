@@ -18,7 +18,7 @@
 # imagen que no se puede reproducir no se puede auditar. La versión va al lado
 # para leerla, pero manda el digest. **Lo renueva Dependabot**, con un PR por
 # cambio · ver `.github/dependabot.yml`.
-FROM node:22.23.5-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS build
+FROM node:22.24.0-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS build
 
 WORKDIR /app
 
