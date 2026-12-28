@@ -614,6 +614,29 @@ puerta— comprueba que siga frenando.
 
 ## Dónde retomar
 
+### ⇩ ACÁ SE PARÓ · 2026-12-28 · Brand sigue sin cargar, y datos mandó una guía
+
+**Datos no avisó la carga: mandó una guía de métricas Brand**, fechada el
+2026-12-23 (`RESPUESTA-2026-12-23-datos-guia-metricas-brand.md`), medida en
+`docs/AUDITORIA-2026-12-28-guia-brand-de-datos.md`. El catálogo sigue en 65
+filas con `brand_spend_total` como única clave Brand, no existe ninguna de las
+tres columnas prometidas el 17, y el backend sigue en `4854b98`. **La guía
+contradice lo acordado el 17 en seis puntos** (una sola clave de share, embudo
+desde las visitas, influencia en 32,2 % sobre la vista, pacing sin ajustar);
+**seguimos con lo acordado** salvo que datos diga lo contrario.
+
+**El mensaje está escrito y sin enviar, lo manda el humano**:
+`MENSAJE-2026-12-28-datos-la-guia-y-la-carga.md`. Es la lista de lo que falta
+para cerrar la Fase 7: 22 filas con su cifra de octubre, tres columnas con su
+vista, dos filas que salen y el pacing de una campaña que cruza el fin de mes.
+Entró a `main` con el #215 (`21777a5`). **Cuando avisen**: medir las 22 filas
+contra esa tabla y escribir F7.2. Las 25 claves nuevas de la guía y el año
+fiscal quedan fuera de la fase.
+
+**El original con nombre de descarga** sigue sin trackear en `docs/` de
+`Gerardo`, y hay 16 `docs/` modificados ahí con reindentaciones que no son de
+esta sesión: no se tocaron.
+
 ### ⇩ ACÁ SE PARÓ · 2026-12-21 · el despliegue del front, pedido con los reportes
 
 **El backend contestó con `58533b7`** (`RESPUESTA-2026-12-17-backend-reportes-en-qa.md`),
