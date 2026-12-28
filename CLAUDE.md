@@ -614,7 +614,7 @@ puerta— comprueba que siga frenando.
 
 ## Dónde retomar
 
-### ⇩ ACÁ SE PARÓ · 2026-12-28 · Brand sigue sin cargar, y datos mandó una guía
+### ⇩ ACÁ SE PARÓ · 2026-12-28 · Brand sigue sin cargar, y el pedido a datos enviado
 
 **Datos no avisó la carga: mandó una guía de métricas Brand**, fechada el
 2026-12-23 (`RESPUESTA-2026-12-23-datos-guia-metricas-brand.md`), medida en
@@ -625,8 +625,9 @@ contradice lo acordado el 17 en seis puntos** (una sola clave de share, embudo
 desde las visitas, influencia en 32,2 % sobre la vista, pacing sin ajustar);
 **seguimos con lo acordado** salvo que datos diga lo contrario.
 
-**El mensaje está escrito y sin enviar, lo manda el humano**:
-`MENSAJE-2026-12-28-datos-la-guia-y-la-carga.md`. Es la lista de lo que falta
+**El mensaje se envió el 2026-12-28, lo mandó el humano**:
+`MENSAJE-2026-12-28-datos-la-guia-y-la-carga.md`. **Lo que sigue es esperar
+el aviso de la carga, no volver a pedirlo.** Es la lista de lo que falta
 para cerrar la Fase 7: 22 filas con su cifra de octubre, tres columnas con su
 vista, dos filas que salen y el pacing de una campaña que cruza el fin de mes.
 Entró a `main` con el #215 (`21777a5`). **Cuando avisen**: medir las 22 filas
