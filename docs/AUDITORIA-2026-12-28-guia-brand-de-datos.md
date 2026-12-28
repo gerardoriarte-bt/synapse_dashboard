@@ -113,6 +113,7 @@ que el próximo es en enero de 2027).
 
 ## §5 · Lo que sigue
 
-Un mensaje corto a datos, `MENSAJE-2026-12-28-datos-la-guia-y-la-carga.md`:
-si la guía reemplaza lo acordado el 17, y cuándo cargan. **Lo manda el
-humano.** F7.1 y F7.2 siguen esperando la carga; el plan no cambia.
+El mensaje a datos, `MENSAJE-2026-12-28-datos-la-guia-y-la-carga.md`: lo
+que falta para cerrar la fase, y que se sigue con lo acordado el 17.
+**Enviado el 2026-12-28, lo mandó el humano. Lo que sigue es esperar el
+aviso de la carga, no volver a pedirlo.** F7.1 y F7.2 siguen esperando la carga; el plan no cambia.
